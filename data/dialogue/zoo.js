@@ -1,0 +1,138 @@
+// The Maple Hollow Zoo: Zoo Gate, Savanna, Penguin Cove, Jungle House and Lily Pond, the
+// missing-item hunt, Mags's trade, and three puzzles (Feeding Time, Penguin Parade,
+// Animal Sound Match). Format: id: [speaker, text, optional note for the voice actor].
+// Lines that end without punctuation are phrases joined to a word or number clip.
+export default {
+  // ---- Zoo Gate ----
+  biscuit_zoo_arrive: ['biscuit', 'The Maple Hollow Zoo! Hello, animals!'],
+  hattie_hi_01: ['hattie', "Welcome, welcome! I'm Hattie, the zookeeper."],
+  hattie_hi_02: ['hattie', 'Oh dear, my animals are all a little sad today. Each one is missing something.'],
+  hattie_hi_03: ['hattie', 'Watch and listen to them for clues. If you find what they need, bring it to them!'],
+  hattie_again: ['hattie', 'How are my animals? Look and listen for clues!'],
+  hattie_count: ['hattie', 'Thank you for helping! Animals helped so far:'],
+  hattie_all_done_01: ['hattie', 'You helped every single animal! The whole zoo is happy again.'],
+  hattie_all_done_02: ['hattie', 'This is for you. I found it in the hay, and it looks like a rocket part!'],
+  biscuit_fueltank: ['biscuit', 'A fuel tank for the rocket! Zibby, we are one step closer to the Moon!'],
+  hattie_shop: ['hattie', 'Welcome to the Gift Shop! Tap something to buy it.'],
+  hattie_sold: ['hattie', "It's yours! Thank you!"],
+  hattie_need_more: ['hattie', "You need a few more coins for that one. Play games around town to earn more!"],
+  hattie_have_it: ['hattie', 'You have that one already.'],
+  biscuit_shop_leave: ['biscuit', 'Bye for now!'],
+  biscuit_lostfound: ['biscuit', 'The lost and found board. Something pink is pinned up here!'],
+  biscuit_lostfound_empty: ['biscuit', 'The lost and found board is empty now.'],
+  biscuit_peacock: ['biscuit', 'Wow! Look at all those colors!'],
+
+  // ---- the hunt: what Biscuit says ----
+  biscuit_what_need: ['biscuit', 'Hmm. What could they need?'],
+  biscuit_found_item: ['biscuit', 'I found something! Who needs this?'],
+  biscuit_thanks_animal: ['biscuit', 'You are welcome!'],
+  biscuit_sticker: ['biscuit', 'A sticker for my Journal!'],
+  biscuit_not_that: ['biscuit', "Hmm, I don't think that is what they need."],
+
+  // ---- Gigi the Giraffe (Savanna) ----
+  gigi_clue: ['gigi', 'Brrr! My long, long neck is so chilly!', 'teeth chattering, shivering'],
+  gigi_thanks: ['gigi', 'An extra-long sweater! Oh, so cozy. Thank you!'],
+  biscuit_gigi_sniff: ['biscuit', 'Hee hee! Gigi is sniffing my hat!'],
+  // ---- Leo the Lion (Savanna) ----
+  leo_clue: ['leo', 'Oh no, look at my mane in the puddle. It is all tangled!'],
+  leo_thanks: ['leo', 'A brush! Brush, brush, brush. I look magnificent! Thank you!'],
+  // ---- Tobias the Tortoise (Savanna) ----
+  tobias_clue: ['tobias', 'Hmm. I cannot read my book. The words are all fuzzy.', 'slow, old and kind'],
+  tobias_thanks: ['tobias', 'My reading glasses! Now I can read again. Thank you, young one.'],
+  biscuit_found_brush: ['biscuit', 'A brush, behind the rock!'],
+  biscuit_found_glasses: ['biscuit', 'Someone left their glasses on the picnic table!'],
+  // ---- Wendell the penguin chick (Penguin Cove) ----
+  wendell_clue: ['wendell', "Splish... I'm too scared to swim!"],
+  wendell_thanks: ['wendell', 'Floaties! Now I can swim! Splash, splash! Thank you!'],
+  // ---- Sunny the Sea Lion (Penguin Cove) ----
+  sunny_clue: ['sunny', 'Honk... My show needs something to balance on my nose. Something round and stripy.'],
+  sunny_thanks: ['sunny', 'My striped ball! Look, I can balance it! Thank you!'],
+  sunny_gift: ['sunny', 'Here, take this shell. Hold it to your ear and you can hear the sea!'],
+  biscuit_found_drum: ['biscuit', 'There was a drum inside the igloo!'],
+  // ---- Momo the Monkey (Jungle House) ----
+  momo_clue: ['momo', 'Bum-ba-dum, bum-ba-dum! My knees are not much of a drum.'],
+  momo_thanks: ['momo', 'My bongo drum! Bum-ba-dum-dum! Thank you!'],
+  biscuit_found_duck: ['biscuit', 'A rubber duck, in the hammock!'],
+  // ---- Mags the Magpie (Jungle House aviary) ----
+  mags_hi: ['mags', 'Shiny, shiny! I love shiny things. I have a shiny compass!'],
+  mags_want: ['mags', 'I will trade my compass, but only for something even shinier.'],
+  mags_trade: ['mags', 'Ooh! A shiny button! What a beauty. Here, take the compass!'],
+  mags_after: ['mags', 'My button is the shiniest in the whole zoo!'],
+  biscuit_compass: ['biscuit', "Ollie's compass! Now Ollie can fly the balloon again."],
+  // ---- Ellie the Elephant (Lily Pond) ----
+  ellie_clue: ['ellie', 'Squirt, squirt! Bath time is no fun without my squeaky friend.'],
+  ellie_thanks: ['ellie', 'My rubber duck! Squeak, squeak! Thank you!'],
+  biscuit_found_ball: ['biscuit', 'A striped ball, floating on the lily pads!'],
+  // ---- Fifi the Flamingo (Lily Pond) ----
+  fifi_clue: ['fifi', 'La la la... I want to dance, but I need something pink and twirly.'],
+  fifi_thanks: ['fifi', 'A pink tutu! Now I can dance! Twirl, twirl! Thank you!'],
+  biscuit_found_tutu: ['biscuit', 'A pink tutu! Somebody lost this.'],
+  // ---- other surprises ----
+  biscuit_anteater: ['biscuit', 'Bless you, anteater!'],
+  biscuit_monkeys: ['biscuit', 'Wheee! The monkeys are swinging!'],
+  biscuit_igloo: ['biscuit', 'The igloo is empty now.'],
+  // ---- items (tap one in Rolly) ----
+  item_floaties: ['biscuit', 'Floaties, for learning to swim.'],
+  item_sweater: ['biscuit', 'An extra-long sweater. Who has a long, long neck?'],
+  item_stripedball: ['biscuit', 'A striped ball. Who could balance this?'],
+  item_rubberduck: ['biscuit', 'A squeaky rubber duck, for bath time.'],
+  item_manebrush: ['biscuit', 'A big brush, for very fluffy hair.'],
+  item_bongodrum: ['biscuit', 'A bongo drum. Bum-ba-dum!'],
+  item_pinktutu: ['biscuit', 'A pink tutu, for dancing.'],
+  item_readingglasses: ['biscuit', 'Reading glasses, for reading books.'],
+  item_compass: ['biscuit', "Ollie's compass. It always points north."],
+  item_conchshell: ['biscuit', 'A conch shell from Sunny. I can hear the sea!'],
+  item_fueltank: ['biscuit', 'The rocket fuel tank, for the trip to the Moon!'],
+  ollie_compass: ['ollie', 'My compass! You found it! Keep it safe, and soon we will fly to the Sky Islands!'],
+  zibby_hint_zoo: ['biscuit', 'Zibby hears animals past the Park! The Zoo is open!'],
+  zibby_hint_animals: ['biscuit', 'Zibby thinks the zoo animals still need our help.'],
+  zibby_hint_mags: ['biscuit', 'Zibby wants to show Mags the Shiny Button!'],
+
+  // ---- Feeding Time (Savanna) ----
+  ft_intro: ['biscuit', 'Feeding time!'],
+  ft_q: ['biscuit', 'Read the sign, and put the right food in the bowl. Then tap the bucket.'],
+  ft_q_short: ['biscuit', 'Read the sign, and feed the animal.'],
+  ft_look_number: ['biscuit', 'Look at the number on the sign.'],
+  ft_read_slowly: ['biscuit', 'Read the sign one word at a time.'],
+  ft_sign_says: ['biscuit', 'The sign says:'],
+  ft_too_many: ['biscuit', 'Oops, too much! Tap food in the bowl to take it out.'],
+  ft_last: ['biscuit', 'Tap the glowing food.'],
+  ft_feed: ['biscuit', 'Now tap the bucket!'],
+
+  // ---- Penguin Parade (Penguin Cove) ----
+  pp_intro: ['biscuit', 'Penguin parade!'],
+  pp_q_line: ['biscuit', 'Tap the penguins in order, from one to'],
+  pp_q_line_short: ['biscuit', 'Line them up, from one to'],
+  pp_q_missing: ['biscuit', 'Which number is missing from the line?'],
+  pp_q_after: ['biscuit', 'What number comes after'],
+  pp_q_before: ['biscuit', 'What number comes before'],
+  pp_q_order: ['biscuit', 'Tap the penguins from the smallest number to the biggest.'],
+  pp_q_compare: ['biscuit', 'Which sign goes in the middle?'],
+  pp_next: ['biscuit', 'Which number comes next?'],
+  pp_count_up: ['biscuit', 'Count up from the start of the line.'],
+  pp_after_is: ['biscuit', 'One more than'],
+  pp_before_is: ['biscuit', 'One less than'],
+  pp_is: ['biscuit', 'is'],
+  pp_tens_first: ['biscuit', 'Look at the tens first.'],
+  pp_mouth: ['biscuit', 'The open mouth eats the bigger number.'],
+  pp_bigger: ['biscuit', 'is bigger than'],
+  pp_smaller: ['biscuit', 'is smaller than'],
+  pp_same: ['biscuit', 'They are the same!'],
+  pp_smallest: ['biscuit', 'Find the smallest number.'],
+  pp_last: ['biscuit', 'Tap the glowing one.'],
+
+  // ---- Animal Sound Match (Jungle House) ----
+  as_intro: ['biscuit', 'Animal sound match!'],
+  as_q_rhyme: ['biscuit', 'Which one rhymes with'],
+  as_rhyme_hint: ['biscuit', 'Rhyming words sound the same at the end.'],
+  as_q_claps: ['biscuit', 'Clap it out! How many claps are in'],
+  as_clap_hint: ['biscuit', 'Say it slowly, and clap for each part.'],
+  as_q_vowel: ['biscuit', 'Listen:'],
+  as_q_vowel2: ['biscuit', 'Is the vowel short, or long?'],
+  as_long_hint: ['biscuit', 'A long vowel says its own name.'],
+  as_has_long: ['biscuit', 'has a long'],
+  as_has_short: ['biscuit', 'has a short'],
+  as_short: ['biscuit', 'short'],
+  as_long: ['biscuit', 'long'],
+  as_last: ['biscuit', 'Tap the glowing one.'],
+};

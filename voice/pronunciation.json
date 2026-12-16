@@ -1,0 +1,35 @@
+{
+  "_readme": "Pronunciation rules sent with every request. 'phoneme' rules (IPA) work on eleven_v4, eleven_v4_turbo, eleven_v3 and eleven_flash_v2; 'alias' rules (a respelling) work everywhere. Edit freely; the next run uploads a new version and regenerates clips that contain a changed word.",
+  "rules": [
+    {
+      "type": "phoneme",
+      "string_to_replace": "Zibby",
+      "phoneme": "ˈzɪbi",
+      "alphabet": "ipa"
+    },
+    {
+      "type": "phoneme",
+      "string_to_replace": "Glorp",
+      "phoneme": "ɡlɔɹp",
+      "alphabet": "ipa"
+    },
+    {
+      "type": "phoneme",
+      "string_to_replace": "Zorp",
+      "phoneme": "zɔɹp",
+      "alphabet": "ipa"
+    },
+    {
+      "type": "phoneme",
+      "string_to_replace": "Pearla",
+      "phoneme": "ˈpɝlə",
+      "alphabet": "ipa"
+    },
+    {
+      "type": "phoneme",
+      "string_to_replace": "Fennimore",
+      "phoneme": "ˈfɛnɪmɔɹ",
+      "alphabet": "ipa"
+    }
+  ]
+}

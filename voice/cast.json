@@ -1,0 +1,139 @@
+{
+  "_readme": "One entry per speaker. 'description' feeds Voice Design auditions; 'voiceId' is filled in when you pick an audition (or paste a Voice Library voice ID). 'settings' here override 'defaults.settings' for that speaker only. Changing anything a clip depends on makes the next run regenerate that clip. Set \"settings\": \"saved\" to use the voice's own settings from the ElevenLabs website. defaults.lineContext: true sends the previous line of a numbered conversation (fenn_intro_01, _02) as context.",
+  "defaults": {
+    "model": "eleven_v4",
+    "seed": 4242,
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "style": 0.2,
+      "use_speaker_boost": true,
+      "speed": 0.95
+    },
+    "outputFormat": "mp3_44100_128",
+    "phraseNextText": "the little red hen.",
+    "designModel": "eleven_ttv_v3",
+    "sttModel": "scribe_v2",
+    "loudnessLufs": -18,
+    "peakDb": -1.5,
+    "trimPadMs": 50,
+    "maxRetries": 3,
+    "concurrency": 2,
+    "lineContext": false
+  },
+  "ipaModels": [
+    "eleven_v4",
+    "eleven_v4_turbo",
+    "eleven_v3"
+  ],
+  "creditsPerChar": {
+    "eleven_v4": 1,
+    "eleven_v3": 1,
+    "eleven_multilingual_v2": 1,
+    "eleven_v4_turbo": 0.5,
+    "eleven_flash_v2_5": 0.5,
+    "eleven_flash_v2": 0.5
+  },
+  "fallbackSpeaker": "",
+  "voices": {
+    "biscuit": {
+      "voiceId": "XJ2fW4ybq7HouelYYGcL",
+      "description": "Bright, youthful female voice with a light American accent. A curious, cheerful kitten explorer: warm, playful, a little giggly, clear diction for young children, storybook pace.",
+      "settings": "saved"
+    },
+    "narrator": {
+      "voiceId": "IR4Yywb88oVWHqzWLjAs",
+      "description": "Warm, gentle female storyteller with an American accent, like a bedtime story read aloud. Calm, cozy, unhurried, very clear.",
+      "settings": "saved"
+    },
+    "pip": {
+      "voiceId": "87n4zM8Wuy87vFILuKvE",
+      "description": "Small, tidy male postmaster, mid-range voice, slightly flustered and fast, polite and eager. Light American accent.",
+      "settings": "saved"
+    },
+    "clementine": {
+      "voiceId": "8BzjalMgEzfm9kp80AYY",
+      "description": "Calm, unflappable female sea captain, low and warm voice, slow and steady, a gentle seafaring lilt. Very clear consonants.",
+      "settings": "saved"
+    },
+    "ollie": {
+      "voiceId": "ujcXHLWtGPYXnqBoMBgg",
+      "description": "Fast-talking, excitable young male balloon pilot, upbeat and bouncy, easily distracted, big grin in the voice. American accent.",
+      "settings": "saved"
+    },
+    "rosie": {
+      "voiceId": "xJRXl2nYduTd7GdX8s7Q",
+      "description": "Busy, big-hearted female chef, warm and motherly, cheerful and a little breathless, American accent.",
+      "settings": "saved"
+    },
+    "bea": {
+      "voiceId": "ocZQ262SsZb9RIxcQBOj",
+      "description": "Brisk, precise small female voice, crisp and quick, counts carefully, friendly but businesslike, slight buzz of energy.",
+      "settings": "saved"
+    },
+    "moe": {
+      "voiceId": "nuVIy6kn92EbEZwTlTnc",
+      "description": "Gruff, low, slow male voice, a bit grumpy but kind underneath, sleepy and earthy, American accent.",
+      "settings": "saved"
+    },
+    "fennimore": {
+      "voiceId": "XjGYkUkzth8BPs29fmcV",
+      "description": "Small, formal, fretful older male voice, refined British accent, soft and poetic, gentle and precise.",
+      "settings": "saved"
+    },
+    "zibby": {
+      "voiceId": "jn72OcGLGj9zVeMULoS7",
+      "description": "Tiny, high, squeaky and sweet alien voice, very happy and curious, speaks only a few simple words with a sing-song bounce.",
+      "generatedVoiceId": "jn72OcGLGj9zVeMULoS7"
+    },
+    "hazel": {
+      "voiceId": "AVJZ5BiVhXHSbMKwvWHg",
+      "description": "Giggly, kind female witch, warm and a little breathless, playful and mischievous but never scary. American accent.",
+      "generatedVoiceId": "AVJZ5BiVhXHSbMKwvWHg"
+    },
+    "quill": {
+      "voiceId": "2TToOZFydPK6GEcbnRjZ",
+      "description": "Elderly owl inventor, gentle and precise male voice, thoughtful, slightly professorial British accent, kind and encouraging.",
+      "generatedVoiceId": "2TToOZFydPK6GEcbnRjZ"
+    },
+    "pearla": {
+      "voiceId": "XfFPnxG0N4JkR3jZ7xkN",
+      "description": "Graceful, regal but friendly female queen, smooth and warm, unhurried, soft and musical. American accent.",
+      "generatedVoiceId": "XfFPnxG0N4JkR3jZ7xkN"
+    },
+    "hattie": {
+      "voiceId": "GveFTvURCyDpDMhvV5Pe",
+      "description": "Cheerful, hearty female zookeeper, round and warm voice, friendly and encouraging, American accent.",
+      "generatedVoiceId": "GveFTvURCyDpDMhvV5Pe"
+    },
+    "clover": {
+      "voiceId": "9SmWPItkM5Is0UOnuc7s",
+      "description": "Soft-spoken, kind young female voice, gentle and a little shy, patient and warm. American accent.",
+      "generatedVoiceId": "9SmWPItkM5Is0UOnuc7s"
+    },
+    "mo": {
+      "voiceId": "xXAM7muRq622sD7Fpjgc",
+      "description": "Young, eager boy raccoon, quick and chatty, bright upbeat voice with a friendly salesman bounce. American accent.",
+      "generatedVoiceId": "xXAM7muRq622sD7Fpjgc"
+    },
+    "jo": {
+      "voiceId": "g58wqBEnSWgNMXWUmuP6",
+      "description": "Young girl raccoon, twin sister, bubbly and confident, slightly higher and faster than her brother, giggly. American accent.",
+      "generatedVoiceId": "g58wqBEnSWgNMXWUmuP6"
+    },
+    "pepper": {
+      "voiceId": "V84xHBint0ZPzrOtfhSy",
+      "description": "Cheerful, warm female voice, bouncy and rhythmic, loves saying pop, cozy and encouraging. American accent.",
+      "generatedVoiceId": "V84xHBint0ZPzrOtfhSy"
+    },
+    "gran": {
+      "voiceId": "xIzR6egd3S3LJZbVW0c1",
+      "description": "Sweet, elderly grandmother goose, soft and slow, a little warbly, very kind and cozy. American accent."
+    },
+    "dot": {
+      "voiceId": "yzB8aikTrJTezs5koAX2",
+      "description": "Big, energetic female carnival host, ringmaster sparkle, loud and welcoming but warm. American accent.",
+      "generatedVoiceId": "yzB8aikTrJTezs5koAX2"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Voice lines — Biscuit Over the Moon</title>
+<style>
+  body { font: 15px/1.4 system-ui, sans-serif; margin: 2em; color: #3a2412; background: #fffaf0; }
+  h1 { margin: 0 0 .2em; } button { font: inherit; padding: .5em 1em; margin: .6em .4em .6em 0; }
+  table { border-collapse: collapse; width: 100%; } th, td { border: 1px solid #d9c7a8; padding: .3em .6em; text-align: left; vertical-align: top; }
+  th { background: #f6e2c0; position: sticky; top: 0; } td:first-child, td:nth-child(2) { white-space: nowrap; font-family: ui-monospace, monospace; font-size: 13px; }
+  .note { max-width: 60em; }
+</style>
+</head>
+<body>
+<h1>Voice lines</h1>
+<p class="note">Every spoken line in the game, built live from the game's own data, so it is always up to date.
+Save a recording as the file name shown, inside the <code>audio/</code> folder, and the game plays it instead of text-to-speech.
+"Say this" is the text to give your voice generator; "Spoken by" is the character.</p>
+<button id="csv">Download CSV</button> <span id="count"></span>
+<table id="t"><thead><tr><th>File (inside audio/)</th><th>Spoken by</th><th>Kind</th><th>Say this</th><th>Notes</th></tr></thead><tbody></tbody></table>
+<script type="module">
+// Uses only the data modules (no game engine), so it can run as a plain page.
+import { voiceFiles } from './data/voiceFiles.js';
+const rows = voiceFiles();
+
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+document.querySelector('#t tbody').innerHTML = rows.map((r) => `<tr><td>${esc(r.file)}</td><td>${r.who}</td><td>${r.kind}</td><td>${esc(r.text)}</td><td>${esc(r.notes)}</td></tr>`).join('');
+document.querySelector('#count').textContent = `${rows.length} files`;
+const csv = () => ['file,speaker,kind,text,notes', ...rows.map((r) => [r.file, r.who, r.kind, r.text, r.notes].map((v) => `"${String(v).replace(/"/g, '""')}"`).join(','))].join('\r\n');
+window.voiceCsv = csv;
+document.querySelector('#csv').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv()], { type: 'text/csv' })); a.download = 'voice-lines.csv'; a.click(); };
+</script>
+</body>
+</html>

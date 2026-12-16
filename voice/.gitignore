@@ -1,0 +1,5 @@
+.env
+takes/
+auditions/
+lines.csv
+*.tmp

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Voice review</title>
+<style>
+  :root { --ink: #3a2412; --paper: #fffaf0; --line: #e3d2b4; --soft: #f6e2c0; --bad: #b3261e; --good: #2e7d32; --accent: #d9731f; }
+  * { box-sizing: border-box; }
+  body { font: 15px/1.45 system-ui, sans-serif; margin: 0; color: var(--ink); background: var(--paper); }
+  header { position: sticky; top: 0; background: var(--paper); border-bottom: 1px solid var(--line); padding: 12px 20px; z-index: 2; }
+  h1 { font-size: 20px; margin: 0 0 8px; }
+  nav { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  nav button.tab { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 5px 12px; cursor: pointer; font: inherit; }
+  nav button.tab.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  nav input, nav select { font: inherit; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; }
+  main { padding: 12px 20px 60px; max-width: 1100px; }
+  .clip { border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 10px 14px; margin: 10px 0; display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; }
+  .id { font: 13px ui-monospace, monospace; color: #7a5a3a; }
+  .text { font-size: 17px; }
+  .meta { font-size: 13px; color: #7a5a3a; }
+  .fail { color: var(--bad); font-size: 13px; }
+  .ok { color: var(--good); font-size: 13px; }
+  .takes { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+  .take { border: 1px solid var(--line); border-radius: 8px; padding: 3px 8px; background: var(--paper); cursor: pointer; font: 13px system-ui; }
+  .take.chosen { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent) inset; }
+  .take.bad::after { content: ' ✗'; color: var(--bad); }
+  .actions { display: flex; flex-direction: column; gap: 6px; align-items: stretch; min-width: 150px; }
+  .actions button { font: inherit; padding: 5px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--soft); cursor: pointer; }
+  .actions button.primary { background: var(--good); color: #fff; border-color: var(--good); }
+  .sayas { display: flex; gap: 6px; margin-top: 4px; }
+  .sayas input { flex: 1; font: inherit; padding: 3px 6px; border: 1px solid var(--line); border-radius: 6px; }
+  .busy { opacity: .5; pointer-events: none; }
+  .empty { color: #7a5a3a; padding: 30px 0; }
+  .speaker { border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 12px 14px; margin: 12px 0; }
+  .speaker h2 { font-size: 17px; margin: 0 0 4px; text-transform: capitalize; }
+  .preview { display: flex; gap: 10px; align-items: center; margin: 6px 0; }
+  .preview.picked { font-weight: 600; }
+  code { background: var(--soft); padding: 1px 4px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Voice review</h1>
+  <nav id="nav">
+    <button class="tab on" data-tab="fail">Needs listening</button>
+    <button class="tab" data-tab="phoneme">Letter sounds</button>
+    <button class="tab" data-tab="approved">Approved</button>
+    <button class="tab" data-tab="pass">Passed</button>
+    <button class="tab" data-tab="all">All</button>
+    <button class="tab" data-tab="auditions">Auditions</button>
+    <select id="area"><option value="">All areas</option></select>
+    <input id="q" placeholder="Search text or ID">
+    <span id="count" class="meta"></span>
+  </nav>
+</header>
+<main id="main"></main>
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const player = new Audio();
+let tab = 'fail', data = { clips: [] }, auditions = {};
+
+const post = async (url, body) => {
+  const r = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error || r.statusText);
+  return j;
+};
+const play = (url) => { player.pause(); player.src = url + '?t=' + Date.now(); player.play(); };
+
+async function load() {
+  data = await (await fetch('/api/clips')).json();
+  const areas = [...new Set(data.clips.map((c) => c.area))].sort();
+  const sel = $('#area'), cur = sel.value;
+  sel.innerHTML = '<option value="">All areas</option>' + areas.map((a) => `<option ${a === cur ? 'selected' : ''}>${esc(a)}</option>`).join('');
+  render();
+}
+
+function render() {
+  if (tab === 'auditions') return renderAuditions();
+  const q = $('#q').value.toLowerCase(), area = $('#area').value;
+  const rows = data.clips.filter((c) =>
+    (tab === 'all' || (tab === 'phoneme' ? c.kind === 'phoneme' : c.status === tab)) &&
+    (!area || c.area === area) && (!q || (c.id + ' ' + c.text).toLowerCase().includes(q)));
+  $('#count').textContent = `${rows.length} clips` + (data.notGenerated ? ` · ${data.notGenerated} not generated yet` : '');
+  $('#main').innerHTML = rows.length ? rows.map(card).join('') : `<p class="empty">${tab === 'fail' ? 'Nothing needs listening. 🎉' : 'No clips here.'}</p>`;
+}
+
+function card(c) {
+  const chosen = c.takes.find((t) => t.n === c.chosen) || c.takes[c.takes.length - 1];
+  const fails = chosen && chosen.failures.length ? `<div class="fail">${chosen.failures.map(esc).join(' · ')}</div>` : '<div class="ok">Passed all checks</div>';
+  return `<div class="clip" data-id="${esc(c.id)}">
+    <div>
+      <div class="id">${esc(c.file)} · ${esc(c.speaker)} · ${esc(c.kind)} · ${esc(c.area)}${c.status === 'approved' ? ' · approved' : ''}</div>
+      <div class="text">${esc(c.text)}</div>
+      ${c.say !== c.text ? `<div class="meta">Sent as: ${esc(c.say)}</div>` : ''}
+      ${c.notes ? `<div class="meta">Note: ${esc(c.notes)}</div>` : ''}
+      ${fails}
+      <div class="takes">${c.takes.map((t) => `<button class="take ${t.n === c.chosen ? 'chosen' : ''} ${t.failures.length ? 'bad' : ''}" title="${esc(t.failures.join('; ') || 'passed')}${t.transcript ? ' — heard: ' + esc(t.transcript) : ''}" data-play="${esc(t.url)}" data-n="${t.n}">▶ take ${t.n}</button>`).join('')}</div>
+      <div class="sayas"><input placeholder="Say it as… (respell to fix pronunciation; captions keep the game text)" value="${esc(c.override)}"><button data-act="say-as">Redo with this</button></div>
+    </div>
+    <div class="actions">
+      <button class="primary" data-act="use">Use selected take</button>
+      <button data-act="regenerate">Regenerate (uses credits)</button>
+    </div>
+  </div>`;
+}
+
+function renderAuditions() {
+  $('#count').textContent = '';
+  $('#main').innerHTML = Object.entries(auditions).map(([s, a]) => `<div class="speaker" data-speaker="${esc(s)}">
+    <h2>${esc(s)} ${a.voiceId ? '<span class="ok">· voice chosen</span>' : '<span class="fail">· no voice yet</span>'}</h2>
+    <div class="meta">${esc(a.description)}</div>
+    ${a.previews.length ? a.previews.map((p) => `<div class="preview ${p.generatedVoiceId === a.chosenFrom ? 'picked' : ''}">
+        <button class="take" data-play="${esc(p.url)}">▶ play</button>
+        <span class="meta">${esc(p.description.slice(0, 70))}${p.description.length > 70 ? '…' : ''} · ${new Date(p.at).toLocaleString()}</span>
+        <button class="take" data-pick="${esc(p.generatedVoiceId)}">${p.generatedVoiceId === a.chosenFrom ? 'Chosen' : 'Use this voice'}</button></div>`).join('')
+      : `<div class="meta">No auditions yet. Run <code>node voice/audition.mjs ${esc(s)}</code></div>`}
+    <div class="sayas"><input placeholder="…or paste a Voice Library voice ID" value="${esc(a.voiceId)}"><button data-setvoice>Save ID</button></div>
+  </div>`).join('');
+}
+
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.classList.contains('tab')) {
+    document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('on', t === b));
+    tab = b.dataset.tab;
+    if (tab === 'auditions') auditions = await (await fetch('/api/auditions')).json();
+    return render();
+  }
+  if (b.dataset.play) {
+    if (b.dataset.n) { const row = b.closest('.clip'); row.querySelectorAll('.take').forEach((t) => t.classList.toggle('chosen', t === b)); row.dataset.sel = b.dataset.n; }
+    return play(b.dataset.play);
+  }
+  const row = b.closest('.clip'), sp = b.closest('.speaker');
+  try {
+    if (row) {
+      const id = row.dataset.id, act = b.dataset.act;
+      if (act === 'regenerate' && !confirm('Generate new takes for this clip? This uses credits.')) return;
+      row.classList.add('busy');
+      if (act === 'use') { const n = +(row.dataset.sel || row.querySelector('.take.chosen')?.dataset.n); await post('/api/use-take', { id, n }); }
+      if (act === 'regenerate') await post('/api/regenerate', { id });
+      if (act === 'say-as') await post('/api/say-as', { id, say: row.querySelector('.sayas input').value });
+      await load();
+    }
+    if (sp) {
+      const speaker = sp.dataset.speaker;
+      if (b.dataset.pick) {
+        if (!confirm(`Use this voice for ${speaker}? It is saved to your ElevenLabs voices (uses one custom voice slot), and ${speaker}'s clips will be regenerated next run.`)) return;
+        sp.classList.add('busy'); await post('/api/pick-voice', { speaker, generatedVoiceId: b.dataset.pick });
+      }
+      if (b.hasAttribute('data-setvoice')) { sp.classList.add('busy'); await post('/api/set-voice', { speaker, voiceId: sp.querySelector('.sayas input').value }); }
+      auditions = await (await fetch('/api/auditions')).json(); render();
+    }
+  } catch (err) { alert(err.message); (row || sp)?.classList.remove('busy'); }
+});
+$('#q').addEventListener('input', render);
+$('#area').addEventListener('change', render);
+load();
+</script>
+</body>
+</html>

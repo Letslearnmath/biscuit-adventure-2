@@ -1,0 +1,21 @@
+// Places the grown-ups' menu can jump to (handy for testing). Each entry sets the screen
+// and the flags a child would already have by then. More areas join as they are built.
+const OPENED = { introDone: true };
+
+export const JUMPS = [
+  { name: 'Watch the opening again', scene: 'intro', flags: {} },
+  { name: "Biscuit's Home", scene: 'home', flags: OPENED },
+  { name: "Biscuit's Garden", scene: 'garden', flags: OPENED },
+  { name: 'Town Square', scene: 'square', flags: OPENED },
+  { name: 'Market Lane', scene: 'market', flags: OPENED },
+  { name: 'Park', scene: 'park', flags: OPENED },
+  { name: 'Hilltop', scene: 'hilltop', flags: OPENED },
+  { name: 'Meadow Hills: Meadow Lane', scene: 'meadowLane', flags: { ...OPENED, fairArrived: true } },
+  { name: 'Meadow Hills: Carnival Midway', scene: 'midway', flags: { ...OPENED, fairArrived: true } },
+  { name: 'Meadow Hills: Ride Hill', scene: 'rideHill', flags: { ...OPENED, fairArrived: true } },
+  { name: 'Zoo: Zoo Gate', scene: 'zooGate', flags: { ...OPENED, zooArrived: true, talkedHattie: true } },
+  { name: 'Zoo: Savanna', scene: 'savanna', flags: { ...OPENED, zooArrived: true, talkedHattie: true } },
+  { name: 'Zoo: Penguin Cove', scene: 'penguinCove', flags: { ...OPENED, zooArrived: true, talkedHattie: true } },
+  { name: 'Zoo: Jungle House', scene: 'jungleHouse', flags: { ...OPENED, zooArrived: true, talkedHattie: true } },
+  { name: 'Zoo: Lily Pond', scene: 'lilyPond', flags: { ...OPENED, zooArrived: true, talkedHattie: true } },
+];

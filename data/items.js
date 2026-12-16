@@ -1,0 +1,76 @@
+// Items Biscuit can carry in Rolly. Art is drawn in a 100 x 100 box. `line` is spoken on tap.
+// pocket: true items ride in Rolly's side pocket and never take a slot (Snow Globe, Magic Wand).
+const O = '#5a3a22';
+
+export const ITEMS = {
+  shinyButton: {
+    name: 'Shiny Button',
+    line: 'item_shinybutton',
+    art: `<g stroke="${O}" stroke-width="3.500" stroke-linejoin="round">
+      <circle cx="50" cy="50" r="32" fill="#f6c94a"/><circle cx="50" cy="50" r="22" fill="#ffe27a" stroke-width="2.5"/>
+      <circle cx="42" cy="44" r="4.500" fill="${O}" stroke="none"/><circle cx="58" cy="44" r="4.500" fill="${O}" stroke="none"/>
+      <circle cx="42" cy="58" r="4.500" fill="${O}" stroke="none"/><circle cx="58" cy="58" r="4.500" fill="${O}" stroke="none"/>
+      <path d="M30 34l6 4M66 30l-3 6" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+    </g>`,
+  },
+
+  // ---- the Zoo (missing-item hunt, Mags's trade, Hattie's gift) ----
+  floaties: {
+    name: 'Floaties', line: 'item_floaties',
+    art: `<g stroke="${O}" stroke-width="3.500" stroke-linejoin="round">
+      <ellipse cx="32" cy="54" rx="22" ry="26" fill="#ff8a5c"/><ellipse cx="32" cy="54" rx="9" ry="12" fill="#fffaf0"/><path d="M14 44q18 6 36 0" fill="none" stroke="#fffaf0" stroke-width="5"/>
+      <ellipse cx="68" cy="50" rx="22" ry="26" fill="#ff8a5c"/><ellipse cx="68" cy="50" rx="9" ry="12" fill="#fffaf0"/><path d="M50 40q18 6 36 0" fill="none" stroke="#fffaf0" stroke-width="5"/></g>`,
+  },
+  sweater: {
+    name: 'Extra-long Sweater', line: 'item_sweater',
+    art: `<g stroke="${O}" stroke-width="3.500" stroke-linejoin="round">
+      <path d="M38 6h24v44l18 6v36H20V56l18-6z" fill="#e2473b"/><path d="M38 14h24M38 24h24M38 34h24M38 44h24" stroke="#ffd54a" stroke-width="4"/>
+      <path d="M20 56l-12 26 10 4 10-18M80 56l12 26-10 4-10-18" fill="#e2473b"/><path d="M24 72h52" stroke="#ffd54a" stroke-width="5"/></g>`,
+  },
+  stripedBall: {
+    name: 'Striped Ball', line: 'item_stripedball',
+    art: `<g stroke="${O}" stroke-width="3.500"><circle cx="50" cy="52" r="34" fill="#fffaf0"/>
+      <path d="M22 32q28 14 56 0M16 52q34 14 68 0M22 72q28 12 56 0" fill="none" stroke="#e2473b" stroke-width="9"/><path d="M50 18q-16 34 0 68" fill="none" stroke="#3f8fd6" stroke-width="8"/><circle cx="50" cy="52" r="34" fill="none"/></g>`,
+  },
+  rubberDuck: {
+    name: 'Rubber Duck', line: 'item_rubberduck',
+    art: `<g stroke="${O}" stroke-width="3.500" stroke-linejoin="round"><path d="M14 64q-4-26 30-26q-6-24 16-28q22 0 20 22q-2 10-12 16q26 4 24 22q-6 18-34 18H34q-20 0-20-24z" fill="#ffd54a"/>
+      <path d="M78 24l16 6-16 6z" fill="#f6a52c"/><circle cx="66" cy="22" r="3.500" fill="${O}" stroke="none"/><path d="M36 66q14 10 30 0" fill="none" stroke="#e8b83a" stroke-width="4"/></g>`,
+  },
+  maneBrush: {
+    name: 'Mane Brush', line: 'item_manebrush',
+    art: `<g stroke="${O}" stroke-width="3.500" stroke-linejoin="round"><rect x="14" y="20" width="56" height="34" rx="12" fill="#c98f5a"/>
+      <path d="M22 54v12M32 54v12M42 54v12M52 54v12M62 54v12" stroke-width="4"/><path d="M68 34l22 30-8 6-24-28z" fill="#a8713f"/></g>`,
+  },
+  bongoDrum: {
+    name: 'Bongo Drum', line: 'item_bongodrum',
+    art: `<g stroke="${O}" stroke-width="3.500" stroke-linejoin="round"><path d="M10 34h40l-4 50H14z" fill="#e2473b"/><ellipse cx="30" cy="34" rx="20" ry="7" fill="#fff3d6"/>
+      <path d="M50 42h40l-4 42H54z" fill="#3f8fd6"/><ellipse cx="70" cy="42" rx="20" ry="7" fill="#fff3d6"/><path d="M16 60h28M56 64h28" stroke="#ffd54a" stroke-width="5"/></g>`,
+  },
+  pinkTutu: {
+    name: 'Pink Tutu', line: 'item_pinktutu',
+    art: `<g stroke="${O}" stroke-width="3.500" stroke-linejoin="round"><path d="M30 30h40v12H30z" fill="#f48fb1"/>
+      <path d="M30 42L6 70l14-2 4 10 12-8 8 10 6-10 6 10 8-10 12 8 4-10 14 2-24-28z" fill="#f8bbd9"/><circle cx="50" cy="36" r="4" fill="#ffd54a"/></g>`,
+  },
+  readingGlasses: {
+    name: 'Reading Glasses', line: 'item_readingglasses',
+    art: `<g stroke="${O}" stroke-width="4" fill="none"><circle cx="30" cy="54" r="18" fill="#d6f1ff"/><circle cx="70" cy="54" r="18" fill="#d6f1ff"/>
+      <path d="M48 52q2-6 4 0M12 50L4 36M88 50l8-14"/><path d="M22 46q4-4 10-4M62 46q4-4 10-4" stroke="#fff" stroke-width="4"/></g>`,
+  },
+  compass: {
+    name: "Ollie's Compass", line: 'item_compass',
+    art: `<g stroke="${O}" stroke-width="3.500" stroke-linejoin="round"><circle cx="50" cy="54" r="34" fill="#e8b25a"/><circle cx="50" cy="54" r="26" fill="#fffaf0"/>
+      <rect x="44" y="12" width="12" height="10" rx="3" fill="#e8b25a"/><path d="M50 32l8 22-8 4-8-4z" fill="#e2473b" stroke-width="2.500"/><path d="M50 76l8-22-8-4-8 4z" fill="#5a6478" stroke-width="2.500"/></g>`,
+  },
+  conchShell: {
+    name: 'Conch Shell', line: 'item_conchshell',
+    art: `<g stroke="${O}" stroke-width="3.500" stroke-linejoin="round"><path d="M14 64q10-44 52-52q22 4 22 22q-6 30-36 44q-20 10-38-14z" fill="#ffd0b8"/>
+      <path d="M66 12q-10 20 2 34M48 20q0 20 18 30M30 38q10 16 32 20" fill="none" stroke="#e8a07a" stroke-width="3"/><path d="M14 64q10 6 22 4" fill="#f8b4c8"/></g>`,
+  },
+  fuelTank: {
+    name: 'Rocket Fuel Tank', line: 'item_fueltank',
+    art: `<g stroke="${O}" stroke-width="3.500" stroke-linejoin="round"><rect x="26" y="18" width="48" height="70" rx="20" fill="#cfd4dc"/>
+      <rect x="40" y="8" width="20" height="12" rx="4" fill="#5a6478"/><path d="M26 44h48M26 62h48" stroke="#9aa1ad" stroke-width="4"/>
+      <path d="M44 48l12 0-8 12h10l-16 18 4-14h-8z" fill="#ffd54a" stroke-width="2.500"/></g>`,
+  },
+};
