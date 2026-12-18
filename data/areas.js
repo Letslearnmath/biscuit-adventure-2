@@ -18,4 +18,9 @@ export const JUMPS = [
   { name: 'Zoo: Penguin Cove', scene: 'penguinCove', flags: { ...OPENED, zooArrived: true, talkedHattie: true } },
   { name: 'Zoo: Jungle House', scene: 'jungleHouse', flags: { ...OPENED, zooArrived: true, talkedHattie: true } },
   { name: 'Zoo: Lily Pond', scene: 'lilyPond', flags: { ...OPENED, zooArrived: true, talkedHattie: true } },
+  { name: 'Coast: Coast Path', scene: 'coastPath', flags: { ...OPENED, coastArrived: true } },
+  { name: 'Coast: Beach', scene: 'beach', flags: { ...OPENED, coastArrived: true } },
+  { name: 'Coast: Dock', scene: 'dock', flags: { ...OPENED, coastArrived: true } },
+  { name: 'Coast: Lighthouse', scene: 'lighthouse', flags: { ...OPENED, coastArrived: true } },
+  { name: 'Coast: Lamp Room', scene: 'lampRoom', flags: { ...OPENED, coastArrived: true, lampRoomArrived: true } },
 ];

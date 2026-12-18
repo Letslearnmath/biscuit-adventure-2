@@ -17,12 +17,12 @@ import { stage } from '../engine/stage.js';
 import { game } from '../engine/game.js';
 import { flag, setFlag } from '../engine/quests.js';
 import { addItem, hasItem, removeItem } from '../engine/inventory.js';
-import { pay, spend } from '../engine/wallet.js';
+import { pay } from '../engine/wallet.js';
 import { saveState } from '../engine/save.js';
-import { stopSpeech } from '../engine/speech.js';
 import { ITEMS } from '../data/items.js';
 import { HATTIE, GIGI, LEO, TOBIAS, WENDELL, SUNNY, MOMO, MAGS, ELLIE, FIFI } from '../characters/zoo.js';
 import { O, st, cloud, tuft, bush, coinPile, sign } from './parts.js';
+import { openShop } from './shop.js';
 
 const quip = (game, id, chance = 0.4) => { if (!game.busy && Math.random() < chance) game.run(() => game.say(id)); };
 const GROUND = 650, SCALE = 0.78;
@@ -77,7 +77,7 @@ const gotItem = (item) => flag(`got_${item}`) || Object.entries(ANIMALS).some(([
 async function clueAction(game, id) {
   const p = game.actors[id];
   if (!p) return;
-  const node = p.node.firstChild;   // the flip group: keeps the puppet's own position
+  const node = p.node.querySelector('.p-react');   // the inner figure (the outer groups hold position and facing)
   switch (ANIMALS[id].act) {
     case 'shiver': sfx('rattle'); flash(node, 'shiver', 1400); break;
     case 'backAway': {
@@ -117,7 +117,7 @@ async function visitAnimal(game, id) {
   if (flag(`helped_${id}`)) {
     if (p) p.react('dance');
     sfx('chime');
-    if (id === 'gigi') { await anim(p.node.firstChild, [{ transform: 'translateY(0)' }, { transform: 'translateY(30px) rotate(6deg)' }, { transform: 'translateY(0)' }], { duration: 1200, origin: '50% 100%' }); await game.say('biscuit_gigi_sniff'); }
+    if (id === 'gigi') { await anim(p.node.querySelector('.p-react'), [{ transform: 'translateY(0)' }, { transform: 'translateY(30px) rotate(6deg)' }, { transform: 'translateY(0)' }], { duration: 1200, origin: '50% 100%' }); await game.say('biscuit_gigi_sniff'); }
     return;
   }
   const seen = flag(`clue_${id}`);
@@ -185,11 +185,21 @@ const gateArt = () => `
   <rect width="1024" height="768" fill="url(#skyDay)"/>
   ${sun(560, 70)}${cloud(80, 0.8, 110, 30)}${cloud(150, 0.55, 140, 80)}
   <path d="M-10 460q200-60 420-30t620-20v120H-10z" fill="#b5e09a"/>
-  <!-- the Jungle House glasshouse up the path -->
-  <g><path d="M60 430V330q110-110 220 0v100z" fill="#d6f1ff" fill-opacity=".85" ${st}/><path d="M170 220v210M60 360h220M95 290q75-40 150 0" fill="none" stroke="${O}" stroke-width="3"/>
-    <path d="M90 420q10-40 30-50M240 410q-6-36-26-50" fill="none" stroke="#4f9d52" stroke-width="7" stroke-linecap="round"/></g>
+  <!-- the Jungle House: a glasshouse full of jungle plants, at the top of the path -->
+  <g>
+    <path d="M150 300q-10-60 20-110" fill="none" stroke="#8a5a34" stroke-width="12" stroke-linecap="round"/>
+    ${[[-70, -20], [-30, -50], [20, -48], [60, -14], [0, -70]].map(([dx, dy]) => `<path d="M170 192q${dx * 0.5} ${dy - 10} ${dx} ${dy + 30}q${-dx * 0.2} ${-dy * 0.4 - 6} ${-dx} ${-dy - 30}z" fill="#3f9d4a" stroke="${O}" stroke-width="3" stroke-linejoin="round"/>`).join('')}
+    <path d="M60 410V320q110-120 220 0v90z" fill="#bfe6ff" fill-opacity=".75" ${st}/>
+    ${[[100, 360, 34, '#4f9d52'], [140, 340, 40, '#62b865'], [210, 345, 42, '#4f9d52'], [250, 372, 28, '#62b865']].map(([x, y, r, c]) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 0.6}" fill="${c}" stroke="${O}" stroke-width="2.500" transform="rotate(${x > 170 ? 24 : -24} ${x} ${y})"/>`).join('')}
+    <circle cx="118" cy="372" r="7" fill="#ff7a9a" stroke="${O}" stroke-width="2"/><circle cx="232" cy="362" r="7" fill="#ffd54a" stroke="${O}" stroke-width="2"/>
+    <path d="M60 410V320q110-120 220 0v90z" fill="#fff" fill-opacity=".18" ${st}/>
+    <path d="M170 228v182M60 350h220M94 278q76-34 152 0M110 254v156M230 254v156" fill="none" stroke="${O}" stroke-width="2.500" opacity=".7"/>
+    <path d="M80 300q8-22 22-34" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <rect x="52" y="406" width="236" height="30" rx="4" fill="#c8553d" ${st}/><path d="M52 421h236M90 406v15M130 421v15M170 406v15M210 421v15M250 406v15" stroke="#a8432f" stroke-width="2.500"/>
+    <path d="M150 436v-46q20-24 40 0v46z" fill="#2f6b3c" ${st} stroke-width="3"/><circle cx="182" cy="414" r="3" fill="#ffd54a"/>
+  </g>
   <path d="M0 520q512-40 1024 0v248H0z" fill="#8fd16f"/>
-  <path d="M120 660L150 440h40l30 220z" fill="#f1dfb8"/>
+  <path d="M118 660L150 436h40l32 224z" fill="#f1dfb8"/>
   <path d="M-10 700q520-60 1044 0" fill="none" stroke="#f1dfb8" stroke-width="70" stroke-linecap="round"/>
   <!-- the zoo's entrance arch, back toward the Park -->
   <rect x="900" y="300" width="34" height="320" fill="#c98f5a" ${st}/><rect x="1000" y="300" width="34" height="320" fill="#c98f5a" ${st}/>
@@ -238,42 +248,18 @@ async function visitHattie(game) {
   await game.say('hattie_again');
 }
 
-/** The Gift Shop: a shelf of two items with prices. Tap one to buy; tap the X to leave. */
-const SHOP = [['floaties', 15], ['sweater', 25]];
+/** The Gift Shop (the shared shop window in shop.js). */
+const SHOP = [['floaties', 15, 'hattie_floaties'], ['sweater', 25, 'hattie_sweater']];
 async function giftShop(game) {
   const h = game.actors.hattie;
   if (h) h.react('wave');
-  const v = S(`<rect width="1024" height="768" fill="rgba(29,21,48,.55)"/>
-    <rect x="212" y="170" width="600" height="400" rx="34" fill="#fff3d6" stroke="${O}" stroke-width="7"/>
-    ${sign(512, 200, 220, 'GIFT SHOP', '#ffd54a', 28)}
-    <rect x="252" y="470" width="520" height="22" rx="8" fill="#c98f5a" stroke="${O}" stroke-width="4"/>`, {}, stage.fx);
-  const close = S(`<circle cx="790" cy="190" r="34" fill="#fffaf0" stroke="${O}" stroke-width="5"/><path d="M776 176l28 28M804 176l-28 28" stroke="${O}" stroke-width="7" stroke-linecap="round"/>`, { class: 'hot' }, v);
-  let busy = false;
-  const left = new Promise((res) => close.addEventListener('pointerdown', (e) => { e.preventDefault(); sfx('pop'); stopSpeech(); res(); }));
-  SHOP.forEach(([id, price], i) => {
-    const x = 382 + i * 260;
-    const g = S(`<g transform="translate(${x - 80},${300}) scale(1.6)">${ITEMS[id].art}</g>
-      <g transform="translate(${x},${520})"><rect x="-58" y="-26" width="116" height="52" rx="14" fill="#ffd54a" stroke="${O}" stroke-width="4"/>
-        <circle cx="-30" cy="0" r="14" fill="#f6c94a" stroke="${O}" stroke-width="3"/><text x="14" y="12" text-anchor="middle" font-size="34" fill="#3a2412">${price}</text></g>
-      <rect x="${x - 100}" y="280" width="200" height="270" fill="transparent" pointer-events="all"/>`, { class: 'hot' }, v);
-    g.addEventListener('pointerdown', async (e) => {
-      e.preventDefault();
-      if (busy) return;
-      busy = true;
-      sfx('pop');
-      if (gotItem(id)) await game.say('hattie_have_it');
-      else if (spend(price)) {
-        setFlag(`got_${id}`);
-        sfx('ding');
-        await game.say('hattie_sold');
-        await addItem(id, { x, y: 380 });
-      } else { flash(g, 'shake', 400); await game.say('hattie_need_more'); }
-      busy = false;
-    });
+  await openShop({
+    title: 'GIFT SHOP', color: '#ffd54a', keeper: HATTIE, hello: 'hattie_shop',
+    items: SHOP.map(([id, price, line]) => ({ id, art: ITEMS[id].art, price, line })),
+    status: (id) => (gotItem(id) ? 'hattie_have_it' : null),
+    async buy(id, at) { setFlag(`got_${id}`); await addItem(id, at); },
+    lines: { sold: 'hattie_sold', need: 'hattie_need_more', have: 'hattie_have_it' },
   });
-  await game.say('hattie_shop');
-  await left;
-  v.remove();
 }
 let fanned = false;
 async function peacockFan(game, root) {
@@ -325,6 +311,14 @@ const zooGate = {
 // =====================================================================
 const acacia = (x, y, s = 1) => `<g transform="translate(${x},${y}) scale(${s})"><path d="M-8 0q4-80-30-140M4 0q0-80 40-130" fill="none" stroke="${O}" stroke-width="18" stroke-linecap="round"/><path d="M-8 0q4-80-30-140M4 0q0-80 40-130" fill="none" stroke="#8a5a34" stroke-width="11" stroke-linecap="round"/>
   <path d="M-120-150q40-50 120-44q90-6 130 40q-60 24-130 18q-80 6-120-14z" fill="#7aa84a" ${st}/></g>`;
+const zebra = (x, y, s = 1, f = 1) => `<g transform="translate(${x},${y}) scale(${s * f},${s})">
+  <path d="M-30 0v-34M-14 0v-34M16 0v-34M30 0v-34" stroke="${O}" stroke-width="8" stroke-linecap="round"/><path d="M-30 0v-34M-14 0v-34M16 0v-34M30 0v-34" stroke="#fffaf0" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="0" cy="-48" rx="44" ry="22" fill="#fffaf0" stroke="${O}" stroke-width="3"/>
+  <path d="M-30-66q4 16 0 34M-14-70q4 20 0 42M2-70q4 20 0 42M18-68q4 18 0 38" stroke="#3a3f4b" stroke-width="5" fill="none"/>
+  <path d="M-44-52q-10 6-8 20" stroke="${O}" stroke-width="3" fill="none"/>
+  <g class="graze"><path d="M36-56q18 10 24 40" fill="none" stroke="${O}" stroke-width="18" stroke-linecap="round"/><path d="M36-56q18 10 24 40" fill="none" stroke="#fffaf0" stroke-width="12" stroke-linecap="round"/>
+    <path d="M40-66q10-6 14 4" stroke="#3a3f4b" stroke-width="5" fill="none"/><ellipse cx="62" cy="-12" rx="11" ry="9" fill="#3a3f4b" stroke="${O}" stroke-width="2.500"/>
+    <path d="M44-62l-2-12 8 6z" fill="#fffaf0" stroke="${O}" stroke-width="2"/><circle cx="56" cy="-30" r="2.500" fill="${O}"/></g></g>`;
 const savannaArt = () => `
   <rect width="1024" height="768" fill="url(#skyDay)"/>
   ${sun(180, 80)}${cloud(90, 0.7, 120, 60)}
@@ -342,11 +336,13 @@ const savannaArt = () => `
   <!-- Tobias's book -->
   <g transform="translate(344,606) rotate(-8)"><rect x="-26" y="-34" width="52" height="40" rx="4" fill="#3f8fd6" ${st} stroke-width="3"/><path d="M0-34v40" stroke="${O}" stroke-width="2.500"/></g>
   <g id="slot-tobias"></g>
-  <!-- Feeding Time sign and bucket -->
-  <rect x="452" y="440" width="10" height="180" fill="#8a5a34" ${st} stroke-width="3"/>
-  ${sign(457, 446, 170, 'FEEDING TIME', '#fffaf0', 19)}
-  <path d="M424 610h66l-8 40h-50z" fill="#cfd4dc" ${st} stroke-width="3"/><path d="M432 610q25-30 50 0" fill="none" stroke="${O}" stroke-width="3"/>
-  ${[[438, 604], [456, 598], [474, 604]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="10" ry="6" fill="#4ab0e8" stroke="${O}" stroke-width="2"/>`).join('')}
+  <!-- Feeding Time: two zebras grazing at a feeding trough full of food -->
+  <g id="trough">
+    ${zebra(410, 606, 0.85, 1)}
+    <path d="M446 570h84l-8 36h-68z" fill="#c98f5a" ${st}/><path d="M454 606l-6 22M514 606l6 22" stroke="${O}" stroke-width="7" stroke-linecap="round"/>
+    <path d="M450 572q14-16 28-4q12-14 24-2q12-12 26 6z" fill="#e8c95a" ${st} stroke-width="3"/>
+    <circle cx="474" cy="562" r="7" fill="#e2473b" stroke="${O}" stroke-width="2"/><path d="M496 556l16 18" stroke="#f6a52c" stroke-width="7" stroke-linecap="round"/>
+  </g>
   <!-- the rock (with a brush behind it) and Leo's puddle -->
   ${itemAt('maneBrush', 604, 540, 0.5)}
   <path d="M520 620q-6-60 40-66q50-4 56 30q4 30-20 36z" fill="#a9a39a" ${st}/><path d="M540 580q16-10 36-6" fill="none" stroke="#c9c3ba" stroke-width="5" stroke-linecap="round"/>
@@ -385,7 +381,7 @@ const savanna = {
     { id: 'anteater', rect: [420, 460, 140, 50], surprise: anteaterSneeze },
     itemSpot('readingGlasses', [100, 490, 100, 60], 'biscuit_found_glasses', 160),
     itemSpot('maneBrush', [520, 510, 120, 110], 'biscuit_found_brush', 520),
-    { id: 'feeding', rect: [372, 420, 170, 240], walkX: 400, do: (game) => play(game, 'feedingTime', 'feedingDone') },
+    { id: 'feeding', rect: [360, 520, 170, 120], walkX: 450, do: (game) => play(game, 'feedingTime', 'feedingDone') },
     animalSpot('tobias', [180, 540, 160, 100], 330),
     animalSpot('leo', [630, 520, 130, 140], 620),
     animalSpot('gigi', [760, 330, 200, 330], 760),
@@ -406,16 +402,16 @@ const coveArt = () => `
   ${cloud(80, 0.8, 110, 20)}${cloud(140, 0.5, 140, 90)}
   <path d="M-10 430l120-90 80 60 120-110 140 120 120-70 160 100 120-60 200 80v120H-10z" fill="#eef7ff" ${st}/>
   <path d="M0 500q512-40 1024 0v268H0z" fill="#e3f1fb"/>
-  <!-- path up to the Lily Pond -->
-  <path d="M440 540L470 380h40l30 160z" fill="#d9c9a8"/>
-  ${sign(490, 372, 120, 'LILY POND', '#fffaf0', 16)}
+  <!-- path up to the Lily Pond, through the pass between two hills -->
+  <path d="M396 545L440 412h22l58 133z" fill="#d9c9a8"/>
   <!-- igloo -->
   <g id="igloo"><path d="M60 600q0-150 120-150t120 150z" fill="#fffaf0" ${st}/><path d="M80 560h200M72 520h216M100 486h160M140 460v40M220 460v40M120 520v40M180 520v40M240 520v40" stroke="#cfe3f5" stroke-width="3"/>
     <path d="M144 600v-50q36-30 72 0v50z" fill="#3a5a7a" ${st}/></g>
   ${itemAt('bongoDrum', 180, 584, 0.42)}
   <!-- a huddle of penguins: Penguin Parade -->
   <g id="huddle">${[[300, 600], [340, 590], [378, 604]].map(([x, y], i) => `<g transform="translate(${x},${y}) scale(.6)"><g class="bob" style="animation-delay:-${i * 0.4}s;animation-duration:1.8s"><path d="M0-92q34 4 34 52q0 36-34 40q-34-4-34-40q0-48 34-52z" fill="#3a3f4b" stroke="${O}" stroke-width="4"/><path d="M0-66q20 4 20 30q0 30-20 32q-20-2-20-32q0-26 20-30z" fill="#fff"/><circle cx="-9" cy="-72" r="4" fill="#fff"/><circle cx="9" cy="-72" r="4" fill="#fff"/><path d="M-6-64h12l-6 7z" fill="#f6a52c"/></g></g>`).join('')}
-    ${sign(340, 506, 150, 'PARADE', '#fffaf0', 20)}</g>
+    <path d="M282 520l10-50M398 520l-10-50M292 476q48 14 96 0" fill="none" stroke="${O}" stroke-width="4"/>
+    ${[0, 1, 2, 3, 4].map((i) => `<path d="M${300 + i * 18} ${478 + (i === 0 || i === 4 ? 0 : 4)}l8 14 8-14z" fill="${['#e2473b', '#ffd54a', '#7cc8f2', '#62b865', '#ff9ec4'][i]}" stroke="${O}" stroke-width="1.500"/>`).join('')}</g>
   <!-- Sunny's show pool -->
   <path d="M600 660q-10-110 200-110t220 110z" fill="#5fb2e8" stroke="#3a8cc4" stroke-width="5"/>
   <path d="M650 610q20-6 40 0M800 590q20-6 40 0M900 630q20-6 40 0" stroke="#d6f1ff" stroke-width="4" fill="none" stroke-linecap="round"/>
@@ -437,7 +433,7 @@ const penguinCove = {
   update(root) { showPile(root, 'coveCoins'); showItem(root, 'bongoDrum'); },
   exits: [
     { dir: 'right', to: 'savanna' },
-    { dir: 'up', to: 'lilyPond', rect: [436, 380, 108, 150], walkX: 490 },
+    { dir: 'up', to: 'lilyPond', rect: [400, 400, 116, 140], walkX: 458 },
   ],
   hotspots: [
     coinSpot('coveCoins', [526, 636, 70, 46], 560, 650),

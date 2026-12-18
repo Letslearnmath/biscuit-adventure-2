@@ -2,7 +2,7 @@
 //
 //                    Hilltop ── Meadow Lane (Meadow Hills, scenes/meadowHills.js)
 //                       │ up
-//   Zoo Gate (scenes/zoo.js) ── Park ── Garden ── Town Square ── Market Lane ── (Coast Path: not built yet)
+//   Zoo Gate (scenes/zoo.js) ── Park ── Garden ── Town Square ── Market Lane ── Coast Path (scenes/coast.js)
 //    │ up      │ in
 //  (Woods)    Home
 //
@@ -22,6 +22,9 @@ import { OLLIE } from '../characters/ollie.js';
 import { CLOVER } from '../characters/clover.js';
 import { ZIBBY, TEACUP } from '../characters/zibby.js';
 import { POD_ART } from './intro.js';
+import { tankPreview, watchTank } from './aquarium.js';
+import { tankState } from '../data/aquarium.js';
+import { game } from '../engine/game.js';
 import { O, st, cloud, maple, tuft, envelope, biscuitHouse, moon, bush, coinPile, sign, balloonEnvelope } from './parts.js';
 
 const quip = (game, id, chance = 0.34) => { if (!game.busy && Math.random() < chance) game.run(() => game.say(id)); };
@@ -102,10 +105,11 @@ const homeArt = () => `
     <path d="M436 494h166" stroke="${O}" stroke-width="4"/><rect x="505" y="486" width="28" height="20" rx="4" fill="#ffd54a" ${st} stroke-width="3"/>
     <path d="M454 520l14 14M484 520l14 14M560 520l14 14" stroke="#e2735f" stroke-width="6" stroke-linecap="round"/></g>
 
-  <!-- aquarium tank (empty for now) -->
+  <!-- aquarium tank (its fish and decorations come from Coral Cove: scenes/aquarium.js) -->
   <rect x="650" y="456" width="200" height="16" rx="5" fill="#8a5a34" ${st}/><path d="M666 472v76M834 472v76" stroke="${O}" stroke-width="10" stroke-linecap="round"/>
   <rect x="660" y="330" width="180" height="126" rx="10" fill="#bfe6ff" fill-opacity=".8" ${st} stroke-width="5"/>
   <path d="M664 360h172" stroke="#7cc8f2" stroke-width="4"/><path d="M664 440q40-14 86 0t86 0v12H664z" fill="#f1dfb8"/>
+  <g id="tank-preview"></g>
   <g class="bob">${[0, 1, 2].map((i) => `<circle cx="${700 + i * 50}" cy="${410 - i * 18}" r="${5 + i}" fill="none" stroke="#fff" stroke-width="2.5"/>`).join('')}</g>
 
   <!-- yarn basket -->
@@ -129,8 +133,11 @@ function zibbyHint() {
   if (!flag('coins_homeCoins') || !flag('coins_parkCoins') || !flag('coins_marketCoins')) return 'zibby_hint_coins';
   if (!flag('visited_meadow')) return 'zibby_hint_fair';
   if (!flag('visited_zoo')) return 'zibby_hint_zoo';
+  if (!flag('visited_coast')) return 'zibby_hint_coast';
   if (hasItem('shinyButton') && !flag('magsTraded')) return 'zibby_hint_mags';
   if (['gigi', 'leo', 'tobias', 'wendell', 'sunny', 'momo', 'ellie', 'fifi'].some((a) => !flag(`helped_${a}`))) return 'zibby_hint_animals';
+  if (!flag('signalDone')) return 'zibby_hint_lighthouse';
+  if (!tankState(game.state).fish.length && (game.state.wallet.coins || 0) >= 10) return 'zibby_hint_tank';
   return 'zibby_hint_play';
 }
 async function tapZibby(game) {
@@ -162,7 +169,7 @@ const home = {
   entries: { default: [700, -1], intro: [520, -1] },
   art: homeArt,
   actors: [{ def: ZIBBY, x: 520, y: 300, scale: 0.62, slot: '#slot-zibby' }],
-  update(root) { showPile(root, 'homeCoins'); },
+  update(root, game) { showPile(root, 'homeCoins'); root.querySelector('#tank-preview').innerHTML = tankPreview(game.state); },
   exits: [{ dir: 'out', to: 'garden', rect: [870, 250, 140, 300], walkX: 930 }],
   hotspots: [
     { id: 'lamp', rect: [326, 330, 56, 100], surprise: lampSurprise },
@@ -172,7 +179,7 @@ const home = {
     { id: 'mirror', rect: [58, 214, 162, 340], walkX: 230, say: 'biscuit_mirror' },
     { id: 'journal', rect: [256, 390, 120, 50], walkX: 320, say: 'biscuit_journal' },
     { id: 'chest', rect: [430, 460, 180, 100], walkX: 520, do: (game) => game.say(game.state.chest.length ? 'biscuit_chest_full' : 'biscuit_chest_empty') },
-    { id: 'tank', rect: [654, 324, 192, 140], walkX: 750, say: 'biscuit_tank' },
+    { id: 'tank', rect: [654, 324, 192, 140], walkX: 750, do: (game) => (tankState(game.state).fish.length || tankState(game.state).decor.length ? watchTank() : game.say('biscuit_tank')) },
     { id: 'zibby', rect: [460, 240, 120, 100], walkX: 560, do: tapZibby },
   ],
   next(game) { return game.flags.seen_garden ? null : 'exit-garden'; },
@@ -312,7 +319,7 @@ const squareArt = () => `
   <path d="M520 512q-40-50 20-90t-6-80q-12-40 26-64" fill="none" stroke="#f1dfb8" stroke-width="30" stroke-linecap="round"/>
   <path d="M520 512q-40-50 20-90t-6-80q-12-40 26-64" fill="none" stroke="#e8d2a2" stroke-width="18" stroke-linecap="round" stroke-dasharray="2 18"/>
   <rect x="600" y="400" width="8" height="58" fill="#8a5a34" ${st} stroke-width="3"/>
-  <path d="M576 388h56l12 12-12 12h-56z" fill="#f6e2c0" ${st} stroke-width="3"/><path d="M604 408v-14M598 398l6-6 6 6" fill="none" stroke="${O}" stroke-width="3" stroke-linecap="round"/>
+  <rect x="580" y="386" width="48" height="28" rx="5" fill="#f6e2c0" ${st} stroke-width="3"/><path d="M604 408v-14M598 398l6-6 6 6" fill="none" stroke="${O}" stroke-width="3" stroke-linecap="round"/>
   ${maple(700, 470, 0.7, 2)}
   <path d="M0 490q512-44 1024 0v278H0z" fill="#8fd16f"/>
   <ellipse cx="520" cy="680" rx="580" ry="130" fill="url(#cobble)" stroke="#d9c08a" stroke-width="4"/>
@@ -477,8 +484,8 @@ const marketArt = () => `
   <path d="M0 470q200-80 420-20t604-30v120H0z" fill="#b5e09a"/>
   <path d="M0 500q512-40 1024 0v268H0z" fill="#8fd16f"/>
   <path d="M0 600q512-30 1024 0v168H0z" fill="url(#cobble)"/>
-  <path d="M0 96q130 60 260 0t260 0 260 0 244 0" fill="none" stroke="${O}" stroke-width="3"/>
-  ${Array.from({ length: 16 }, (_, i) => { const x = 20 + i * 64, y = 96 + Math.sin(((x % 260) / 260) * Math.PI) * 30; return `<path d="M${x - 14} ${y}l14 30 14-30z" fill="${['#ff7a9a', '#ffd54a', '#7cc8f2', '#8fd16f'][i % 4]}" stroke="${O}" stroke-width="2.500" stroke-linejoin="round"/>`; }).join('')}
+  <path d="M0 96q130 60 260 0q130 60 260 0q130 60 260 0q130 60 260 0" fill="none" stroke="${O}" stroke-width="3"/>
+  ${Array.from({ length: 16 }, (_, i) => { const x = 20 + i * 64, t = (x % 260) / 260, y = 96 + 120 * t * (1 - t); return `<path d="M${x - 14} ${y}l14 30 14-30z" fill="${['#ff7a9a', '#ffd54a', '#7cc8f2', '#8fd16f'][i % 4]}" stroke="${O}" stroke-width="2.500" stroke-linejoin="round"/>`; }).join('')}
 
   <!-- Bea's Honey Stand (game 1's stand, moved left) -->
   <g transform="translate(-560,0)">
@@ -541,11 +548,13 @@ async function visitClover(game) {
 async function applesSurprise(game, root) {
   const a = root.querySelector('#apples');
   sfx('rattle');
-  const kids = [...a.children].filter((n) => n.tagName === 'circle').slice(0, 3);
-  await Promise.all(kids.map((k, i) => tween(1000, (t) => k.setAttribute('transform', `translate(${(60 + i * 40) * t},${70 * Math.min(1, t * 2) - (t > 0.5 ? Math.abs(Math.sin(t * 12)) * 8 : 0)})`), (t) => t)));
+  const kids = [...a.children].filter((n) => n.tagName === 'circle').sort((m, n) => +m.getAttribute('cy') - +n.getAttribute('cy')).slice(0, 3);
+  // each apple moves with its stem (the path right after it)
+  const move = (k, v) => { k.setAttribute('transform', v); if (k.nextElementSibling) k.nextElementSibling.setAttribute('transform', v); };
+  await Promise.all(kids.map((k, i) => tween(1000, (t) => move(k, `translate(${(60 + i * 40) * t},${86 * Math.min(1, t * 2) - (t > 0.5 ? Math.abs(Math.sin(t * 12)) * 8 : 0)})`), (t) => t)));
   quip(game, 'biscuit_apples', 0.4);
   await wait(600);
-  kids.forEach((k) => k.removeAttribute('transform'));
+  kids.forEach((k) => { k.removeAttribute('transform'); if (k.nextElementSibling) k.nextElementSibling.removeAttribute('transform'); });
 }
 
 const market = {
@@ -558,7 +567,7 @@ const market = {
   update(root) { showPile(root, 'marketCoins'); },
   exits: [
     { dir: 'left', to: 'square' },
-    { dir: 'right', to: 'coast', soon: 'biscuit_coast_soon' },
+    { dir: 'right', to: 'coastPath' },
   ],
   hotspots: [
     { id: 'apples', rect: [356, 500, 120, 110], surprise: applesSurprise },
@@ -585,9 +594,11 @@ const parkArt = () => `
   <!-- the Whispering Woods, all along the back, with the path into them in the middle -->
   <path d="M-10 480V250q60-60 130-20q60-70 140-20q70-60 140 0q60-40 110-10q50-40 110 0q70-60 140-10q60-50 130 0q60-30 104 10h40v290z" fill="#2f5b3c" ${st} stroke-width="4"/>
   ${[50, 130, 210, 300, 380, 640, 720, 800, 880, 960].map((x, i) => `<path d="M${x} ${400 + (i % 2) * 20}l-48 0 48-${140 + (i % 3) * 20} 48 ${140 + (i % 3) * 20}z" fill="#24492f" ${st} stroke-width="3"/>`).join('')}
-  <path d="M470 470V330q42-50 84 0v140z" fill="#1d3a26"/>
-  <path d="M512 470q-14-50 6-90t-6-60" fill="none" stroke="#c9b48a" stroke-width="40" stroke-linecap="round"/>
+  <path d="M462 470V392q50-56 100 0v78z" fill="#16301f"/>
+  <path d="M458 470V380q-4-30 18-40M566 470V380q4-30-18-40" fill="none" stroke="#5a3a22" stroke-width="16" stroke-linecap="round"/>
+  <path d="M458 470V380q-4-30 18-40M566 470V380q4-30-18-40" fill="none" stroke="#8a5a34" stroke-width="9" stroke-linecap="round"/>
   <path d="M0 470q240-60 520-20t504-30v120H0z" fill="#b5e09a"/>
+  <path d="M478 470h68l28 60h-124z" fill="#d9c9a0"/>
   <!-- a mossy stone wall across the park: the path goes through a gap, the mossy gate is beside it -->
   ${[[-10, 452], [584, 452]].map(([x0, w]) => `<path d="M${x0} 510v-62h${w}v62z" fill="#a9a9a0" ${st}/>`).join('')}
   ${Array.from({ length: 30 }, (_, i) => { const x = 6 + i * 34; return x > 440 && x < 584 ? '' : `<path d="M${x} ${466 + (i % 2) * 22}h22" stroke="#8a8a80" stroke-width="3"/>`; }).join('')}

@@ -8,6 +8,7 @@ import puzzles from './dialogue/puzzles.js';
 import hollow from './dialogue/hollow.js';
 import meadowHills from './dialogue/meadowHills.js';
 import zoo from './dialogue/zoo.js';
+import coast from './dialogue/coast.js';
 import { WORDS, RHYMES, PHONEMES, SPOKEN_WORDS } from './words.js';
 import { FOODS } from './foods.js';
 
@@ -16,7 +17,7 @@ export function voiceFiles() {
   const add = (file, who, kind, text, notes = '', area = 'shared') => rows.push({ file, who, kind, text, notes, area });
 
   // 1. Whole lines and carrier phrases
-  const areas = { common, puzzles, hollow, meadowHills, zoo };
+  const areas = { common, puzzles, hollow, meadowHills, zoo, coast };
   const sceneArea = { puzzles: 'shared', meadowHills: 'meadow' };   // the area name the screens use (scenes/*.js)
   for (const [area, lines] of Object.entries(areas)) {
     for (const [id, [who, text, note]] of Object.entries(lines)) {

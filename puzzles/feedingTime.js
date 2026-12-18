@@ -31,8 +31,7 @@ export default {
     return `<rect width="1024" height="768" fill="url(#skyDay)"/>
       <path d="M-10 420q200-60 420-20t620-10v400H-10z" fill="#e9d48a"/>
       <path d="M0 470q512-40 1024 0v298H0z" fill="#d9c070"/>
-      <path d="M60 420q20-60 60-70q-30 30-20 70zM880 410q30-80 80-80q-40 30-40 80z" fill="#7aa84a" stroke="${O}" stroke-width="3"/>
-      <rect x="140" y="96" width="16" height="190" fill="#8a5a34" stroke="${O}" stroke-width="3"/><rect x="868" y="96" width="16" height="190" fill="#8a5a34" stroke="${O}" stroke-width="3"/>`;
+      <path d="M60 420q20-60 60-70q-30 30-20 70zM880 410q30-80 80-80q-40 30-40 80z" fill="#7aa84a" stroke="${O}" stroke-width="3"/>`;
   },
 
   generate(tier, step) {
@@ -83,7 +82,8 @@ export default {
     // ---- the sign ----
     const signText = tier === 1 ? '' : `The ${animal} eats ${parts.map(([f, n]) => `${n} ${say1(f, n)}`).join(' and ')}.`;
     const lines = signText.length > 30 && parts.length > 1 ? [`The ${animal} eats ${parts[0][1]} ${say1(...parts[0])}`, `and ${parts[1][1]} ${say1(...parts[1])}.`] : [signText];
-    S(`<rect x="150" y="104" width="724" height="${tier === 1 ? 150 : lines.length > 1 ? 150 : 110}" rx="18" fill="#c98f5a" stroke="${O}" stroke-width="5"/>
+    S(`<rect x="140" y="96" width="16" height="190" fill="#8a5a34" stroke="${O}" stroke-width="3"/><rect x="868" y="96" width="16" height="190" fill="#8a5a34" stroke="${O}" stroke-width="3"/>
+      <rect x="150" y="104" width="724" height="${tier === 1 ? 150 : lines.length > 1 ? 150 : 110}" rx="18" fill="#c98f5a" stroke="${O}" stroke-width="5"/>
       <rect x="164" y="118" width="696" height="${tier === 1 ? 122 : lines.length > 1 ? 122 : 82}" rx="12" fill="#fff3d6" stroke="${O}" stroke-width="3"/>
       ${tier === 1 ? `<text x="430" y="206" text-anchor="end" font-size="84" fill="#3a2412" style="font-family:${READ_FONT}">${parts[0][1]}</text>
         ${pic(ZOO_FOOD[parts[0][0]], 446, 128, 100)}<text x="562" y="200" font-size="56" fill="#3a2412" style="font-family:${READ_FONT}">${say1(...parts[0])}</text>`

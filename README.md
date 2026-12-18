@@ -5,17 +5,20 @@ adventure for tablets, for children ages 5–8 (K–2 phonics, reading and math)
 CSS and JavaScript modules, no build step, no dependencies, works offline once installed.
 It starts from a copy of game 1's engine.
 
-**Current build: Phase 2c: Maple Hollow, Meadow Hills (the country fair) and the Zoo.**
-Zibby's crash-landing opening, six Maple Hollow screens, three fair screens and five Zoo screens:
+**Current build: Phase 2d: Maple Hollow, Meadow Hills (the country fair), the Zoo, and the
+Lighthouse and Ocean with Biscuit's fish tank.** Zibby's crash-landing opening, six Maple
+Hollow screens, three fair screens, five Zoo screens and five seaside screens:
 
 ```
                                                               Ride Hill
                                                                  │ up
-                                        Hilltop ── Meadow Lane ── Carnival Midway
-                                           │ up
- Penguin Cove ── Savanna ── Zoo Gate ── Park ── Garden ── Town Square ── Market Lane ── (Coast Path)
-     │ up                     │ up       │ up      │ in
- Lily Pond             Jungle House   (Woods)    Home
+                                        Hilltop ── Meadow Lane ── Carnival Midway       Lamp Room
+                                           │ up                                            │ up
+                                                                                       Lighthouse
+                                                                                           │ up
+ Penguin Cove ── Savanna ── Zoo Gate ── Park ── Garden ── Town Square ── Market Lane ── Coast Path ── Beach ── Dock
+     │ up                     │ up       │ up      │ in                                                      │ down
+ Lily Pond             Jungle House   (Woods)    Home                                            (Mermaid Palace)
 ```
 
 What works now:
@@ -25,8 +28,8 @@ What works now:
   Leave the game alone for 15 seconds and every exit shows a bouncing arrow (they also flash
   for a moment when a screen opens).
 - **Coins.** The wallet (top left) fills at the end of every puzzle visit: 6 / 8 / 10 coins
-  by level, +2 for a perfect visit (no hints). Six piles of 4 hidden coins (Home, Park,
-  Market Lane, Meadow Lane, the Midway, Ride Hill) can each be found once.
+  by level, +2 for a perfect visit (no hints). Piles of 4 hidden coins (Home, Park, Market
+  Lane, the fair, the Zoo, the Beach and the Dock's lobster trap) can each be found once.
 - **The four Maple Hollow carry-over puzzles,** repeatable for coins: Mail Sort (Pip, Town
   Square), Recipe Cards and Make Change (Rosie's Food Truck, Town Square), Bee Count (Bea,
   Market Lane). Signal Light is included and ready for the Lighthouse.
@@ -56,6 +59,30 @@ What works now:
   and Animal Sound Match (rhymes, clapping syllables, short or long vowels).
   Zoo surprises: the peacock fans its tail, the anteater sneezes, monkeys swing across the
   Jungle House, and Gigi sniffs Biscuit's hat once she is warm.
+- **The Lighthouse and Ocean** (walk right from Market Lane):
+  - Coast Path: Walter the Walrus and **Coral Cove Aquarium**, which sells 6 fish and 6
+    decorations for Biscuit's tank (5 to 20 coins). The seagull on the fence steals Biscuit's
+    hat and brings it back.
+  - Beach: Sandy the Hermit Crab's tide pools (**Tide Pool Count**: one more / one less to 10,
+    add and subtract within 10 with the number sentence, then spoken word problems to 20, all
+    shown in ten-frames). Tap the bottle in the waves: it washes in with the **Bottle Map** for
+    the Woods. The crabs dance, and a wave knocks the sandcastle down (it gets rebuilt).
+  - Dock: **Dockside Sea Supply** (Captain Clementine: Scuba Mask 30, Flippers 30, Air Tank 40;
+    worn gear, so it goes to the wardrobe, not Rolly), **Word Fishing** with Clementine (catch the
+    fish with the sight word: pre-primer, first grade, second grade; harder levels add look-alike
+    words like was / saw), hidden coins in the lobster trap, and the dive point at the end of
+    the dock (the Mermaid Palace comes in a later phase; Biscuit says what gear she needs).
+  - Lighthouse: Captain Clementine, and the foghorn (Biscuit's ears wiggle).
+  - Lamp Room: **Signal Light** at the great lamp (it shines after the signals are sent, and so
+    does the lighthouse from outside), and a telescope that shows the floating Sky Islands.
+- **Shops** all work the same way now (the Zoo Gift Shop too): tap an item and the shopkeeper
+  says its name and price; a green button buys it. If Biscuit can't afford it yet, a row of
+  coins shows how many more she needs. A green tick marks things she already has.
+- **Biscuit's fish tank** at home shows what she has bought. Tap it for watch mode: the tank
+  fills the screen, fish wander, guppies school, the clownfish hides in the seaweed, fish swim
+  through the coral arch, the treasure chest burps bubbles, and the pufferfish puffs up when
+  tapped. Tap the glass and the fish come to look; the food button sprinkles flakes they race
+  to; the light button dims the room (the diver's lamp glows). 12 fish and 6 decorations fit.
 - **Separate math and reading levels** in the grown-ups' menu.
 - **Rolly holds 8 items.** If Rolly is full, Pip takes the new item home to the Toy Chest.
 - **The Shiny Button** at the bottom of the Town Square fountain (the first link of the
@@ -66,10 +93,10 @@ What works now:
   rooster, the town clock's cuckoo, the squirrel that steals Biscuit's hat, ducks that follow
   Biscuit along the pond, plus a swing, kite, dandelions, rolling apples, a lamp and a yarn ball.
 
-Placeholders in this build (Biscuit says a line instead): the wardrobe mirror, Journal desk,
-Toy Chest grid, aquarium, flower plots, Clover's seed shelves, the oak's tiny door, the mossy
-gate, the Journal (stickers are saved but not shown yet), and the exits to the Woods and the
-Coast Path.
+Placeholders in this build (Biscuit says a line instead): the wardrobe mirror (scuba gear is
+saved but not worn yet), Journal desk, Toy Chest grid, flower plots, Clover's seed shelves, the
+oak's tiny door, the mossy gate, the Journal (stickers are saved but not shown yet), the exit
+to the Woods and the dive down to the Mermaid Palace.
 
 ## Run it on your computer
 
@@ -121,9 +148,10 @@ put the `voice/` folder next to `index.html` and run it from this folder.
   with different words, so copying game 1's audio folder in can't play a wrong line.
 - `data/dialogue/meadowHills.js` holds the fair lines. Sentences in Carousel Sentences are
   whole lines (`cs_s_..`), so they can be recorded too.
-- `data/dialogue/zoo.js` holds the Zoo lines.
+- `data/dialogue/zoo.js` holds the Zoo lines, `data/dialogue/coast.js` the seaside lines.
 - New speakers: `zibby`, `clover`, `mo`, `jo`, `pepper`, `gran`, `dot`, `hattie`, `gigi`, `leo`,
-  `tobias`, `wendell`, `sunny`, `momo`, `mags`, `ellie`, `fifi` (and `narrator` for the opening). The voice pipeline's `cast.json` has a description for each, ready for auditions.
+  `tobias`, `wendell`, `sunny`, `momo`, `mags`, `ellie`, `fifi`, `walter`, `sandy` (and `narrator`
+  for the opening). Captain Clementine is game 1's voice. The voice pipeline's `cast.json` has a description for each, ready for auditions.
 - New single words (sight words, bossy r words, compound words) are listed in
   `SPOKEN_WORDS` in `data/words.js`; the pipeline and `voice-list.html` include them.
 
@@ -135,12 +163,15 @@ css/style.css                        layout and shared animations
 engine/                              reusable engine (scenes.js now holds the screen graph,
                                      wallet.js the coins, save.js the "bom:" saves)
 scenes/                              title, the opening (intro.js), Maple Hollow (hollow.js),
-                                     Meadow Hills (meadowHills.js), the Zoo (zoo.js)
+                                     Meadow Hills (meadowHills.js), the Zoo (zoo.js), the seaside
+                                     (coast.js), the shared shop window (shop.js) and the fish
+                                     tank's watch mode (aquarium.js)
 puzzles/                             the five carry-over puzzles from game 1, the six fair
                                      puzzles, and kit.js (shared coins, buttons, glows)
-characters/                          SVG puppets (Zibby, Clover, the fair folk in fair.js and the
-                                     Zoo animals in zoo.js are new)
-data/                                word bank, pictures, items, dialogue, jump list
+characters/                          SVG puppets (Zibby, Clover, the fair folk in fair.js, the
+                                     Zoo animals in zoo.js and Walter and Sandy in coast.js are new)
+data/                                word bank, pictures, items and scuba gear (items.js), the
+                                     aquarium catalog (aquarium.js), dialogue, jump list
 audio/                               optional recordings
 ```
 
@@ -167,4 +198,10 @@ is worked out from the exit that leads back.
 - From the Park, walk left into the Zoo. Help all eight animals (the grown-ups' menu Wallet
   button adds coins for the Gift Shop), trade the Shiny Button to Mags, then talk to Hattie
   for the Fuel Tank. Play the three Zoo puzzles at each level.
+- From Market Lane, walk right to the sea. Meet Walter, then buy a few fish (the Wallet button
+  in the grown-ups' menu adds coins) and visit them at home in watch mode: tap the glass, feed
+  them, turn the light off. Fill the tank to 12 fish to see Walter's "full" line.
+- On the Beach play Tide Pool Count, tap the bottle for the Bottle Map, and climb the path up
+  the rock to the Lighthouse and the Lamp Room (Signal Light, the telescope). On the Dock play
+  Word Fishing, buy the scuba set, and tap the ladder at the end of the dock.
 - Install to the home screen, turn on airplane mode, and play again.

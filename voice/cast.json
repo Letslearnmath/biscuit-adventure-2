@@ -134,6 +134,61 @@
       "voiceId": "yzB8aikTrJTezs5koAX2",
       "description": "Big, energetic female carnival host, ringmaster sparkle, loud and welcoming but warm. American accent.",
       "generatedVoiceId": "yzB8aikTrJTezs5koAX2"
+    },
+    "gigi": {
+      "voiceId": "0YIGe8luMEht3A55XX70",
+      "description": "Gentle, sweet young female giraffe, soft and a little dreamy, slightly shivery when cold. American accent.",
+      "generatedVoiceId": "0YIGe8luMEht3A55XX70"
+    },
+    "leo": {
+      "voiceId": "ybAIae6mcrkp8m6RzqK2",
+      "description": "Warm, proud male lion, deep but friendly and a little vain, never scary. American accent.",
+      "generatedVoiceId": "ybAIae6mcrkp8m6RzqK2"
+    },
+    "tobias": {
+      "voiceId": "VpQcIAMNHMpsEXaA1OBq",
+      "description": "Very old, slow, kind male tortoise, soft and creaky, wise grandfather voice. American accent.",
+      "generatedVoiceId": "VpQcIAMNHMpsEXaA1OBq"
+    },
+    "wendell": {
+      "voiceId": "qhHTsAaYyrixosAkRC9t",
+      "description": "Small, high, soft cartoon penguin voice, timid and hesitant, then bursting with happy excitement. Light American accent.",
+      "generatedVoiceId": "qhHTsAaYyrixosAkRC9t"
+    },
+    "sunny": {
+      "voiceId": "G8CmvBZ04tlGGpnjdyiX",
+      "description": "Bubbly, showy female sea lion performer, bright and bouncy, loves an audience. American accent.",
+      "generatedVoiceId": "G8CmvBZ04tlGGpnjdyiX"
+    },
+    "momo": {
+      "voiceId": "nyw1dENaD5ckg7fH8ZzH",
+      "description": "Playful, giggly young male monkey, fast and rhythmic, full of energy. American accent.",
+      "generatedVoiceId": "nyw1dENaD5ckg7fH8ZzH"
+    },
+    "mags": {
+      "voiceId": "eM01Fix3846NmH6hOOa6",
+      "description": "Chatty, sparkly female magpie, quick and a little dramatic, delighted by shiny things. British accent.",
+      "generatedVoiceId": "eM01Fix3846NmH6hOOa6"
+    },
+    "ellie": {
+      "voiceId": "FUwUeXbAqGT5YRLqO5hy",
+      "description": "Warm, gentle young female elephant, slow and sweet, a little sad then joyful. American accent.",
+      "generatedVoiceId": "FUwUeXbAqGT5YRLqO5hy"
+    },
+    "fifi": {
+      "voiceId": "ZnlmGMdNVzG0fZVMarpy",
+      "description": "Graceful, dainty female flamingo, light and musical, a touch of French flair.",
+      "generatedVoiceId": "ZnlmGMdNVzG0fZVMarpy"
+    },
+    "walter": {
+      "voiceId": "hNJNVlgY6UFy5I4eDvq6",
+      "description": "Deep, slow, gentle old male walrus who runs an aquarium shop; warm and a little grand, says 'splendid'. American accent.",
+      "generatedVoiceId": "hNJNVlgY6UFy5I4eDvq6"
+    },
+    "sandy": {
+      "voiceId": "cgWfiMMkmLLD1SwXikVS",
+      "description": "Quick, bubbly, cheerful young female hermit crab; high and bright, a little breathless with excitement. American accent.",
+      "generatedVoiceId": "cgWfiMMkmLLD1SwXikVS"
     }
   }
 }

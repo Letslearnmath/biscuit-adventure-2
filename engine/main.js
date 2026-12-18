@@ -21,11 +21,13 @@ import puzzleLines from '../data/dialogue/puzzles.js';
 import hollowLines from '../data/dialogue/hollow.js';
 import meadowLines from '../data/dialogue/meadowHills.js';
 import zooLines from '../data/dialogue/zoo.js';
+import coastLines from '../data/dialogue/coast.js';
 import { title } from '../scenes/title.js';
 import { intro } from '../scenes/intro.js';
 import hollowScenes from '../scenes/hollow.js';
 import meadowScenes from '../scenes/meadowHills.js';
 import zooScenes from '../scenes/zoo.js';
+import coastScenes from '../scenes/coast.js';
 import mailSort from '../puzzles/mailSort.js';
 import recipeCards from '../puzzles/recipeCards.js';
 import makeChange from '../puzzles/makeChange.js';
@@ -40,16 +42,19 @@ import rollerCoasterHops from '../puzzles/rollerCoasterHops.js';
 import feedingTime from '../puzzles/feedingTime.js';
 import penguinParade from '../puzzles/penguinParade.js';
 import animalSoundMatch from '../puzzles/animalSoundMatch.js';
+import tidePoolCount from '../puzzles/tidePoolCount.js';
+import wordFishing from '../puzzles/wordFishing.js';
 
 registerLines(commonLines);
 registerLines(puzzleLines);
 registerLines(hollowLines);
 registerLines(meadowLines);
 registerLines(zooLines);
-registerScenes({ title, intro, ...hollowScenes, ...meadowScenes, ...zooScenes });
+registerLines(coastLines);
+registerScenes({ title, intro, ...hollowScenes, ...meadowScenes, ...zooScenes, ...coastScenes });
 registerPuzzles([mailSort, recipeCards, makeChange, beeCount, signalLight,
   lemonadeStand, popcornCart, ringToss, duckPond, carouselSentences, rollerCoasterHops,
-  feedingTime, penguinParade, animalSoundMatch]);
+  feedingTime, penguinParade, animalSoundMatch, tidePoolCount, wordFishing]);
 
 // ---- game context ----
 game.state = loadState();

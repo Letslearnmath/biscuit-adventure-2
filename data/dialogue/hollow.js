@@ -71,7 +71,6 @@ export default {
   clover_hi_01: ['clover', "Hello, Biscuit! I'm Clover. Welcome to Sprout's Seed Shop!"],
   clover_hi_02: ['clover', 'My magic seeds grow a little every time you finish a puzzle. Fairies love the flowers!'],
   clover_soon: ['clover', 'My seed shelves are almost ready. Come back soon!'],
-  biscuit_coast_soon: ['biscuit', 'This road goes to the sea. I can hear the waves! Not today, though.'],
   biscuit_apples: ['biscuit', 'Whoa! Rolling apples!'],
 
   // ---- Park ----

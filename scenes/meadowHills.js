@@ -22,7 +22,7 @@ const GROUND = 650, SCALE = 0.78;
 const sun = (x, y) => `<g class="pulse" style="transform-origin:${x}px ${y}px;animation-duration:3s"><circle cx="${x}" cy="${y}" r="70" fill="url(#glowGold)"/><circle cx="${x}" cy="${y}" r="38" fill="#ffd54a" stroke="#f6a52c" stroke-width="4"/></g>`;
 const bunting = (y, x0 = -20, x1 = 1044, sag = 30) => {
   const n = 16, cols = ['#e2473b', '#ffd54a', '#7cc8f2', '#62b865', '#ff9ec4'];
-  const pt = (t) => [x0 + (x1 - x0) * t, y + Math.sin(Math.PI * t) * sag];
+  const pt = (t) => [x0 + (x1 - x0) * t, y + 4 * sag * t * (1 - t)];
   return `<path d="M${x0} ${y}Q${(x0 + x1) / 2} ${y + sag * 2} ${x1} ${y}" fill="none" stroke="${O}" stroke-width="3"/>
     ${Array.from({ length: n }, (_, i) => { const [x, yy] = pt((i + 0.5) / n); return `<path d="M${x - 14} ${yy}h28l-14 26z" fill="${cols[i % 5]}" stroke="${O}" stroke-width="2.500" stroke-linejoin="round"/>`; }).join('')}`;
 };
@@ -165,17 +165,17 @@ async function balloonLift(game, root) {
   const m = root.querySelector('#balloonMouse');
   const at = (y, r = 0) => m.setAttribute('transform', `translate(${410 + Math.sin(y / 30) * 12},${610 - y}) rotate(${r})`);
   sfx('whoosh');
-  quip(game, 'biscuit_balloons', 0.7);
-  await tween(1800, (t) => at(220 * t, Math.sin(t * 9) * 6));
+  quip(game, 'biscuit_balloons', 1);
+  await tween(4200, (t) => at(220 * t, Math.sin(t * 12) * 6), (t) => t);
   // he lets one balloon go and drifts back down
   const one = S(`<ellipse rx="20" ry="25" fill="${BALLOONS[4]}" stroke="${O}" stroke-width="3"/><path d="M0 25q-6 20 4 40" fill="none" stroke="${O}" stroke-width="1.500"/>`, { 'pointer-events': 'none' }, root);
   const bunch = m.querySelector('.bob'), last = bunch.querySelectorAll('ellipse')[4];
   if (last) last.style.visibility = 'hidden';
   sfx('pop');
   tween(2600, (t) => one.setAttribute('transform', `translate(${462 + 40 * t},${238 - 340 * t})`), (t) => t).then(() => one.remove());
-  await tween(1600, (t) => at(220 * (1 - t), Math.sin(t * 7) * 4));
+  await tween(3400, (t) => at(220 * (1 - t), Math.sin(t * 9) * 4), (t) => t);
   at(0);
-  quip(game, 'biscuit_balloons_back', 0.7);
+  quip(game, 'biscuit_balloons_back', 1);
   await wait(4000);
   if (last) last.style.visibility = '';
   floating = false;
@@ -197,11 +197,11 @@ const meadowLane = {
   ],
   hotspots: [
     { id: 'balloons', rect: [370, 420, 84, 200], surprise: balloonLift },
-    { id: 'steam', rect: [880, 400, 70, 60], surprise: pieHeart },
+    { id: 'steam', rect: [860, 400, 56, 60], surprise: pieHeart },
     coinSpot('laneCoins', [500, 560, 70, 50], 536, 570),
     { id: 'twins', rect: [116, 380, 228, 232], walkX: 230, do: visitTwins },
     { id: 'pepper', rect: [580, 360, 240, 260], walkX: 660, do: visitPepper },
-    { id: 'gran', rect: [818, 470, 194, 142], walkX: 860, do: visitGran },
+    { id: 'gran', rect: [818, 470, 96, 142], walkX: 860, do: visitGran },
   ],
   next() {
     if (!flag('lemonadeDone')) return 'twins';
@@ -451,7 +451,9 @@ async function ferrisWheel(game) {
   const root = game.root, restore = takeBiscuit(game);
   // ride to the top
   const gond = root.querySelector('.gondola[data-i="2"]');
-  const mini = createPuppet(BISCUIT, gond).setPos(0, 32, 0.22);
+  // Biscuit sits IN the gondola: drawn before the cup, so the cup's front hides her legs
+  const mini = createPuppet(BISCUIT, gond).setPos(0, 36, 0.26);
+  gond.insertBefore(mini.node, gond.lastElementChild);
   game.talkers.biscuit = mini;
   const spin = root.querySelector('#wheelSpin');
   const turn = (from, to, ms) => tween(ms, (t) => { const r = from + (to - from) * t; spin.setAttribute('transform', `rotate(${(r * 180) / Math.PI} ${WHEEL[0]} ${WHEEL[1]})`); placeGondolas(root, r); });
@@ -479,10 +481,11 @@ async function panorama(game) {
       <g transform="translate(-200,40) scale(.55)"><g class="bob"><path d="M-90 0q90-30 180 0q-30 60-90 70q-60-10-90-70z" fill="#a8713f" ${st}/><path d="M-90 0q90-30 180 0q-90 16-180 0z" fill="#8fd16f" ${st} stroke-width="3"/></g></g></g>
     ${moon(900, 90, 36)}
     <!-- the sea and the Lighthouse -->
-    <path d="M620 420q200-14 410 0v348H620z" fill="#5fb2e8"/><path d="M660 450q20-6 40 0M760 470q20-6 40 0M880 446q20-6 40 0" stroke="#d6f1ff" stroke-width="4" fill="none" stroke-linecap="round"/>
-    <path d="M800 420l12-130h28l12 130z" fill="#fffaf0" ${st} stroke-width="3"/><path d="M806 380h40M802 410h48" stroke="#e2473b" stroke-width="12"/><path d="M810 290h32v-20h-32z" fill="#ffd54a" ${st} stroke-width="3"/><path d="M806 270l20-16 20 16z" fill="#e2473b" ${st} stroke-width="3"/>
+    <path d="M560 510q230-12 470 0v258H560z" fill="#5fb2e8"/><path d="M700 560q20-6 40 0M800 590q20-6 40 0M900 548q20-6 40 0" stroke="#d6f1ff" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M780 512q46-30 92 0z" fill="#9aa1ad" ${st} stroke-width="3"/>
+    <g transform="translate(0,90)"><path d="M800 420l12-130h28l12 130z" fill="#fffaf0" ${st} stroke-width="3"/><path d="M806 380h40M802 410h48" stroke="#e2473b" stroke-width="12"/><path d="M810 290h32v-20h-32z" fill="#ffd54a" ${st} stroke-width="3"/><path d="M806 270l20-16 20 16z" fill="#e2473b" ${st} stroke-width="3"/></g>
     <!-- the land -->
-    <path d="M-10 768V440q200-40 420-10q160 20 260 6q20 0 30 30v302z" fill="#a6d98a"/>
+    <path d="M-10 768V440q200-40 420-10q150 20 210 30q40 10 70 80v228z" fill="#a6d98a"/>
     <!-- the Zoo -->
     <g transform="translate(170,430)"><path d="M-70 0v-50h140v50" fill="#e8b25a" ${st} stroke-width="3"/><path d="M-80-50q80-50 160 0z" fill="#62b865" ${st} stroke-width="3"/>
       <path d="M20-30v-80M20-110q14-4 18 6" stroke="#f6b23c" stroke-width="10" stroke-linecap="round" fill="none"/><circle cx="16" cy="-60" r="3" fill="#a8713f"/><circle cx="24" cy="-84" r="3" fill="#a8713f"/>
@@ -496,7 +499,7 @@ async function panorama(game) {
     <path d="M60 700h904" stroke="#ffd54a" stroke-width="14"/>`, { 'pointer-events': 'all' }, stage.fx);
   v.style.opacity = 0;
   await tween(500, (t) => { v.style.opacity = t; });
-  const spots = [[170, 380, 'biscuit_ferris_zoo'], [826, 350, 'biscuit_ferris_lighthouse'], [660, 200, 'biscuit_ferris_sky'], [400, 570, 'biscuit_ferris_home']];
+  const spots = [[170, 380, 'biscuit_ferris_zoo'], [826, 440, 'biscuit_ferris_lighthouse'], [660, 200, 'biscuit_ferris_sky'], [400, 570, 'biscuit_ferris_home']];
   for (const [x, y, line] of spots) {
     const r = el('circle', { cx: x, cy: y, r: 90, fill: 'none', stroke: '#ffe066', 'stroke-width': 10, class: 'hintglow' }, v);
     r.style.transformBox = 'fill-box'; r.style.transformOrigin = '50% 50%';

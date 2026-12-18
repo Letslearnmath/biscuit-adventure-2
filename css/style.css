@@ -121,6 +121,6 @@ body.paused * { animation-play-state: paused !important; }
 @keyframes zibbob { from { transform: rotate(-12deg); } to { transform: rotate(12deg); } }
 .pm span { font-weight: bold; }
 /* game 2: the Zoo */
-.shiver { animation: shiver .12s linear infinite; }
-@keyframes shiver { 50% { transform: translateX(2px); } }
+.shiver { animation: shiver .2s ease-in-out infinite; }
+@keyframes shiver { 50% { transform: translateX(1.5px); } }
 .thought { pointer-events: none; }

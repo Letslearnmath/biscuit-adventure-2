@@ -2,7 +2,7 @@
 // Strategy: pre-cache the whole app on install, then serve from cache first
 // and refresh each file in the background (updates show on the next launch).
 // When you add a new file (scene, puzzle, data), add it to SHELL and bump VERSION.
-const VERSION = 'v5-voice-preload';
+const VERSION = 'v7-coast';
 // Caches are shared with game 1 (same site). Game 1 deletes every cache whose name starts with
 // "biscuit-", so this game's caches start with "bom-" and it only ever deletes its own.
 const CACHE = 'bom-' + VERSION;
@@ -13,6 +13,7 @@ const SHELL = [
   'characters/biscuit.js',
   'characters/clementine.js',
   'characters/clover.js',
+  'characters/coast.js',
   'characters/fair.js',
   'characters/moe.js',
   'characters/ollie.js',
@@ -21,7 +22,9 @@ const SHELL = [
   'characters/zibby.js',
   'characters/zoo.js',
   'css/style.css',
+  'data/aquarium.js',
   'data/areas.js',
+  'data/dialogue/coast.js',
   'data/dialogue/common.js',
   'data/dialogue/hollow.js',
   'data/dialogue/meadowHills.js',
@@ -75,10 +78,15 @@ const SHELL = [
   'puzzles/ringToss.js',
   'puzzles/rollerCoasterHops.js',
   'puzzles/signalLight.js',
+  'puzzles/tidePoolCount.js',
+  'puzzles/wordFishing.js',
+  'scenes/aquarium.js',
+  'scenes/coast.js',
   'scenes/hollow.js',
   'scenes/intro.js',
   'scenes/meadowHills.js',
   'scenes/parts.js',
+  'scenes/shop.js',
   'scenes/title.js',
   'scenes/zoo.js',
   'voice-list.html',

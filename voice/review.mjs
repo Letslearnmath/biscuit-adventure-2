@@ -33,7 +33,8 @@ async function clipsPayload() {
         status: s.status, chosen: s.chosen, override: sayAs[c.id] || '',
         takes: s.takes.map((t) => ({ n: t.n, url: `/takes/${t.file.split(path.sep).join('/')}`, failures: t.failures, transcript: t.transcript, duration: t.duration })) };
     }),
-    notGenerated: clips.filter((c) => !state.clips[c.id] && !c.optional).length,
+    notGenerated: clips.filter((c) => !state.clips[c.id] && !c.optional && !fs.existsSync(path.join(AUDIO_DIR, c.file))).length,
+    handMade: clips.filter((c) => !state.clips[c.id] && fs.existsSync(path.join(AUDIO_DIR, c.file))).length,
   };
 }
 

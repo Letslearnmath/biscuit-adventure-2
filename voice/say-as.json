@@ -41,5 +41,16 @@
   "pp_bigger": "is bigger than...",
   "pp_smaller": "is smaller than...",
   "as_q_rhyme": "Which one rhymes with...",
-  "as_q_claps": "Clap it out! How many claps are in..."
+  "as_q_claps": "Clap it out! How many claps are in...",
+  "word_I": "I...",
+  "word_a": "A:",
+  "tp_there_are": "There are:",
+  "tp_there_is": "There is:",
+  "tp_wp_have": "Look! In my tide pool there are...",
+  "tp_wave_brings": "A wave brings...",
+  "tp_wave_takes": "A wave takes...",
+  "tp_start_at": "Start at...",
+  "wf_q": "Catch the fish that says...",
+  "wf_q_short": "Catch...",
+  "wf_starts": "Look for this letter at the start. The word is..."
 }

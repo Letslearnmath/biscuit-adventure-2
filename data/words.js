@@ -109,3 +109,18 @@ export const VOWEL_WORDS = {
 };
 SPOKEN_WORDS.push(...ZOO_ANIMALS, ...Object.keys(ZOO_FOOD), ...Object.values(ZOO_FOOD), 'the', 'eats', 'berry', 'leaf',
   ...Object.values(SYLLABLES).flat(), ...VOWEL_WORDS.long.map(([w]) => w), ...VOWEL_WORDS.short.map(([w]) => w));
+
+// ---- game 2: the Lighthouse and Ocean ----
+/** Word Fishing: sight words by grade (Dolch lists). Look-alikes make harder distractors. */
+export const SIGHT_WORDS = {
+  1: ['the', 'see', 'I', 'a', 'and', 'can', 'go', 'to', 'is', 'it', 'my', 'we', 'you', 'up', 'look', 'play', 'red', 'big', 'come', 'here', 'me', 'in', 'not', 'one'],
+  2: ['said', 'was', 'they', 'have', 'of', 'what', 'when', 'were', 'there', 'could', 'from', 'some', 'then', 'them', 'any', 'again', 'every', 'know', 'once', 'over', 'put', 'old', 'by', 'has'],
+  3: ['because', 'around', 'would', 'which', 'why', 'always', 'before', 'both', 'been', 'found', 'does', 'very', 'their', 'those', 'write', 'these', 'upon', 'sleep', 'right', 'first', 'many', 'wash', 'buy', 'gave'],
+};
+export const LOOKALIKE = [['was', 'saw'], ['the', 'then', 'them', 'they', 'there', 'their', 'these', 'those'], ['were', 'where', 'when', 'what'], ['of', 'off', 'for', 'from'],
+  ['said', 'sad', 'say'], ['come', 'came', 'some'], ['could', 'would', 'should'], ['been', 'bean'], ['which', 'with', 'witch'], ['found', 'round', 'around'],
+  ['here', 'her', 'there'], ['you', 'your'], ['once', 'one'], ['know', 'now', 'no'], ['does', 'goes'], ['write', 'white', 'right'], ['before', 'after'], ['why', 'way', 'when'],
+  ['see', 'sea', 'bee'], ['is', 'it', 'in', 'if'], ['big', 'dig', 'pig'], ['can', 'cat', 'car'], ['go', 'to', 'so'], ['my', 'me', 'by'], ['look', 'took', 'book']];
+/** Tide Pool Count: the little creatures in the pools (singular, plural). */
+export const CRITTERS = [['starfish', 'starfish'], ['crab', 'crabs'], ['shell', 'shells'], ['snail', 'snails'], ['fish', 'fish']];
+SPOKEN_WORDS.push(...SIGHT_WORDS[1], ...SIGHT_WORDS[2], ...SIGHT_WORDS[3], ...LOOKALIKE.flat(), ...CRITTERS.flat());

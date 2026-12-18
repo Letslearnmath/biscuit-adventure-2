@@ -73,4 +73,32 @@ export const ITEMS = {
       <rect x="40" y="8" width="20" height="12" rx="4" fill="#5a6478"/><path d="M26 44h48M26 62h48" stroke="#9aa1ad" stroke-width="4"/>
       <path d="M44 48l12 0-8 12h10l-16 18 4-14h-8z" fill="#ffd54a" stroke-width="2.500"/></g>`,
   },
+
+  // ---- the Lighthouse and Ocean ----
+  bottleMap: {
+    name: 'Bottle Map', line: 'item_bottlemap',
+    art: `<g stroke="${O}" stroke-width="3.500" stroke-linejoin="round"><path d="M30 30h40v8q12 8 12 24v24q0 8-8 8H26q-8 0-8-8V62q0-16 12-24z" fill="#bfeadc" fill-opacity=".85"/>
+      <rect x="38" y="16" width="24" height="16" rx="3" fill="#c98f5a"/><rect x="30" y="52" width="40" height="34" rx="4" fill="#f1dfb8" transform="rotate(-8 50 69)"/>
+      <path d="M38 76l8-10 8 6 8-12" fill="none" stroke="#e2473b" stroke-width="3" stroke-dasharray="4 4" transform="rotate(-8 50 69)"/><path d="M26 44q-4 10-2 20" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>`,
+  },
+};
+
+// Worn gear (it goes to the wardrobe, not Rolly). Bought at Dockside Sea Supply.
+export const GEAR = {
+  scubaMask: {
+    name: 'Scuba Mask', price: 30, line: 'clem_scubamask',
+    art: `<g stroke="${O}" stroke-width="3.500" stroke-linejoin="round"><path d="M14 50q36-26 72 0" fill="none" stroke="#3a3f4b" stroke-width="8"/>
+      <path d="M18 40h64q6 0 6 8v14q0 12-12 12H62l-12-10-12 10H24q-12 0-12-12V48q0-8 6-8z" fill="#ffd54a"/>
+      <path d="M24 46h52q4 0 4 4v8q0 8-8 8H62l-12-8-12 8H28q-8 0-8-8v-8q0-4 4-4z" fill="#bfe6ff"/><path d="M28 50l8-2" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>`,
+  },
+  flippers: {
+    name: 'Flippers', price: 30, line: 'clem_flippers',
+    art: `<g stroke="${O}" stroke-width="3.500" stroke-linejoin="round"><path d="M22 20h20v26l10 36q-8 10-24 10t-20-10l8-36z" fill="#3fb3a8"/><path d="M58 14h20v26l10 36q-8 10-24 10t-20-10l8-36z" fill="#3fb3a8"/>
+      <path d="M22 34h20M58 28h20" stroke="#2a8a80" stroke-width="5"/></g>`,
+  },
+  airTank: {
+    name: 'Air Tank', price: 40, line: 'clem_airtank',
+    art: `<g stroke="${O}" stroke-width="3.500" stroke-linejoin="round"><rect x="32" y="20" width="36" height="70" rx="16" fill="#e2473b"/><rect x="42" y="8" width="16" height="14" rx="3" fill="#9aa1ad"/>
+      <path d="M58 14q20 0 20 20v20" fill="none" stroke="#3a3f4b" stroke-width="5"/><path d="M32 46h36" stroke="#fffaf0" stroke-width="6"/></g>`,
+  },
 };

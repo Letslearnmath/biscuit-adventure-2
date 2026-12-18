@@ -82,7 +82,7 @@ function render() {
   const rows = data.clips.filter((c) =>
     (tab === 'all' || (tab === 'phoneme' ? c.kind === 'phoneme' : c.status === tab)) &&
     (!area || c.area === area) && (!q || (c.id + ' ' + c.text).toLowerCase().includes(q)));
-  $('#count').textContent = `${rows.length} clips` + (data.notGenerated ? ` · ${data.notGenerated} not generated yet` : '');
+  $('#count').textContent = `${rows.length} clips` + (data.notGenerated ? ` · ${data.notGenerated} not generated yet` : '') + (data.handMade ? ` · ${data.handMade} recorded by hand (kept)` : '');
   $('#main').innerHTML = rows.length ? rows.map(card).join('') : `<p class="empty">${tab === 'fail' ? 'Nothing needs listening. 🎉' : 'No clips here.'}</p>`;
 }
 

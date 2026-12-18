@@ -76,6 +76,9 @@ const SOUNDS = {
   croak() { for (let i = 0; i < 5; i++) tone(150 + (i % 2) * 40, i * 0.07, 0.07, { type: 'square', gain: 0.07 }); },
   thud() { tone(140, 0, 0.14, { to: 60, gain: 0.4 }); },
   creak() { tone(220, 0, 0.3, { type: 'sawtooth', to: 330, gain: 0.05 }); },
+  foghorn() { tone(110, 0, 1.6, { type: 'sawtooth', gain: 0.16 }); tone(82, 0, 1.6, { type: 'sawtooth', gain: 0.12 }); tone(165, 0.05, 1.4, { gain: 0.08 }); },
+  squawk() { tone(1400, 0, 0.12, { type: 'sawtooth', to: 900, gain: 0.08 }); tone(1300, 0.16, 0.2, { type: 'sawtooth', to: 800, gain: 0.08 }); },
+  wave() { noise(0, 1.4, { f: 400, to: 1600, gain: 0.22 }); noise(0.6, 1.0, { type: 'highpass', f: 2000, gain: 0.08 }); },
   scale() { SCALE.forEach((f, i) => tone(f, i * 0.1, 0.25, { type: 'triangle', gain: 0.14 })); },
 };
 
