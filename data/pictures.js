@@ -85,3 +85,23 @@ Object.assign(PICS, {
   leaves: `<path d="M50 90q-4-40 30-74q8 40-30 74z" fill="#62b865"/><path d="M50 90q4-34-30-60q-8 36 30 60z" fill="#4f9d52"/><path d="M50 90q12-30 24-58M50 90q-8-24-26-48" fill="none"/>`,
   rabbit: `<path d="M38 40q-10-36 2-36q10 4 6 36zM62 40q10-36-2-36q-10 4-6 36z" fill="#e6e2da"/><ellipse cx="50" cy="70" rx="28" ry="22" fill="#e6e2da"/><circle cx="50" cy="44" r="18" fill="#e6e2da"/>${dot(43, 42, 3)}${dot(57, 42, 3)}<path d="M47 50h6l-3 4z" fill="#f48fb1"/>`,
 });
+
+// ---- game 2: Spell Casting (rhyme swaps, one-letter changes, magic e) ----
+Object.assign(PICS, {
+  pin: `<path d="M30 76L70 30" stroke-width="5"/><circle cx="72" cy="28" r="12" fill="#e2473b"/><circle cx="68" cy="24" r="3" fill="#fff" stroke="none"/><path d="M30 76l-8 10" stroke-width="3"/>`,
+  pen: `<path d="M24 82l8-24 46-46 16 16-46 46z" fill="#3f8fd6"/><path d="M24 82l8-24 16 16z" fill="#f6e2c0"/><path d="M24 82l3-9 6 6z" fill="${K}"/><path d="M66 24l16 16" stroke-width="3"/>`,
+  mug: `<path d="M72 38q20 0 18 16q-2 14-20 12" fill="none" stroke-width="7"/><rect x="18" y="26" width="56" height="58" rx="10" fill="#f6a52c"/><path d="M34 46q12-8 24 0q-12 8-24 0z" fill="#fff"/><path d="M38 18q-4-8 2-12M54 18q-4-8 2-12" fill="none"/>`,
+  wig: `<path d="M20 80q-10-60 30-66q40 6 30 66q-10-10-12-30q-18 10-36 0q-2 20-12 30z" fill="#f6c94a"/><path d="M30 40q20 10 40 0" fill="none"/><path d="M26 64q4 10 0 18M74 64q-4 10 0 18" fill="none"/>`,
+  can: `<rect x="26" y="18" width="48" height="68" rx="6" fill="#cfd4dc"/><ellipse cx="50" cy="20" rx="24" ry="6" fill="#e3e7ee"/><rect x="26" y="38" width="48" height="30" fill="#e2473b"/><path d="M38 53h24" stroke="#fff" stroke-width="4"/>`,
+  pan: `<path d="M62 54h34" stroke-width="9"/><path d="M62 54h34" stroke="#3a2412" stroke-width="5"/><ellipse cx="38" cy="54" rx="32" ry="16" fill="#5a6478"/><ellipse cx="38" cy="50" rx="26" ry="10" fill="#8a93a3"/>`,
+  cap: `<path d="M16 62q0-38 36-38t34 34z" fill="#3f8fd6"/><path d="M60 58q26-4 36 6q-14 8-38 2z" fill="#2f6fae"/><circle cx="50" cy="24" r="5" fill="#ffd54a"/><path d="M24 50q22-8 44 0" fill="none" stroke="#fff" stroke-width="3"/>`,
+  map: `<path d="M12 24l24-8 28 8 24-8v60l-24 8-28-8-24 8z" fill="#f1dfb8"/><path d="M36 16v60M64 24v60" fill="none" stroke-width="2"/><path d="M22 60q14-16 26-4t28-20" fill="none" stroke="#e2473b" stroke-width="3" stroke-dasharray="5 4"/><path d="M70 30l8 8M78 30l-8 8" stroke="#e2473b" stroke-width="4"/>`,
+  bun: `<path d="M14 64q0-40 36-40t36 40z" fill="#e8b25a"/><rect x="12" y="62" width="76" height="16" rx="8" fill="#d99a3e"/>${[[34, 40], [50, 34], [64, 42], [44, 50]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="3" ry="1.800" fill="#fffaf0" stroke="none"/>`).join('')}`,
+  cape: `<path d="M36 18h28l4 8q16 30 24 64H8q8-34 24-64z" fill="#e2473b"/><path d="M36 18q14 10 28 0" fill="#7a2f2f"/><circle cx="50" cy="24" r="5" fill="#ffd54a"/><path d="M30 50q-6 20-10 36M70 50q6 20 10 36" fill="none" stroke="#b33" stroke-width="3"/>`,
+  kit: `<rect x="14" y="30" width="72" height="54" rx="8" fill="#fffaf0"/><path d="M38 30v-10h24v10" fill="none" stroke-width="5"/><path d="M44 46h12v10h10v12H56v10H44V68H34V56h10z" fill="#e2473b"/>`,
+  cub: `<circle cx="28" cy="28" r="12" fill="#8a5a34"/><circle cx="72" cy="28" r="12" fill="#8a5a34"/><circle cx="50" cy="54" r="32" fill="#a8713f"/><ellipse cx="50" cy="66" rx="14" ry="11" fill="#e8c890"/><ellipse cx="50" cy="60" rx="6" ry="4" fill="${K}"/>${dot(38, 48)}${dot(62, 48)}<path d="M46 70q4 4 8 0" fill="none"/>`,
+  pine: `<rect x="44" y="76" width="12" height="18" fill="#8a5a34"/><path d="M50 6L20 46h14L14 78h72L66 46h14z" fill="#3f8f52"/><path d="M30 60l10-4M60 52l10 4M42 34l8-4" fill="none" stroke="#2f6f3f" stroke-width="3"/>`,
+  tub: `<path d="M8 44h84v8q0 30-42 30T8 52z" fill="#fffaf0"/><path d="M8 44h84" stroke-width="6"/><path d="M22 84l-4 8M78 84l4 8" stroke-width="5"/>${[[30, 38], [44, 32], [60, 36], [72, 30]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="7" fill="#d6f1ff"/>`).join('')}`,
+  tube: `<path d="M30 14h40l-4 60H34z" fill="#3fb5b0"/><rect x="40" y="74" width="20" height="14" rx="3" fill="#fffaf0"/><path d="M28 14h44" stroke-width="6"/><path d="M38 34h24M38 46h18" stroke="#fff" stroke-width="4"/>`,
+  cane: `<path d="M44 94V34q0-22 18-22t18 22v6" fill="none" stroke-width="14"/><path d="M44 94V34q0-22 18-22t18 22v6" fill="none" stroke="#fffaf0" stroke-width="9"/><path d="M44 86v-8M44 66v-8M44 46v-8M50 18l6 8M70 16l2 10M78 30h-8" stroke="#e2473b" stroke-width="5"/>`,
+});

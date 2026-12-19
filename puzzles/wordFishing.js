@@ -4,6 +4,7 @@
 //   Tier 1: pre-primer words (the, see, I ...).
 //   Tier 2: first-grade words (said, was, they ...).
 //   Tier 3: second-grade words (because, around, would ...).
+// Biscuit reads out the word to catch (so the shared word clips are used); Clementine hosts.
 // The adaptive step chooses the other fish: different first letters, then any words,
 // then look-alikes (was / saw, there / their).
 import { el, S, O, pick, shuffle, flash, anim, tween, sparkles, rand } from '../engine/svg.js';
@@ -60,14 +61,15 @@ export default {
 
   check(a) { return a === round.word; },
 
-  prompt(r) { return [L(r === 0 ? 'wf_q' : 'wf_q_short'), Wd(round.word, '.')]; },
+  // Biscuit says the word, so the game's one set of word recordings is reused (no Clementine copies).
+  prompt(r) { return { segs: [], after: (say) => say([L(r === 0 ? 'wf_q' : 'wf_q_short'), Wd(round.word, '.')], 'biscuit') }; },
 
   hint(level) {
     const { word, view } = round;
     if (level >= 3) return { segs: [L('wf_last')] };
-    if (level === 2) return { segs: [L('wf_here'), Wd(word, '.')] };
+    if (level === 2) return { segs: [], after: (say) => say([L('wf_here'), Wd(word, '.')], 'biscuit') };
     view.letter();
-    return { segs: [L('wf_starts'), Wd(word, '.')] };
+    return { segs: [], after: (say) => say([L('wf_starts'), Wd(word, '.')], 'biscuit') };
   },
 
   mount(layer, api) {

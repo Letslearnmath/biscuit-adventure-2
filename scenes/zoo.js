@@ -187,8 +187,8 @@ const gateArt = () => `
   <path d="M-10 460q200-60 420-30t620-20v120H-10z" fill="#b5e09a"/>
   <!-- the Jungle House: a glasshouse full of jungle plants, at the top of the path -->
   <g>
-    <path d="M150 300q-10-60 20-110" fill="none" stroke="#8a5a34" stroke-width="12" stroke-linecap="round"/>
-    ${[[-70, -20], [-30, -50], [20, -48], [60, -14], [0, -70]].map(([dx, dy]) => `<path d="M170 192q${dx * 0.5} ${dy - 10} ${dx} ${dy + 30}q${-dx * 0.2} ${-dy * 0.4 - 6} ${-dx} ${-dy - 30}z" fill="#3f9d4a" stroke="${O}" stroke-width="3" stroke-linejoin="round"/>`).join('')}
+    <path d="M164 404q-6-56 6-102" fill="none" stroke="#8a5a34" stroke-width="10" stroke-linecap="round"/>
+    ${[[-70, -20], [-30, -50], [20, -48], [60, -14], [0, -70]].map(([dx, dy]) => `<path d="M170 304q${dx * 0.35} ${dy * 0.7 - 7} ${dx * 0.7} ${dy * 0.7 + 21}q${-dx * 0.14} ${-dy * 0.28 - 4} ${-dx * 0.7} ${-dy * 0.7 - 21}z" fill="#3f9d4a" stroke="${O}" stroke-width="3" stroke-linejoin="round"/>`).join('')}
     <path d="M60 410V320q110-120 220 0v90z" fill="#bfe6ff" fill-opacity=".75" ${st}/>
     ${[[100, 360, 34, '#4f9d52'], [140, 340, 40, '#62b865'], [210, 345, 42, '#4f9d52'], [250, 372, 28, '#62b865']].map(([x, y, r, c]) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 0.6}" fill="${c}" stroke="${O}" stroke-width="2.500" transform="rotate(${x > 170 ? 24 : -24} ${x} ${y})"/>`).join('')}
     <circle cx="118" cy="372" r="7" fill="#ff7a9a" stroke="${O}" stroke-width="2"/><circle cx="232" cy="362" r="7" fill="#ffd54a" stroke="${O}" stroke-width="2"/>
@@ -334,14 +334,14 @@ const savannaArt = () => `
   <rect x="40" y="540" width="170" height="16" rx="5" fill="#c98f5a" ${st}/><path d="M60 556l-14 56M190 556l14 56M70 590h110" stroke="${O}" stroke-width="7" stroke-linecap="round"/>
   ${itemAt('readingGlasses', 150, 526, 0.5)}
   <!-- Tobias's book -->
-  <g transform="translate(344,606) rotate(-8)"><rect x="-26" y="-34" width="52" height="40" rx="4" fill="#3f8fd6" ${st} stroke-width="3"/><path d="M0-34v40" stroke="${O}" stroke-width="2.500"/></g>
+  <g transform="translate(326,612) rotate(-8)"><rect x="-26" y="-34" width="52" height="40" rx="4" fill="#3f8fd6" ${st} stroke-width="3"/><path d="M0-34v40" stroke="${O}" stroke-width="2.500"/></g>
   <g id="slot-tobias"></g>
   <!-- Feeding Time: two zebras grazing at a feeding trough full of food -->
   <g id="trough">
-    ${zebra(410, 606, 0.85, 1)}
     <path d="M446 570h84l-8 36h-68z" fill="#c98f5a" ${st}/><path d="M454 606l-6 22M514 606l6 22" stroke="${O}" stroke-width="7" stroke-linecap="round"/>
     <path d="M450 572q14-16 28-4q12-14 24-2q12-12 26 6z" fill="#e8c95a" ${st} stroke-width="3"/>
-    <circle cx="474" cy="562" r="7" fill="#e2473b" stroke="${O}" stroke-width="2"/><path d="M496 556l16 18" stroke="#f6a52c" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="486" cy="562" r="7" fill="#e2473b" stroke="${O}" stroke-width="2"/><path d="M500 556l16 18" stroke="#f6a52c" stroke-width="7" stroke-linecap="round"/>
+    ${zebra(404, 618, 0.9, 1)}
   </g>
   <!-- the rock (with a brush behind it) and Leo's puddle -->
   ${itemAt('maneBrush', 604, 540, 0.5)}
@@ -559,7 +559,7 @@ const pondArt = () => `
   <g class="bob" style="animation-duration:2.4s">${itemAt('stripedBall', 520, 576, 0.5)}</g>
   <g id="slot-ellie"></g>
   <g id="slot-fifi"></g>
-  ${coinPile(940, 660, 'pondCoins')}
+  ${coinPile(64, 548, 'pondCoins')}
   <path d="M60 800q-20-70 20-130" fill="none" stroke="#f1dfb8" stroke-width="90" stroke-linecap="round"/>
   <g id="slot-biscuit"></g>`;
 
@@ -573,7 +573,7 @@ const lilyPond = {
   update(root) { showPile(root, 'pondCoins'); showItem(root, 'stripedBall'); },
   exits: [{ dir: 'down', to: 'penguinCove', rect: [20, 640, 170, 110], walkX: 110 }],
   hotspots: [
-    coinSpot('pondCoins', [906, 630, 70, 46], 940, 645),
+    coinSpot('pondCoins', [30, 518, 70, 46], 64, 536),
     itemSpot('stripedBall', [480, 540, 80, 80], 'biscuit_found_ball', 420),
     animalSpot('ellie', [140, 420, 200, 190], 360),
     animalSpot('fifi', [740, 380, 140, 240], 700),

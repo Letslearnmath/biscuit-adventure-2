@@ -11,6 +11,13 @@ import { sfx } from './sfx.js';
 import { ITEMS } from '../data/items.js';
 
 // Items that ride in Rolly's side pocket (never take a slot) are marked pocket: true in items.js.
+// The pocket is a little pouch shown under the wallet, top left, and holds up to 2 things (the Magic Wand and the
+// Wishing Snow Globe). An item can have a `use` (set with setItemUse) that runs when it is
+// tapped instead of Biscuit naming it, and a `drop(pt)` for being dragged out over the scene.
+const uses = {}, drops = {};
+export function setItemUse(id, fn) { uses[id] = fn; }
+export function setItemDrop(id, fn) { drops[id] = fn; }
+const POCKET = [[-454, -590], [-398, -590]];   // the pocket's two wells (stage 58,112 and 114,112)
 
 const WX = 512, WY = 702;              // centre of the wagon bar on the stage
 export const ROLLY_SIZE = 8;
@@ -27,32 +34,49 @@ const WAGON = `
   <path d="M-286-31h572" stroke="#f4786a" stroke-width="7" stroke-linecap="round"/>
   ${SLOTS.map((x) => `<rect x="${x - 33}" y="-27" width="66" height="58" rx="13" fill="#fff3d6" stroke="${O}" stroke-width="3.500"/>`).join('')}`;
 
-let wagon = null, wagonArt = null, itemLayer = null;
+const POUCH = `<path d="M-486-626h120v62q0 14-14 14h-92q-14 0-14-14z" fill="#3f7fc4" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M-486-626q60 16 120 0" fill="#5c9ad8" stroke="${O}" stroke-width="4"/>
+  ${POCKET.map(([x, y]) => `<rect x="${x - 24}" y="${y - 22}" width="48" height="48" rx="11" fill="#fff3d6" stroke="${O}" stroke-width="3"/>`).join('')}`;
+
+let wagon = null, wagonArt = null, itemLayer = null, pouch = null;
 
 export function initInventory() {
   wagon = el('g', { id: 'wagon', transform: `translate(${WX},${WY})` }, stage.ui);
+  pouch = S(POUCH, {}, wagon);
   wagonArt = S(WAGON, {}, wagon);
   itemLayer = el('g', {}, wagon);      // items sit in the wells, on top of the wagon
   renderInventory();
 }
 
-export const hasItem = (id) => game.state.inv.includes(id);
+const pocketOf = () => game.state.pocket || (game.state.pocket = []);
+export const hasItem = (id) => game.state.inv.includes(id) || pocketOf().includes(id);
+/** The pocket item's node, e.g. to make the wand glow while it is switched on. */
+export const pocketNode = (id) => itemLayer && itemLayer.querySelector(`[data-item="${id}"]`);
 
 export function renderInventory() {
   itemLayer.textContent = '';
-  game.state.inv.forEach((id, i) => {
+  const pocket = pocketOf();
+  pouch.style.display = pocket.length ? '' : 'none';
+  const all = [...game.state.inv.map((id, i) => [id, SLOTS[i % SLOTS.length], ITEM_S, ITEM_Y]),
+    ...pocket.map((id, i) => [id, POCKET[i % 2][0], 0.42, POCKET[i % 2][1] - 21])];
+  all.forEach(([id, cx, sc, iy]) => {
     const item = ITEMS[id];
     if (!item) return;
-    const x0 = SLOTS[i % SLOTS.length] - 50 * ITEM_S, y0 = ITEM_Y;
-    const g = S(`${item.art}<rect width="100" height="100" fill="transparent" pointer-events="all"/>`, { class: 'hot' }, itemLayer);
-    const put = (dx, dy, s = ITEM_S) => g.setAttribute('transform', `translate(${x0 + dx},${y0 + dy}) scale(${s})`);
+    const x0 = cx - 50 * sc, y0 = iy;
+    const g = S(`${item.art}<rect width="100" height="100" fill="transparent" pointer-events="all"/>`, { class: 'hot', 'data-item': id }, itemLayer);
+    const put = (dx, dy, s = sc) => g.setAttribute('transform', `translate(${x0 + dx},${y0 + dy}) scale(${s})`);
     put(0, 0);
     let dx = 0, dy = 0;
     draggable(g, {
-      onTap() { sfx('pop'); if (!game.busy) game.run(() => game.say(item.line)); },
+      onTap() {
+        sfx('pop');
+        if (uses[id]) { if (!game.busy || id === 'magicWand') uses[id](game); return; }
+        if (!game.busy) game.run(() => game.say(item.line));
+      },
       onStart() { sfx('pop'); },
       onMove(mx, my) { dx = mx; dy = my - 20; put(dx - 19, dy - 19, 1); },   // grows to full size while dragged
       onDrop(pt) {
+        if (drops[id] && !dropTarget(id, pt)) { put(0, 0); drops[id](pt); return; }
         const h = dropTarget(id, pt);
         if (h && !game.busy) {
           put(0, 0);
@@ -70,6 +94,19 @@ export function renderInventory() {
 /** Give Biscuit an item: it flies from (x,y) into the wagon. */
 export async function addItem(id, from = { x: 512, y: 300 }) {
   if (hasItem(id) || game.state.chest.includes(id)) return;
+  if (ITEMS[id] && ITEMS[id].pocket) {                     // the side pocket never fills up
+    const p = pocketOf(), x = WX + POCKET[p.length % 2][0] - 21, y = WY + POCKET[p.length % 2][1] - 21;
+    const fly = S(ITEMS[id].art, {}, stage.fx);
+    sfx('chime');
+    sparkles(stage.fx, from.x, from.y, 8);
+    await tween(700, (t) => fly.setAttribute('transform', `translate(${from.x - 50 + (x - from.x + 50) * t},${from.y - 50 + (y - from.y + 50) * t - Math.sin(t * Math.PI) * 120}) scale(${1.3 - 0.88 * t})`));
+    fly.remove();
+    p.push(id);
+    saveState(game.state);
+    renderInventory();
+    sfx('rattle');
+    return;
+  }
   if (game.state.inv.length >= ROLLY_SIZE) {             // full wagon: Pip takes it home
     sfx('chime');
     sparkles(stage.fx, from.x, from.y, 8);
@@ -97,6 +134,7 @@ export async function addItem(id, from = { x: 512, y: 300 }) {
 
 export function removeItem(id) {
   game.state.inv = game.state.inv.filter((k) => k !== id);
+  game.state.pocket = pocketOf().filter((k) => k !== id);
   saveState(game.state);
   renderInventory();
 }

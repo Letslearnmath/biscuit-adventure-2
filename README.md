@@ -5,9 +5,10 @@ adventure for tablets, for children ages 5–8 (K–2 phonics, reading and math)
 CSS and JavaScript modules, no build step, no dependencies, works offline once installed.
 It starts from a copy of game 1's engine.
 
-**Current build: Phase 2d: Maple Hollow, Meadow Hills (the country fair), the Zoo, and the
-Lighthouse and Ocean with Biscuit's fish tank.** Zibby's crash-landing opening, six Maple
-Hollow screens, three fair screens, five Zoo screens and five seaside screens:
+**Current build: Phase 2e: Maple Hollow, Meadow Hills (the country fair), the Zoo, the
+Lighthouse and Ocean with Biscuit's fish tank, and the Whispering Woods and Witch Hut.**
+Zibby's crash-landing opening, six Maple Hollow screens, three fair screens, five Zoo screens,
+five seaside screens, the looping Woods and Hazel's two Witch Hut screens:
 
 ```
                                                               Ride Hill
@@ -18,7 +19,11 @@ Hollow screens, three fair screens, five Zoo screens and five seaside screens:
                                                                                            │ up
  Penguin Cove ── Savanna ── Zoo Gate ── Park ── Garden ── Town Square ── Market Lane ── Coast Path ── Beach ── Dock
      │ up                     │ up       │ up      │ in                                                      │ down
- Lily Pond             Jungle House   (Woods)    Home                                            (Mermaid Palace)
+ Lily Pond             Jungle House   Woods ┐    Home                                            (Mermaid Palace)
+                                        │ 5 │ mossy gate (once solved)
+                                Witch Hut ──┘
+                                        │ in
+                                    Hut inside
 ```
 
 What works now:
@@ -75,6 +80,31 @@ What works now:
   - Lighthouse: Captain Clementine, and the foghorn (Biscuit's ears wiggle).
   - Lamp Room: **Signal Light** at the great lamp (it shines after the signals are sent, and so
     does the lighthouse from outside), and a telescope that shows the floating Sky Islands.
+- **The Whispering Woods and the Witch Hut** (up from the Park):
+  - The Woods are one look-alike screen with four exits. On each step one small thing is odd,
+    and it shows the way: up at the thin rock, right at the laughing kookaburra, up past the
+    ring of red mushrooms, left at the hollow log, up by the sleepy owl. A wrong turn goes back
+    to the start with a giggling breeze; three wrong turns (or any move down) blow Biscuit back
+    to the Park. The path is the same in every game.
+  - The **Bottle Map** (tap it in Rolly) shows the path as a reading puzzle: pictures and arrows
+    at reading level 1, short phrases ("up at rock") at level 2, full sentences at level 3. Tap
+    any word to hear it.
+  - Hazel's clearing: Hazel the Hedgehog Witch, the **Rocket Fins** in the grass, the mossy gate
+    back to the Park (it stays open once the Woods are solved), the path back into the Woods,
+    and surprises (a broom that sweeps by itself, a winking pumpkin, a teapot cauldron that
+    burps, minty herbs). Hidden coins here and inside.
+  - Inside the hut: **Potion Brewing** at the bench (count scoops; add two ingredients and
+    heavier / lighter; measure in spoons and fill a jar to a quarter, half, three quarters or
+    the top) and **Spell Casting** at the spellbook (rhyme swaps, change one letter, magic e;
+    pick the change, tap Hazel's wand, and the thing really changes). Jars rattle on the shelf.
+  - Hazel's presents: 3 visits of Potion Brewing give the **Shrinking Potion** (it refills; drop
+    it on the oak's tiny door in the garden), 3 visits of Spell Casting give the **Magic Wand**,
+    and then the **Wishing Snow Globe**.
+  - **Rolly's side pocket** (top left, under the wallet) holds the wand and the snow globe and
+    never fills up. Tap the wand to switch it on, then tap anywhere for fireworks (at most 60
+    sparks at once); tap it again to put it away. Tap the snow globe to pick a place (Home, Town
+    Square, Zoo Gate, Lighthouse Dock, Witch Hut; places not visited yet are greyed out) and
+    arrive in a swirl of snow.
 - **Shops** all work the same way now (the Zoo Gift Shop too): tap an item and the shopkeeper
   says its name and price; a green button buys it. If Biscuit can't afford it yet, a row of
   coins shows how many more she needs. A green tick marks things she already has.
@@ -95,8 +125,8 @@ What works now:
 
 Placeholders in this build (Biscuit says a line instead): the wardrobe mirror (scuba gear is
 saved but not worn yet), Journal desk, Toy Chest grid, flower plots, Clover's seed shelves, the
-oak's tiny door, the mossy gate, the Journal (stickers are saved but not shown yet), the exit
-to the Woods and the dive down to the Mermaid Palace.
+oak's tiny door (the Fairy Garden comes next; the Shrinking Potion is ready for it), the
+Journal (stickers are saved but not shown yet) and the dive down to the Mermaid Palace.
 
 ## Run it on your computer
 

@@ -36001,9 +36001,9 @@
       "mtime": 1797499057153.2693
     },
     "wf_q_short": {
-      "fingerprint": "5f313c1125c31815",
+      "fingerprint": "cee1364da7001618",
       "status": "approved",
-      "chosen": 4,
+      "chosen": 7,
       "takes": [
         {
           "n": 1,
@@ -36072,19 +36072,157 @@
             ]
           ],
           "at": "2026-12-18T06:20:50.416Z"
+        },
+        {
+          "n": 5,
+          "file": "wf_q_short\\take-5.mp3",
+          "seed": 4277,
+          "failures": [],
+          "transcript": "Catch",
+          "duration": 0.597,
+          "words": [
+            [
+              "Catch...",
+              0,
+              0.765
+            ]
+          ],
+          "at": "2026-12-19T08:20:16.769Z"
+        },
+        {
+          "n": 6,
+          "file": "wf_q_short\\take-6.mp3",
+          "seed": 4284,
+          "failures": [],
+          "transcript": "Catch",
+          "duration": 0.584,
+          "words": [
+            [
+              "Catch...",
+              0,
+              0.68
+            ]
+          ],
+          "at": "2026-12-19T08:23:54.514Z"
+        },
+        {
+          "n": 7,
+          "file": "wf_q_short\\take-7.mp3",
+          "seed": 4291,
+          "failures": [],
+          "transcript": "Catch",
+          "duration": 0.585,
+          "words": [
+            [
+              "Catch:...",
+              0,
+              0.837
+            ]
+          ],
+          "at": "2026-12-19T08:24:08.634Z"
+        },
+        {
+          "n": 8,
+          "file": "wf_q_short\\take-8.mp3",
+          "seed": 4298,
+          "failures": [],
+          "transcript": "Catch",
+          "duration": 0.625,
+          "words": [
+            [
+              "Catch:.......",
+              0,
+              0.922
+            ]
+          ],
+          "at": "2026-12-19T08:24:15.985Z"
+        },
+        {
+          "n": 9,
+          "file": "wf_q_short\\take-9.mp3",
+          "seed": 4305,
+          "failures": [
+            "loudness -21.5 LUFS, target -18",
+            "heard \"Catch the\""
+          ],
+          "transcript": "Catch the",
+          "duration": 1.514,
+          "words": [
+            [
+              "Catch",
+              0,
+              0.524
+            ]
+          ],
+          "at": "2026-12-19T08:24:32.114Z"
+        },
+        {
+          "n": 10,
+          "file": "wf_q_short\\take-10.mp3",
+          "seed": 5312,
+          "failures": [
+            "heard \"Catch the\""
+          ],
+          "transcript": "Catch the",
+          "duration": 1.483,
+          "words": [
+            [
+              "Catch",
+              0,
+              0.523
+            ]
+          ],
+          "at": "2026-12-19T08:24:33.198Z"
+        },
+        {
+          "n": 11,
+          "file": "wf_q_short\\take-11.mp3",
+          "seed": 6319,
+          "failures": [
+            "loudness -20.8 LUFS, target -18",
+            "heard \"Catch the\""
+          ],
+          "transcript": "Catch the",
+          "duration": 1.355,
+          "words": [
+            [
+              "Catch",
+              0,
+              0.521
+            ]
+          ],
+          "at": "2026-12-19T08:24:34.256Z"
+        },
+        {
+          "n": 12,
+          "file": "wf_q_short\\take-12.mp3",
+          "seed": 7326,
+          "failures": [
+            "heard \"Catch the\""
+          ],
+          "transcript": "Catch the",
+          "duration": 1.352,
+          "words": [
+            [
+              "Catch",
+              0,
+              0.531
+            ]
+          ],
+          "at": "2026-12-19T08:24:35.231Z"
         }
       ],
       "text": "Catch",
-      "say": "Catch...",
-      "speaker": "clementine",
+      "say": "Catch [the]",
+      "speaker": "biscuit",
       "kind": "phrase",
       "area": "coast",
-      "mtime": 1797574849950.0874
+      "mtime": 1797668648362.653
     },
     "wf_starts": {
-      "fingerprint": "7cdd3b0162ae0dec",
+      "fingerprint": "636956b2dcca5cd3",
       "status": "approved",
-      "chosen": 2,
+      "chosen": 3,
       "takes": [
         {
           "n": 1,
@@ -36207,19 +36345,80 @@
             ]
           ],
           "at": "2026-12-18T06:21:04.628Z"
+        },
+        {
+          "n": 3,
+          "file": "wf_starts\\take-3.mp3",
+          "seed": 4263,
+          "failures": [],
+          "transcript": "Look for this letter at the start. The word is",
+          "duration": 3.454,
+          "words": [
+            [
+              "Look",
+              0,
+              0.24
+            ],
+            [
+              "for",
+              0.32,
+              0.48
+            ],
+            [
+              "this",
+              0.6,
+              0.72
+            ],
+            [
+              "letter",
+              0.8,
+              1.12
+            ],
+            [
+              "at",
+              1.2,
+              1.28
+            ],
+            [
+              "the",
+              1.32,
+              1.36
+            ],
+            [
+              "start.",
+              1.44,
+              2.32
+            ],
+            [
+              "The",
+              2.4,
+              2.48
+            ],
+            [
+              "word",
+              2.56,
+              2.88
+            ],
+            [
+              "is...",
+              3.04,
+              3.76
+            ]
+          ],
+          "at": "2026-12-19T08:20:18.260Z"
         }
       ],
       "text": "Look for this letter at the start. The word is",
       "say": "Look for this letter at the start. The word is...",
-      "speaker": "clementine",
+      "speaker": "biscuit",
       "kind": "phrase",
       "area": "coast",
-      "mtime": 1797574864349.8806
+      "mtime": 1797668417968.8513
     },
     "wf_here": {
-      "fingerprint": "bb8f5c1bd0ff073d",
+      "fingerprint": "7fbb8e3536b8374d",
       "status": "approved",
-      "chosen": 1,
+      "chosen": 2,
       "takes": [
         {
           "n": 1,
@@ -36256,19 +36455,55 @@
             ]
           ],
           "at": "2026-12-17T09:17:43.077Z"
+        },
+        {
+          "n": 2,
+          "file": "wf_here\\take-2.mp3",
+          "seed": 4256,
+          "failures": [],
+          "transcript": "Here it is. It says",
+          "duration": 1.68,
+          "words": [
+            [
+              "Here",
+              0,
+              0.24
+            ],
+            [
+              "it",
+              0.32,
+              0.4
+            ],
+            [
+              "is.",
+              0.56,
+              0.88
+            ],
+            [
+              "It",
+              1.04,
+              1.2
+            ],
+            [
+              "says",
+              1.28,
+              1.68
+            ]
+          ],
+          "at": "2026-12-19T08:20:18.113Z"
         }
       ],
       "text": "Here it is. It says",
       "say": "Here it is. It says",
-      "speaker": "clementine",
+      "speaker": "biscuit",
       "kind": "phrase",
       "area": "coast",
-      "mtime": 1797499062793.8462
+      "mtime": 1797668417873.047
     },
     "wf_q": {
-      "fingerprint": "2214617a4e580c60",
+      "fingerprint": "5285454e4519afe3",
       "status": "approved",
-      "chosen": 3,
+      "chosen": 4,
       "takes": [
         {
           "n": 1,
@@ -36379,14 +36614,50 @@
             ]
           ],
           "at": "2026-12-18T06:20:41.533Z"
+        },
+        {
+          "n": 4,
+          "file": "wf_q\\take-4.mp3",
+          "seed": 4270,
+          "failures": [],
+          "transcript": "Catch the fish that says",
+          "duration": 1.763,
+          "words": [
+            [
+              "Catch",
+              0,
+              0.284
+            ],
+            [
+              "the",
+              0.364,
+              0.444
+            ],
+            [
+              "fish",
+              0.604,
+              0.844
+            ],
+            [
+              "that",
+              0.924,
+              1.084
+            ],
+            [
+              "says...",
+              1.164,
+              1.884
+            ]
+          ],
+          "at": "2026-12-19T08:20:17.150Z"
         }
       ],
       "text": "Catch the fish that says",
       "say": "Catch the fish that says...",
-      "speaker": "clementine",
+      "speaker": "biscuit",
       "kind": "phrase",
       "area": "coast",
-      "mtime": 1797574841239.3284
+      "mtime": 1797668416882.9192
     },
     "wf_last": {
       "fingerprint": "57e0dcd2c046698f",
@@ -41029,6 +41300,7981 @@
       "kind": "word",
       "area": "shared",
       "mtime": 1797499153249.74
+    },
+    "biscuit_woods_arrive": {
+      "fingerprint": "bac38a542b53fe62",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "biscuit_woods_arrive\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "The Whispering Woods. Every path looks the same",
+          "duration": 3.922,
+          "words": [
+            [
+              "The",
+              0,
+              0.141
+            ],
+            [
+              "Whispering",
+              0.221,
+              0.781
+            ],
+            [
+              "Woods!",
+              0.941,
+              1.741
+            ],
+            [
+              "Every",
+              1.981,
+              2.301
+            ],
+            [
+              "path",
+              2.461,
+              2.781
+            ],
+            [
+              "looks",
+              2.861,
+              3.101
+            ],
+            [
+              "the",
+              3.181,
+              3.261
+            ],
+            [
+              "same.",
+              3.341,
+              4.141
+            ]
+          ],
+          "at": "2026-12-19T08:20:19.621Z"
+        }
+      ],
+      "text": "The Whispering Woods! Every path looks the same.",
+      "say": "The Whispering Woods! Every path looks the same.",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668419352.7014
+    },
+    "biscuit_woods_nomap": {
+      "fingerprint": "264d6492035e4c19",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "biscuit_woods_nomap\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Look for the one thing that is different. Maybe it shows the way",
+          "duration": 4.212,
+          "words": [
+            [
+              "Look",
+              0,
+              0.24
+            ],
+            [
+              "for",
+              0.32,
+              0.4
+            ],
+            [
+              "the",
+              0.48,
+              0.56
+            ],
+            [
+              "one",
+              0.8,
+              0.96
+            ],
+            [
+              "thing",
+              1.12,
+              1.36
+            ],
+            [
+              "that",
+              1.44,
+              1.52
+            ],
+            [
+              "is",
+              1.6,
+              1.68
+            ],
+            [
+              "different.",
+              1.76,
+              2.32
+            ],
+            [
+              "Maybe",
+              2.8,
+              3.12
+            ],
+            [
+              "it",
+              3.2,
+              3.28
+            ],
+            [
+              "shows",
+              3.44,
+              3.6
+            ],
+            [
+              "the",
+              3.64,
+              3.68
+            ],
+            [
+              "way.",
+              3.76,
+              4.4
+            ]
+          ],
+          "at": "2026-12-19T08:20:21.414Z"
+        }
+      ],
+      "text": "Look for the one thing that is different. Maybe it shows the way.",
+      "say": "Look for the one thing that is different. Maybe it shows the way.",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668420992.4224
+    },
+    "biscuit_woods_rock": {
+      "fingerprint": "b2f4a096ac005436",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "biscuit_woods_rock\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "A tall, thin rock",
+          "duration": 1.994,
+          "words": [
+            [
+              "A",
+              0,
+              0.204
+            ],
+            [
+              "tall,",
+              0.284,
+              0.924
+            ],
+            [
+              "thin",
+              1.004,
+              1.324
+            ],
+            [
+              "rock.",
+              1.484,
+              2.204
+            ]
+          ],
+          "at": "2026-12-19T08:20:22.843Z"
+        }
+      ],
+      "text": "A tall, thin rock.",
+      "say": "A tall, thin rock.",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668422348.1067
+    },
+    "biscuit_woods_bird": {
+      "fingerprint": "ca3c4b429694b9c5",
+      "status": "approved",
+      "chosen": 2,
+      "takes": [
+        {
+          "n": 1,
+          "file": "biscuit_woods_bird\\take-1.mp3",
+          "seed": 4242,
+          "failures": [
+            "heard \"A kookaburra, and it's laughing at me\""
+          ],
+          "transcript": "A kookaburra, and it's laughing at me",
+          "duration": 3.008,
+          "words": [
+            [
+              "A",
+              0,
+              0.124
+            ],
+            [
+              "kookaburra!",
+              0.204,
+              1.084
+            ],
+            [
+              "It",
+              1.404,
+              1.484
+            ],
+            [
+              "is",
+              1.564,
+              1.724
+            ],
+            [
+              "laughing",
+              1.884,
+              2.284
+            ],
+            [
+              "at",
+              2.364,
+              2.524
+            ],
+            [
+              "me!",
+              2.604,
+              3.164
+            ]
+          ],
+          "at": "2026-12-19T08:20:24.294Z"
+        },
+        {
+          "n": 2,
+          "file": "biscuit_woods_bird\\take-2.mp3",
+          "seed": 5242,
+          "failures": [],
+          "transcript": "A kookaburra. It is laughing at me",
+          "duration": 3.041,
+          "words": [
+            [
+              "A",
+              0,
+              0.16
+            ],
+            [
+              "kookaburra!",
+              0.24,
+              1.12
+            ],
+            [
+              "It",
+              1.44,
+              1.52
+            ],
+            [
+              "is",
+              1.6,
+              1.76
+            ],
+            [
+              "laughing",
+              1.92,
+              2.4
+            ],
+            [
+              "at",
+              2.48,
+              2.56
+            ],
+            [
+              "me!",
+              2.64,
+              3.28
+            ]
+          ],
+          "at": "2026-12-19T08:20:25.753Z"
+        }
+      ],
+      "text": "A kookaburra! It is laughing at me!",
+      "say": "A kookaburra! It is laughing at me!",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668425475.9753
+    },
+    "biscuit_woods_map": {
+      "fingerprint": "506b167bd45e299d",
+      "status": "approved",
+      "chosen": 4,
+      "takes": [
+        {
+          "n": 1,
+          "file": "biscuit_woods_map\\take-1.mp3",
+          "seed": 4242,
+          "failures": [
+            "heard \"Let us read the bottle map. I can tap it in Rollie\""
+          ],
+          "transcript": "Let us read the bottle map. I can tap it in Rollie",
+          "duration": 3.313,
+          "words": [
+            [
+              "Let",
+              0,
+              0.24
+            ],
+            [
+              "us",
+              0.32,
+              0.4
+            ],
+            [
+              "read",
+              0.48,
+              0.64
+            ],
+            [
+              "the",
+              0.72,
+              0.76
+            ],
+            [
+              "Bottle",
+              0.8,
+              1.12
+            ],
+            [
+              "Map.",
+              1.2,
+              1.84
+            ],
+            [
+              "I",
+              1.88,
+              1.92
+            ],
+            [
+              "can",
+              2,
+              2.16
+            ],
+            [
+              "tap",
+              2.28,
+              2.4
+            ],
+            [
+              "it",
+              2.48,
+              2.56
+            ],
+            [
+              "in",
+              2.6,
+              2.64
+            ],
+            [
+              "Rolly!",
+              2.72,
+              3.6
+            ]
+          ],
+          "at": "2026-12-19T08:20:19.869Z"
+        },
+        {
+          "n": 2,
+          "file": "biscuit_woods_map\\take-2.mp3",
+          "seed": 5242,
+          "failures": [
+            "heard \"Let us read the bottle map. I can tap it in Rollie\""
+          ],
+          "transcript": "Let us read the bottle map. I can tap it in Rollie",
+          "duration": 3.322,
+          "words": [
+            [
+              "Let",
+              0,
+              0.16
+            ],
+            [
+              "us",
+              0.24,
+              0.4
+            ],
+            [
+              "read",
+              0.52,
+              0.64
+            ],
+            [
+              "the",
+              0.68,
+              0.72
+            ],
+            [
+              "Bottle",
+              0.8,
+              1.12
+            ],
+            [
+              "Map.",
+              1.28,
+              1.84
+            ],
+            [
+              "I",
+              1.92,
+              2
+            ],
+            [
+              "can",
+              2.08,
+              2.16
+            ],
+            [
+              "tap",
+              2.24,
+              2.4
+            ],
+            [
+              "it",
+              2.48,
+              2.56
+            ],
+            [
+              "in",
+              2.6,
+              2.64
+            ],
+            [
+              "Rolly!",
+              2.72,
+              3.52
+            ]
+          ],
+          "at": "2026-12-19T08:20:21.664Z"
+        },
+        {
+          "n": 3,
+          "file": "biscuit_woods_map\\take-3.mp3",
+          "seed": 6242,
+          "failures": [
+            "heard \"Let us read the bottle map. I can tap it in Rollie\""
+          ],
+          "transcript": "Let us read the bottle map. I can tap it in Rollie",
+          "duration": 3.341,
+          "words": [
+            [
+              "Let",
+              0,
+              0.221
+            ],
+            [
+              "us",
+              0.301,
+              0.381
+            ],
+            [
+              "read",
+              0.461,
+              0.621
+            ],
+            [
+              "the",
+              0.701,
+              0.741
+            ],
+            [
+              "Bottle",
+              0.781,
+              1.101
+            ],
+            [
+              "Map.",
+              1.181,
+              1.821
+            ],
+            [
+              "I",
+              1.861,
+              1.901
+            ],
+            [
+              "can",
+              1.981,
+              2.141
+            ],
+            [
+              "tap",
+              2.261,
+              2.381
+            ],
+            [
+              "it",
+              2.461,
+              2.541
+            ],
+            [
+              "in",
+              2.621,
+              2.701
+            ],
+            [
+              "Rolly!",
+              2.741,
+              3.581
+            ]
+          ],
+          "at": "2026-12-19T08:20:23.987Z"
+        },
+        {
+          "n": 4,
+          "file": "biscuit_woods_map\\take-4.mp3",
+          "seed": 7242,
+          "failures": [
+            "heard \"Let us read the bottle map. I can tap it in Rollie\""
+          ],
+          "transcript": "Let us read the bottle map. I can tap it in Rollie",
+          "duration": 3.341,
+          "words": [
+            [
+              "Let",
+              0,
+              0.24
+            ],
+            [
+              "us",
+              0.32,
+              0.4
+            ],
+            [
+              "read",
+              0.48,
+              0.64
+            ],
+            [
+              "the",
+              0.68,
+              0.72
+            ],
+            [
+              "Bottle",
+              0.8,
+              1.12
+            ],
+            [
+              "Map.",
+              1.2,
+              1.76
+            ],
+            [
+              "I",
+              1.84,
+              1.92
+            ],
+            [
+              "can",
+              2,
+              2.16
+            ],
+            [
+              "tap",
+              2.28,
+              2.4
+            ],
+            [
+              "it",
+              2.48,
+              2.52
+            ],
+            [
+              "in",
+              2.56,
+              2.64
+            ],
+            [
+              "Rolly!",
+              2.72,
+              3.6
+            ]
+          ],
+          "at": "2026-12-19T08:20:25.770Z"
+        }
+      ],
+      "text": "Let us read the Bottle Map. I can tap it in Rolly!",
+      "say": "Let us read the Bottle Map. I can tap it in Rolly!",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668425413.7754
+    },
+    "biscuit_woods_mushrooms": {
+      "fingerprint": "d841b331cc28a12a",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "biscuit_woods_mushrooms\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "A ring of red mushrooms",
+          "duration": 2.137,
+          "words": [
+            [
+              "A",
+              0,
+              0.102
+            ],
+            [
+              "ring",
+              0.262,
+              0.502
+            ],
+            [
+              "of",
+              0.582,
+              0.662
+            ],
+            [
+              "red",
+              0.822,
+              1.062
+            ],
+            [
+              "mushrooms!",
+              1.222,
+              2.342
+            ]
+          ],
+          "at": "2026-12-19T08:20:26.972Z"
+        }
+      ],
+      "text": "A ring of red mushrooms!",
+      "say": "A ring of red mushrooms!",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668426737.4043
+    },
+    "biscuit_woods_log": {
+      "fingerprint": "3fe8393ec83cc324",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "biscuit_woods_log\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "A hollow log. I can see right through it",
+          "duration": 3.241,
+          "words": [
+            [
+              "A",
+              0,
+              0.16
+            ],
+            [
+              "hollow",
+              0.24,
+              0.64
+            ],
+            [
+              "log.",
+              0.72,
+              1.4
+            ],
+            [
+              "I",
+              1.6,
+              1.68
+            ],
+            [
+              "can",
+              1.76,
+              1.92
+            ],
+            [
+              "see",
+              2,
+              2.16
+            ],
+            [
+              "right",
+              2.24,
+              2.4
+            ],
+            [
+              "through",
+              2.48,
+              2.8
+            ],
+            [
+              "it!",
+              2.96,
+              3.36
+            ]
+          ],
+          "at": "2026-12-19T08:20:27.176Z"
+        }
+      ],
+      "text": "A hollow log. I can see right through it!",
+      "say": "A hollow log. I can see right through it!",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668426902.4995
+    },
+    "biscuit_woods_owl": {
+      "fingerprint": "eb7e977b94c429a7",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "biscuit_woods_owl\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "A sleepy owl. Shh",
+          "duration": 2.858,
+          "words": [
+            [
+              "A",
+              0,
+              0.118
+            ],
+            [
+              "sleepy",
+              0.278,
+              0.758
+            ],
+            [
+              "owl.",
+              0.918,
+              1.718
+            ],
+            [
+              "Shh!",
+              2.038,
+              3.078
+            ]
+          ],
+          "at": "2026-12-19T08:20:28.348Z"
+        }
+      ],
+      "text": "A sleepy owl. Shh!",
+      "say": "A sleepy owl. Shh!",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668428060.0764
+    },
+    "biscuit_woods_right_01": {
+      "fingerprint": "cfcfb54ec39fd289",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "biscuit_woods_right_01\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "This way feels right",
+          "duration": 1.75,
+          "words": [
+            [
+              "This",
+              0,
+              0.32
+            ],
+            [
+              "way",
+              0.4,
+              0.64
+            ],
+            [
+              "feels",
+              0.72,
+              1.04
+            ],
+            [
+              "right!",
+              1.12,
+              2
+            ]
+          ],
+          "at": "2026-12-19T08:20:28.362Z"
+        }
+      ],
+      "text": "This way feels right!",
+      "say": "This way feels right!",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668428106.0447
+    },
+    "biscuit_woods_right_02": {
+      "fingerprint": "4fb73191b4a4269d",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "biscuit_woods_right_02\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Deeper and deeper into the woods",
+          "duration": 2.834,
+          "words": [
+            [
+              "Deeper",
+              0,
+              0.52
+            ],
+            [
+              "and",
+              0.68,
+              0.84
+            ],
+            [
+              "deeper",
+              1,
+              1.48
+            ],
+            [
+              "into",
+              1.64,
+              1.96
+            ],
+            [
+              "the",
+              2.04,
+              2.12
+            ],
+            [
+              "Woods!",
+              2.2,
+              3
+            ]
+          ],
+          "at": "2026-12-19T08:20:29.622Z"
+        }
+      ],
+      "text": "Deeper and deeper into the Woods!",
+      "say": "Deeper and deeper into the Woods!",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668429294.8484
+    },
+    "biscuit_woods_wrong_01": {
+      "fingerprint": "0c13a28e492f8dd9",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "biscuit_woods_wrong_01\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "The wind is giggling. Hey, this is where we started",
+          "duration": 4.176,
+          "words": [
+            [
+              "The",
+              0,
+              0.114
+            ],
+            [
+              "wind",
+              0.274,
+              0.514
+            ],
+            [
+              "is",
+              0.634,
+              0.754
+            ],
+            [
+              "giggling.",
+              0.834,
+              1.714
+            ],
+            [
+              "Hey,",
+              1.954,
+              2.674
+            ],
+            [
+              "this",
+              2.754,
+              2.914
+            ],
+            [
+              "is",
+              2.994,
+              3.074
+            ],
+            [
+              "where",
+              3.154,
+              3.234
+            ],
+            [
+              "we",
+              3.314,
+              3.474
+            ],
+            [
+              "started!",
+              3.754,
+              4.354
+            ]
+          ],
+          "at": "2026-12-19T08:20:30.101Z"
+        }
+      ],
+      "text": "The wind is giggling. Hey, this is where we started!",
+      "say": "The wind is giggling. Hey, this is where we started!",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668429758.583
+    },
+    "biscuit_woods_wrong_02": {
+      "fingerprint": "ef875b5c9279e75d",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "biscuit_woods_wrong_02\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Oh, we are back at the beginning",
+          "duration": 2.498,
+          "words": [
+            [
+              "Oh!",
+              0,
+              0.748
+            ],
+            [
+              "We",
+              0.828,
+              0.988
+            ],
+            [
+              "are",
+              1.108,
+              1.228
+            ],
+            [
+              "back",
+              1.348,
+              1.468
+            ],
+            [
+              "at",
+              1.508,
+              1.548
+            ],
+            [
+              "the",
+              1.628,
+              1.708
+            ],
+            [
+              "beginning.",
+              1.908,
+              2.668
+            ]
+          ],
+          "at": "2026-12-19T08:20:30.869Z"
+        }
+      ],
+      "text": "Oh! We are back at the beginning.",
+      "say": "Oh! We are back at the beginning.",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668430581.418
+    },
+    "biscuit_woods_blown": {
+      "fingerprint": "886b7c483eb18b63",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "biscuit_woods_blown\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Whoosh. The giggly breeze blew us all the way back to the park",
+          "duration": 4.478,
+          "words": [
+            [
+              "Whoosh!",
+              0,
+              0.765
+            ],
+            [
+              "The",
+              1.165,
+              1.245
+            ],
+            [
+              "giggly",
+              1.405,
+              1.725
+            ],
+            [
+              "breeze",
+              1.805,
+              2.205
+            ],
+            [
+              "blew",
+              2.285,
+              2.445
+            ],
+            [
+              "us",
+              2.605,
+              2.765
+            ],
+            [
+              "all",
+              2.885,
+              3.005
+            ],
+            [
+              "the",
+              3.085,
+              3.125
+            ],
+            [
+              "way",
+              3.165,
+              3.325
+            ],
+            [
+              "back",
+              3.405,
+              3.565
+            ],
+            [
+              "to",
+              3.645,
+              3.725
+            ],
+            [
+              "the",
+              3.765,
+              3.805
+            ],
+            [
+              "Park!",
+              3.885,
+              4.685
+            ]
+          ],
+          "at": "2026-12-19T08:20:31.987Z"
+        }
+      ],
+      "text": "Whoosh! The giggly breeze blew us all the way back to the Park!",
+      "say": "Whoosh! The giggly breeze blew us all the way back to the Park!",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668431651.5503
+    },
+    "biscuit_map_read": {
+      "fingerprint": "6d8741023ef4c8e0",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "biscuit_map_read\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Let us read the map. Tap a word to hear it",
+          "duration": 3.169,
+          "words": [
+            [
+              "Let",
+              0,
+              0.24
+            ],
+            [
+              "us",
+              0.32,
+              0.4
+            ],
+            [
+              "read",
+              0.48,
+              0.64
+            ],
+            [
+              "the",
+              0.68,
+              0.72
+            ],
+            [
+              "map!",
+              0.8,
+              1.4
+            ],
+            [
+              "Tap",
+              1.6,
+              1.84
+            ],
+            [
+              "a",
+              1.92,
+              2
+            ],
+            [
+              "word",
+              2.08,
+              2.32
+            ],
+            [
+              "to",
+              2.4,
+              2.48
+            ],
+            [
+              "hear",
+              2.56,
+              2.72
+            ],
+            [
+              "it.",
+              2.8,
+              3.36
+            ]
+          ],
+          "at": "2026-12-19T08:20:32.413Z"
+        }
+      ],
+      "text": "Let us read the map! Tap a word to hear it.",
+      "say": "Let us read the map! Tap a word to hear it.",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668432111.033
+    },
+    "biscuit_map_pics": {
+      "fingerprint": "fb3a7d3aff4c5a71",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "biscuit_map_pics\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Let us read the map. Follow the arrows",
+          "duration": 2.912,
+          "words": [
+            [
+              "Let",
+              0,
+              0.22
+            ],
+            [
+              "us",
+              0.3,
+              0.38
+            ],
+            [
+              "read",
+              0.46,
+              0.62
+            ],
+            [
+              "the",
+              0.7,
+              0.78
+            ],
+            [
+              "map!",
+              0.86,
+              1.26
+            ],
+            [
+              "Follow",
+              1.66,
+              1.98
+            ],
+            [
+              "the",
+              2.06,
+              2.14
+            ],
+            [
+              "arrows.",
+              2.22,
+              3.1
+            ]
+          ],
+          "at": "2026-12-19T08:20:33.432Z"
+        }
+      ],
+      "text": "Let us read the map! Follow the arrows.",
+      "say": "Let us read the map! Follow the arrows.",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668433096.042
+    },
+    "biscuit_hi_hazel": {
+      "fingerprint": "65555fa8927c7f31",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "biscuit_hi_hazel\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Hi, Hazel. I'm Biscuit. I found the way through the woods",
+          "duration": 3.992,
+          "words": [
+            [
+              "Hi",
+              0,
+              0.24
+            ],
+            [
+              "Hazel!",
+              0.32,
+              0.88
+            ],
+            [
+              "I'm",
+              1.04,
+              1.2
+            ],
+            [
+              "Biscuit.",
+              1.28,
+              1.96
+            ],
+            [
+              "I",
+              2.16,
+              2.24
+            ],
+            [
+              "found",
+              2.4,
+              2.64
+            ],
+            [
+              "the",
+              2.68,
+              2.72
+            ],
+            [
+              "way",
+              2.8,
+              2.96
+            ],
+            [
+              "through",
+              3.04,
+              3.2
+            ],
+            [
+              "the",
+              3.24,
+              3.28
+            ],
+            [
+              "Woods!",
+              3.36,
+              4.16
+            ]
+          ],
+          "at": "2026-12-19T08:20:35.118Z"
+        }
+      ],
+      "text": "Hi Hazel! I'm Biscuit. I found the way through the Woods!",
+      "say": "Hi Hazel! I'm Biscuit. I found the way through the Woods!",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668434860.8567
+    },
+    "hazel_hi_02": {
+      "fingerprint": "890b6c95191db448",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "hazel_hi_02\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Clever you. I opened my mossy gate, so now you can come straight from the park",
+          "duration": 6.428,
+          "words": [
+            [
+              "Clever",
+              0,
+              0.56
+            ],
+            [
+              "you!",
+              0.72,
+              1.28
+            ],
+            [
+              "I",
+              1.76,
+              1.92
+            ],
+            [
+              "opened",
+              2,
+              2.32
+            ],
+            [
+              "my",
+              2.4,
+              2.48
+            ],
+            [
+              "mossy",
+              2.64,
+              2.96
+            ],
+            [
+              "gate,",
+              3.04,
+              3.68
+            ],
+            [
+              "so",
+              3.76,
+              3.92
+            ],
+            [
+              "now",
+              4,
+              4.32
+            ],
+            [
+              "you",
+              4.48,
+              4.56
+            ],
+            [
+              "can",
+              4.64,
+              4.72
+            ],
+            [
+              "come",
+              4.8,
+              4.96
+            ],
+            [
+              "straight",
+              5.12,
+              5.44
+            ],
+            [
+              "from",
+              5.52,
+              5.68
+            ],
+            [
+              "the",
+              5.72,
+              5.76
+            ],
+            [
+              "Park.",
+              5.84,
+              6.56
+            ]
+          ],
+          "at": "2026-12-19T08:20:37.339Z"
+        }
+      ],
+      "text": "Clever you! I opened my mossy gate, so now you can come straight from the Park.",
+      "say": "Clever you! I opened my mossy gate, so now you can come straight from the Park.",
+      "speaker": "hazel",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668437000.6702
+    },
+    "hazel_hi_03": {
+      "fingerprint": "6b1d4bd12fc7308d",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "hazel_hi_03\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Come inside my hut. I can teach you potions and spells",
+          "duration": 4.273,
+          "words": [
+            [
+              "Come",
+              0,
+              0.24
+            ],
+            [
+              "inside",
+              0.44,
+              0.64
+            ],
+            [
+              "my",
+              0.72,
+              0.8
+            ],
+            [
+              "hut.",
+              0.88,
+              1.68
+            ],
+            [
+              "I",
+              1.76,
+              1.84
+            ],
+            [
+              "can",
+              1.92,
+              2.08
+            ],
+            [
+              "teach",
+              2.16,
+              2.32
+            ],
+            [
+              "you",
+              2.4,
+              2.56
+            ],
+            [
+              "potions",
+              2.72,
+              3.2
+            ],
+            [
+              "and",
+              3.28,
+              3.36
+            ],
+            [
+              "spells!",
+              3.44,
+              4.48
+            ]
+          ],
+          "at": "2026-12-19T08:20:39.311Z"
+        }
+      ],
+      "text": "Come inside my hut. I can teach you potions and spells!",
+      "say": "Come inside my hut. I can teach you potions and spells!",
+      "speaker": "hazel",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668439046.6213
+    },
+    "hazel_clearing": {
+      "fingerprint": "62f90a12fe7e0907",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "hazel_clearing\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "My potion bench and my spell book are inside. Come in, come in",
+          "duration": 4.609,
+          "words": [
+            [
+              "My",
+              0,
+              0.218
+            ],
+            [
+              "potion",
+              0.298,
+              0.698
+            ],
+            [
+              "bench",
+              0.778,
+              1.098
+            ],
+            [
+              "and",
+              1.178,
+              1.258
+            ],
+            [
+              "my",
+              1.338,
+              1.418
+            ],
+            [
+              "spellbook",
+              1.498,
+              2.058
+            ],
+            [
+              "are",
+              2.138,
+              2.218
+            ],
+            [
+              "inside.",
+              2.538,
+              3.058
+            ],
+            [
+              "Come",
+              3.258,
+              3.498
+            ],
+            [
+              "in,",
+              3.578,
+              3.898
+            ],
+            [
+              "come",
+              4.018,
+              4.138
+            ],
+            [
+              "in!",
+              4.298,
+              4.858
+            ]
+          ],
+          "at": "2026-12-19T08:20:41.086Z"
+        }
+      ],
+      "text": "My potion bench and my spellbook are inside. Come in, come in!",
+      "say": "My potion bench and my spellbook are inside. Come in, come in!",
+      "speaker": "hazel",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668440780.4402
+    },
+    "hazel_hi_01": {
+      "fingerprint": "3369f4d9b91e1142",
+      "status": "approved",
+      "chosen": 4,
+      "takes": [
+        {
+          "n": 1,
+          "file": "hazel_hi_01\\take-1.mp3",
+          "seed": 4242,
+          "failures": [
+            "heard \"A visitor. Hello, I'm Hazel. I'm a witch, a hedgehog witch\""
+          ],
+          "transcript": "A visitor. Hello, I'm Hazel. I'm a witch, a hedgehog witch",
+          "duration": 7.239,
+          "words": [
+            [
+              "Hee",
+              0,
+              0.24
+            ],
+            [
+              "hee!",
+              0.4,
+              0.64
+            ],
+            [
+              "A",
+              0.96,
+              1.04
+            ],
+            [
+              "visitor!",
+              1.2,
+              2.08
+            ],
+            [
+              "Hello,",
+              2.32,
+              3.12
+            ],
+            [
+              "I'm",
+              3.2,
+              3.36
+            ],
+            [
+              "Hazel.",
+              3.52,
+              4.24
+            ],
+            [
+              "I'm",
+              4.48,
+              4.64
+            ],
+            [
+              "a",
+              4.72,
+              4.8
+            ],
+            [
+              "witch.",
+              4.88,
+              5.56
+            ],
+            [
+              "A",
+              5.76,
+              5.84
+            ],
+            [
+              "hedgehog",
+              6,
+              6.56
+            ],
+            [
+              "witch!",
+              6.64,
+              7.44
+            ]
+          ],
+          "at": "2026-12-19T08:20:35.917Z"
+        },
+        {
+          "n": 2,
+          "file": "hazel_hi_01\\take-2.mp3",
+          "seed": 5242,
+          "failures": [
+            "heard \"A visitor. Hello, I'm Hazel. I'm a witch, a hedgehog witch\""
+          ],
+          "transcript": "A visitor. Hello, I'm Hazel. I'm a witch, a hedgehog witch",
+          "duration": 7.416,
+          "words": [
+            [
+              "Hee",
+              0,
+              0.24
+            ],
+            [
+              "hee!",
+              0.32,
+              0.76
+            ],
+            [
+              "A",
+              0.96,
+              1.04
+            ],
+            [
+              "visitor!",
+              1.2,
+              2.08
+            ],
+            [
+              "Hello,",
+              2.32,
+              3.12
+            ],
+            [
+              "I'm",
+              3.2,
+              3.36
+            ],
+            [
+              "Hazel.",
+              3.52,
+              4.08
+            ],
+            [
+              "I'm",
+              4.48,
+              4.72
+            ],
+            [
+              "a",
+              4.8,
+              4.88
+            ],
+            [
+              "witch.",
+              4.96,
+              5.64
+            ],
+            [
+              "A",
+              5.84,
+              6
+            ],
+            [
+              "hedgehog",
+              6.16,
+              6.72
+            ],
+            [
+              "witch!",
+              6.8,
+              7.6
+            ]
+          ],
+          "at": "2026-12-19T08:20:38.307Z"
+        },
+        {
+          "n": 3,
+          "file": "hazel_hi_01\\take-3.mp3",
+          "seed": 6242,
+          "failures": [
+            "heard \"A visitor. Hello, I'm Hazel. I'm a witch, a hedgehog witch\""
+          ],
+          "transcript": "A visitor. Hello, I'm Hazel. I'm a witch, a hedgehog witch",
+          "duration": 7.322,
+          "words": [
+            [
+              "Hee",
+              0,
+              0.24
+            ],
+            [
+              "hee!",
+              0.32,
+              0.76
+            ],
+            [
+              "A",
+              0.96,
+              1.04
+            ],
+            [
+              "visitor!",
+              1.12,
+              1.84
+            ],
+            [
+              "Hello,",
+              2.32,
+              3.12
+            ],
+            [
+              "I'm",
+              3.2,
+              3.36
+            ],
+            [
+              "Hazel.",
+              3.52,
+              4.08
+            ],
+            [
+              "I'm",
+              4.4,
+              4.56
+            ],
+            [
+              "a",
+              4.64,
+              4.72
+            ],
+            [
+              "witch.",
+              4.8,
+              5.48
+            ],
+            [
+              "A",
+              5.68,
+              5.76
+            ],
+            [
+              "hedgehog",
+              6,
+              6.64
+            ],
+            [
+              "witch!",
+              6.72,
+              7.52
+            ]
+          ],
+          "at": "2026-12-19T08:20:40.757Z"
+        },
+        {
+          "n": 4,
+          "file": "hazel_hi_01\\take-4.mp3",
+          "seed": 7242,
+          "failures": [
+            "heard \"A visitor. Hello, I'm Hazel. I'm a witch, a hedgehog witch\""
+          ],
+          "transcript": "A visitor. Hello, I'm Hazel. I'm a witch, a hedgehog witch",
+          "duration": 7.402,
+          "words": [
+            [
+              "Hee",
+              0,
+              0.24
+            ],
+            [
+              "hee!",
+              0.36,
+              0.56
+            ],
+            [
+              "A",
+              0.96,
+              1.04
+            ],
+            [
+              "visitor!",
+              1.2,
+              1.92
+            ],
+            [
+              "Hello,",
+              2.4,
+              3.2
+            ],
+            [
+              "I'm",
+              3.28,
+              3.44
+            ],
+            [
+              "Hazel.",
+              3.6,
+              4.16
+            ],
+            [
+              "I'm",
+              4.56,
+              4.72
+            ],
+            [
+              "a",
+              4.8,
+              4.88
+            ],
+            [
+              "witch.",
+              4.96,
+              5.44
+            ],
+            [
+              "A",
+              5.84,
+              5.92
+            ],
+            [
+              "hedgehog",
+              6.08,
+              6.72
+            ],
+            [
+              "witch!",
+              6.8,
+              7.68
+            ]
+          ],
+          "at": "2026-12-19T08:20:43.373Z"
+        }
+      ],
+      "text": "Hee hee! A visitor! Hello, I'm Hazel. I'm a witch. A hedgehog witch!",
+      "say": "Hee hee! A visitor! Hello, I'm Hazel. I'm a witch. A hedgehog witch!",
+      "speaker": "hazel",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668443005.8762
+    },
+    "biscuit_found_fins": {
+      "fingerprint": "90670861bccbe663",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "biscuit_found_fins\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Rocket fins. They will help our rocket fly straight",
+          "duration": 3.628,
+          "words": [
+            [
+              "Rocket",
+              0,
+              0.48
+            ],
+            [
+              "fins!",
+              0.56,
+              1.16
+            ],
+            [
+              "They",
+              1.36,
+              1.52
+            ],
+            [
+              "will",
+              1.6,
+              1.76
+            ],
+            [
+              "help",
+              1.84,
+              2
+            ],
+            [
+              "our",
+              2.08,
+              2.16
+            ],
+            [
+              "rocket",
+              2.24,
+              2.56
+            ],
+            [
+              "fly",
+              2.64,
+              2.88
+            ],
+            [
+              "straight!",
+              2.96,
+              3.84
+            ]
+          ],
+          "at": "2026-12-19T08:20:45.219Z"
+        }
+      ],
+      "text": "Rocket fins! They will help our rocket fly straight!",
+      "say": "Rocket fins! They will help our rocket fly straight!",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668444833.436
+    },
+    "biscuit_herbs": {
+      "fingerprint": "6f4f7b509e1896a9",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "biscuit_herbs\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Mm. Hazel's herbs smell like peppermint",
+          "duration": 3.595,
+          "words": [
+            [
+              "Mmm.",
+              0,
+              0.831
+            ],
+            [
+              "Hazel's",
+              1.231,
+              1.711
+            ],
+            [
+              "herbs",
+              1.791,
+              2.191
+            ],
+            [
+              "smell",
+              2.271,
+              2.431
+            ],
+            [
+              "like",
+              2.511,
+              2.591
+            ],
+            [
+              "peppermint!",
+              2.751,
+              3.791
+            ]
+          ],
+          "at": "2026-12-19T08:20:46.797Z"
+        }
+      ],
+      "text": "Mmm. Hazel's herbs smell like peppermint!",
+      "say": "Mmm. Hazel's herbs smell like peppermint!",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668446488.4575
+    },
+    "hazel_clearing_done": {
+      "fingerprint": "809d53c927c41b5d",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "hazel_clearing_done\\take-1.mp3",
+          "seed": 4242,
+          "failures": [
+            "heard \"Come and brew with me again anytime\""
+          ],
+          "transcript": "Come and brew with me again anytime",
+          "duration": 3.415,
+          "words": [
+            [
+              "Hee",
+              0,
+              0.24
+            ],
+            [
+              "hee!",
+              0.32,
+              0.56
+            ],
+            [
+              "Come",
+              1.04,
+              1.2
+            ],
+            [
+              "and",
+              1.28,
+              1.36
+            ],
+            [
+              "brew",
+              1.44,
+              1.6
+            ],
+            [
+              "with",
+              1.68,
+              1.76
+            ],
+            [
+              "me",
+              1.84,
+              1.92
+            ],
+            [
+              "again",
+              2,
+              2.4
+            ],
+            [
+              "any",
+              2.56,
+              2.8
+            ],
+            [
+              "time.",
+              2.88,
+              3.68
+            ]
+          ],
+          "at": "2026-12-19T08:20:42.599Z"
+        },
+        {
+          "n": 2,
+          "file": "hazel_clearing_done\\take-2.mp3",
+          "seed": 5242,
+          "failures": [
+            "heard \"Come and brew with me again anytime\""
+          ],
+          "transcript": "Come and brew with me again anytime",
+          "duration": 3.565,
+          "words": [
+            [
+              "Hee",
+              0,
+              0.24
+            ],
+            [
+              "hee!",
+              0.36,
+              0.56
+            ],
+            [
+              "Come",
+              1.04,
+              1.28
+            ],
+            [
+              "and",
+              1.36,
+              1.44
+            ],
+            [
+              "brew",
+              1.52,
+              1.68
+            ],
+            [
+              "with",
+              1.76,
+              1.84
+            ],
+            [
+              "me",
+              1.92,
+              2
+            ],
+            [
+              "again",
+              2.08,
+              2.48
+            ],
+            [
+              "any",
+              2.64,
+              2.88
+            ],
+            [
+              "time.",
+              2.96,
+              3.76
+            ]
+          ],
+          "at": "2026-12-19T08:20:44.278Z"
+        },
+        {
+          "n": 3,
+          "file": "hazel_clearing_done\\take-3.mp3",
+          "seed": 6242,
+          "failures": [
+            "heard \"Come and brew with me again anytime\""
+          ],
+          "transcript": "Come and brew with me again anytime",
+          "duration": 3.639,
+          "words": [
+            [
+              "Hee",
+              0,
+              0.24
+            ],
+            [
+              "hee!",
+              0.32,
+              0.84
+            ],
+            [
+              "Come",
+              1.12,
+              1.36
+            ],
+            [
+              "and",
+              1.44,
+              1.52
+            ],
+            [
+              "brew",
+              1.64,
+              1.76
+            ],
+            [
+              "with",
+              1.84,
+              1.92
+            ],
+            [
+              "me",
+              2,
+              2.08
+            ],
+            [
+              "again",
+              2.16,
+              2.56
+            ],
+            [
+              "any",
+              2.72,
+              2.96
+            ],
+            [
+              "time.",
+              3.04,
+              3.84
+            ]
+          ],
+          "at": "2026-12-19T08:20:45.658Z"
+        },
+        {
+          "n": 4,
+          "file": "hazel_clearing_done\\take-4.mp3",
+          "seed": 7242,
+          "failures": [
+            "heard \"Come and brew with me again anytime\""
+          ],
+          "transcript": "Come and brew with me again anytime",
+          "duration": 3.565,
+          "words": [
+            [
+              "Hee",
+              0,
+              0.24
+            ],
+            [
+              "hee!",
+              0.32,
+              0.56
+            ],
+            [
+              "Come",
+              1.12,
+              1.28
+            ],
+            [
+              "and",
+              1.36,
+              1.44
+            ],
+            [
+              "brew",
+              1.56,
+              1.68
+            ],
+            [
+              "with",
+              1.76,
+              1.84
+            ],
+            [
+              "me",
+              1.92,
+              2
+            ],
+            [
+              "again",
+              2.08,
+              2.48
+            ],
+            [
+              "any",
+              2.64,
+              2.88
+            ],
+            [
+              "time.",
+              2.96,
+              3.76
+            ]
+          ],
+          "at": "2026-12-19T08:20:47.050Z"
+        }
+      ],
+      "text": "Hee hee! Come and brew with me again any time.",
+      "say": "Hee hee! Come and brew with me again any time.",
+      "speaker": "hazel",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668442335.5613
+    },
+    "biscuit_broom": {
+      "fingerprint": "fe8b579f4a472948",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "biscuit_broom\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "The broom is sweeping all by itself",
+          "duration": 2.537,
+          "words": [
+            [
+              "The",
+              0,
+              0.129
+            ],
+            [
+              "broom",
+              0.209,
+              0.529
+            ],
+            [
+              "is",
+              0.609,
+              0.689
+            ],
+            [
+              "sweeping",
+              0.729,
+              1.169
+            ],
+            [
+              "all",
+              1.249,
+              1.409
+            ],
+            [
+              "by",
+              1.489,
+              1.649
+            ],
+            [
+              "itself!",
+              1.769,
+              2.689
+            ]
+          ],
+          "at": "2026-12-19T08:20:48.032Z"
+        }
+      ],
+      "text": "The broom is sweeping all by itself!",
+      "say": "The broom is sweeping all by itself!",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668447760.7231
+    },
+    "biscuit_pumpkin": {
+      "fingerprint": "72ad57ca9468c7f9",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "biscuit_pumpkin\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Did that pumpkin just wink at me?",
+          "duration": 2.299,
+          "words": [
+            [
+              "Did",
+              0,
+              0.118
+            ],
+            [
+              "that",
+              0.198,
+              0.438
+            ],
+            [
+              "pumpkin",
+              0.518,
+              0.998
+            ],
+            [
+              "just",
+              1.078,
+              1.318
+            ],
+            [
+              "wink",
+              1.478,
+              1.718
+            ],
+            [
+              "at",
+              1.798,
+              1.878
+            ],
+            [
+              "me?",
+              1.958,
+              2.438
+            ]
+          ],
+          "at": "2026-12-19T08:20:48.264Z"
+        }
+      ],
+      "text": "Did that pumpkin just wink at me?",
+      "say": "Did that pumpkin just wink at me?",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668448002.2012
+    },
+    "biscuit_cauldron": {
+      "fingerprint": "6c7fd616d2983a2b",
+      "status": "approved",
+      "chosen": 3,
+      "takes": [
+        {
+          "n": 1,
+          "file": "biscuit_cauldron\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Excuse you, cauldron?",
+          "duration": 2.316,
+          "words": [
+            [
+              "Excuse",
+              0,
+              0.72
+            ],
+            [
+              "you,",
+              0.88,
+              1.36
+            ],
+            [
+              "cauldron!",
+              1.44,
+              2.56
+            ]
+          ],
+          "at": "2026-12-19T08:20:49.281Z"
+        },
+        {
+          "n": 2,
+          "file": "biscuit_cauldron\\take-2.mp3",
+          "seed": 4256,
+          "failures": [],
+          "transcript": "Excuse you, cauldron?",
+          "duration": 2.269,
+          "words": [
+            [
+              "Excuse",
+              0,
+              0.764
+            ],
+            [
+              "you,",
+              0.844,
+              1.324
+            ],
+            [
+              "cauldron![friendly]",
+              1.404,
+              2.524
+            ]
+          ],
+          "at": "2026-12-19T08:27:06.173Z"
+        },
+        {
+          "n": 3,
+          "file": "biscuit_cauldron\\take-3.mp3",
+          "seed": 4263,
+          "failures": [],
+          "transcript": "Excuse you, cauldron",
+          "duration": 2.102,
+          "words": [
+            [
+              "[happy]Excuse",
+              0,
+              0.72
+            ],
+            [
+              "you,",
+              0.8,
+              1.16
+            ],
+            [
+              "cauldron!",
+              1.28,
+              2.32
+            ]
+          ],
+          "at": "2026-12-19T08:27:23.152Z"
+        }
+      ],
+      "text": "Excuse you, cauldron!",
+      "say": "[happy]Excuse you, cauldron!",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668842883.322
+    },
+    "hazel_inside_hi": {
+      "fingerprint": "1d233b5dadf458f3",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "hazel_inside_hi\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Welcome to my hut. Tap my potion bench or my spell book",
+          "duration": 4.656,
+          "words": [
+            [
+              "Welcome",
+              0,
+              0.48
+            ],
+            [
+              "to",
+              0.56,
+              0.64
+            ],
+            [
+              "my",
+              0.72,
+              0.8
+            ],
+            [
+              "hut!",
+              0.88,
+              1.52
+            ],
+            [
+              "Tap",
+              1.76,
+              2
+            ],
+            [
+              "my",
+              2.08,
+              2.16
+            ],
+            [
+              "potion",
+              2.24,
+              2.64
+            ],
+            [
+              "bench,",
+              2.72,
+              3.28
+            ],
+            [
+              "or",
+              3.36,
+              3.6
+            ],
+            [
+              "my",
+              3.76,
+              3.84
+            ],
+            [
+              "spellbook.",
+              3.92,
+              4.8
+            ]
+          ],
+          "at": "2026-12-19T08:20:50.133Z"
+        }
+      ],
+      "text": "Welcome to my hut! Tap my potion bench, or my spellbook.",
+      "say": "Welcome to my hut! Tap my potion bench, or my spellbook.",
+      "speaker": "hazel",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668449807.338
+    },
+    "hazel_inside_again": {
+      "fingerprint": "ca53c2e52bed83ca",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "hazel_inside_again\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Brew a potion or cast a spell. Everyone earns you coins",
+          "duration": 4.918,
+          "words": [
+            [
+              "Brew",
+              0,
+              0.32
+            ],
+            [
+              "a",
+              0.36,
+              0.4
+            ],
+            [
+              "potion",
+              0.48,
+              1.04
+            ],
+            [
+              "or",
+              1.12,
+              1.28
+            ],
+            [
+              "cast",
+              1.44,
+              1.76
+            ],
+            [
+              "a",
+              1.84,
+              1.92
+            ],
+            [
+              "spell.",
+              2,
+              2.56
+            ],
+            [
+              "Every",
+              3.04,
+              3.28
+            ],
+            [
+              "one",
+              3.44,
+              3.6
+            ],
+            [
+              "earns",
+              3.68,
+              3.92
+            ],
+            [
+              "you",
+              4,
+              4.08
+            ],
+            [
+              "coins!",
+              4.16,
+              5.12
+            ]
+          ],
+          "at": "2026-12-19T08:20:51.417Z"
+        }
+      ],
+      "text": "Brew a potion or cast a spell. Every one earns you coins!",
+      "say": "Brew a potion or cast a spell. Every one earns you coins!",
+      "speaker": "hazel",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668451102.2087
+    },
+    "biscuit_jars": {
+      "fingerprint": "c7a7cd13aeb018e1",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "biscuit_jars\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "The jars are rattling. Something in there is wiggly",
+          "duration": 3.77,
+          "words": [
+            [
+              "The",
+              0,
+              0.132
+            ],
+            [
+              "jars",
+              0.212,
+              0.612
+            ],
+            [
+              "are",
+              0.692,
+              0.772
+            ],
+            [
+              "rattling!",
+              0.852,
+              1.572
+            ],
+            [
+              "Something",
+              1.972,
+              2.372
+            ],
+            [
+              "in",
+              2.452,
+              2.532
+            ],
+            [
+              "there",
+              2.612,
+              2.772
+            ],
+            [
+              "is",
+              2.852,
+              2.932
+            ],
+            [
+              "wiggly.",
+              3.092,
+              3.972
+            ]
+          ],
+          "at": "2026-12-19T08:20:51.883Z"
+        }
+      ],
+      "text": "The jars are rattling! Something in there is wiggly.",
+      "say": "The jars are rattling! Something in there is wiggly.",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668451589.4475
+    },
+    "hazel_more_2": {
+      "fingerprint": "f1703db443578fed",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "hazel_more_2\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Two more and I'll have a present for you",
+          "duration": 3.175,
+          "words": [
+            [
+              "Two",
+              0,
+              0.307
+            ],
+            [
+              "more,",
+              0.387,
+              0.947
+            ],
+            [
+              "and",
+              1.027,
+              1.187
+            ],
+            [
+              "I'll",
+              1.347,
+              1.507
+            ],
+            [
+              "have",
+              1.587,
+              1.747
+            ],
+            [
+              "a",
+              1.827,
+              1.907
+            ],
+            [
+              "present",
+              1.987,
+              2.387
+            ],
+            [
+              "for",
+              2.467,
+              2.627
+            ],
+            [
+              "you!",
+              2.707,
+              3.267
+            ]
+          ],
+          "at": "2026-12-19T08:20:52.983Z"
+        }
+      ],
+      "text": "Two more, and I'll have a present for you!",
+      "say": "Two more, and I'll have a present for you!",
+      "speaker": "hazel",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668452688.254
+    },
+    "hazel_more_1": {
+      "fingerprint": "d40d472cda510727",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "hazel_more_1\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Just one more and I'll have a present for you",
+          "duration": 3.431,
+          "words": [
+            [
+              "Just",
+              0,
+              0.32
+            ],
+            [
+              "one",
+              0.48,
+              0.64
+            ],
+            [
+              "more,",
+              0.8,
+              1.28
+            ],
+            [
+              "and",
+              1.36,
+              1.52
+            ],
+            [
+              "I'll",
+              1.6,
+              1.84
+            ],
+            [
+              "have",
+              1.92,
+              2
+            ],
+            [
+              "a",
+              2.08,
+              2.16
+            ],
+            [
+              "present",
+              2.24,
+              2.64
+            ],
+            [
+              "for",
+              2.72,
+              2.88
+            ],
+            [
+              "you!",
+              3.04,
+              3.6
+            ]
+          ],
+          "at": "2026-12-19T08:20:53.414Z"
+        }
+      ],
+      "text": "Just one more, and I'll have a present for you!",
+      "say": "Just one more, and I'll have a present for you!",
+      "speaker": "hazel",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668453134.7222
+    },
+    "hazel_potion_oak": {
+      "fingerprint": "1ca5db435a43930b",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "hazel_potion_oak\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Try it by the old oak tree in your garden. I hear there is a tiny door",
+          "duration": 5.563,
+          "words": [
+            [
+              "Try",
+              0,
+              0.32
+            ],
+            [
+              "it",
+              0.4,
+              0.48
+            ],
+            [
+              "by",
+              0.56,
+              0.64
+            ],
+            [
+              "the",
+              0.72,
+              0.8
+            ],
+            [
+              "old",
+              0.96,
+              1.12
+            ],
+            [
+              "oak",
+              1.28,
+              1.44
+            ],
+            [
+              "tree",
+              1.6,
+              1.76
+            ],
+            [
+              "in",
+              1.84,
+              1.92
+            ],
+            [
+              "your",
+              2,
+              2.08
+            ],
+            [
+              "garden.",
+              2.16,
+              2.88
+            ],
+            [
+              "I",
+              3.12,
+              3.28
+            ],
+            [
+              "hear",
+              3.44,
+              3.76
+            ],
+            [
+              "there",
+              3.84,
+              4
+            ],
+            [
+              "is",
+              4.08,
+              4.16
+            ],
+            [
+              "a",
+              4.24,
+              4.32
+            ],
+            [
+              "tiny",
+              4.4,
+              4.88
+            ],
+            [
+              "door.",
+              4.96,
+              5.76
+            ]
+          ],
+          "at": "2026-12-19T08:20:55.611Z"
+        }
+      ],
+      "text": "Try it by the old oak tree in your garden. I hear there is a tiny door.",
+      "say": "Try it by the old oak tree in your garden. I hear there is a tiny door.",
+      "speaker": "hazel",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668455300.2302
+    },
+    "hazel_give_potion": {
+      "fingerprint": "c1e08208862b7a6a",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "hazel_give_potion\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Here is a shrinking potion. One sip makes you tiny. It fills itself back up so you can use it again and again",
+          "duration": 8.78,
+          "words": [
+            [
+              "Here",
+              0,
+              0.32
+            ],
+            [
+              "is",
+              0.48,
+              0.56
+            ],
+            [
+              "a",
+              0.64,
+              0.72
+            ],
+            [
+              "Shrinking",
+              0.8,
+              1.2
+            ],
+            [
+              "Potion!",
+              1.36,
+              1.92
+            ],
+            [
+              "One",
+              2.4,
+              2.64
+            ],
+            [
+              "sip",
+              2.8,
+              3.04
+            ],
+            [
+              "makes",
+              3.2,
+              3.44
+            ],
+            [
+              "you",
+              3.52,
+              3.6
+            ],
+            [
+              "tiny.",
+              3.76,
+              4.48
+            ],
+            [
+              "It",
+              4.88,
+              5.04
+            ],
+            [
+              "fills",
+              5.12,
+              5.36
+            ],
+            [
+              "itself",
+              5.44,
+              5.76
+            ],
+            [
+              "back",
+              5.84,
+              6.08
+            ],
+            [
+              "up,",
+              6.16,
+              6.48
+            ],
+            [
+              "so",
+              6.56,
+              6.64
+            ],
+            [
+              "you",
+              6.72,
+              6.8
+            ],
+            [
+              "can",
+              6.88,
+              6.96
+            ],
+            [
+              "use",
+              7.04,
+              7.2
+            ],
+            [
+              "it",
+              7.24,
+              7.28
+            ],
+            [
+              "again",
+              7.56,
+              7.84
+            ],
+            [
+              "and",
+              8,
+              8.08
+            ],
+            [
+              "again.",
+              8.16,
+              8.96
+            ]
+          ],
+          "at": "2026-12-19T08:20:56.116Z"
+        }
+      ],
+      "text": "Here is a Shrinking Potion! One sip makes you tiny. It fills itself back up, so you can use it again and again.",
+      "say": "Here is a Shrinking Potion! One sip makes you tiny. It fills itself back up, so you can use it again and again.",
+      "speaker": "hazel",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668455761.5806
+    },
+    "hazel_give_wand": {
+      "fingerprint": "5f133b8924878457",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "hazel_give_wand\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Here is a magic wand just for you. Tap it, then tap anywhere for fireworks",
+          "duration": 6.816,
+          "words": [
+            [
+              "Here",
+              0,
+              0.32
+            ],
+            [
+              "is",
+              0.4,
+              0.56
+            ],
+            [
+              "a",
+              0.6,
+              0.64
+            ],
+            [
+              "Magic",
+              0.8,
+              1.2
+            ],
+            [
+              "Wand,",
+              1.28,
+              1.92
+            ],
+            [
+              "just",
+              2.08,
+              2.32
+            ],
+            [
+              "for",
+              2.4,
+              2.56
+            ],
+            [
+              "you!",
+              2.64,
+              3.04
+            ],
+            [
+              "Tap",
+              3.52,
+              3.76
+            ],
+            [
+              "it,",
+              3.84,
+              4.32
+            ],
+            [
+              "then",
+              4.44,
+              4.56
+            ],
+            [
+              "tap",
+              4.68,
+              4.8
+            ],
+            [
+              "anywhere",
+              4.96,
+              5.52
+            ],
+            [
+              "for",
+              5.6,
+              5.68
+            ],
+            [
+              "fireworks.",
+              5.84,
+              6.96
+            ]
+          ],
+          "at": "2026-12-19T08:20:57.797Z"
+        }
+      ],
+      "text": "Here is a Magic Wand, just for you! Tap it, then tap anywhere for fireworks.",
+      "say": "Here is a Magic Wand, just for you! Tap it, then tap anywhere for fireworks.",
+      "speaker": "hazel",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668457461.4087
+    },
+    "biscuit_thanks_hazel": {
+      "fingerprint": "13f2308d48a72b4f",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "biscuit_thanks_hazel\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Thank you, Hazel",
+          "duration": 1.242,
+          "words": [
+            [
+              "Thank",
+              0,
+              0.308
+            ],
+            [
+              "you,",
+              0.388,
+              0.548
+            ],
+            [
+              "Hazel!",
+              0.628,
+              1.508
+            ]
+          ],
+          "at": "2026-12-19T08:20:58.850Z"
+        }
+      ],
+      "text": "Thank you, Hazel!",
+      "say": "Thank you, Hazel!",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668458565.7432
+    },
+    "hazel_give_globe": {
+      "fingerprint": "9b7b8caf6c0d29b8",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "hazel_give_globe\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "You learned potions and spells. Take my wishing snow globe. Shake it to zoom to places you have been",
+          "duration": 8.017,
+          "words": [
+            [
+              "You",
+              0,
+              0.24
+            ],
+            [
+              "learned",
+              0.32,
+              0.56
+            ],
+            [
+              "potions",
+              0.72,
+              1.36
+            ],
+            [
+              "and",
+              1.44,
+              1.52
+            ],
+            [
+              "spells!",
+              1.68,
+              2.64
+            ],
+            [
+              "Take",
+              2.88,
+              3.12
+            ],
+            [
+              "my",
+              3.2,
+              3.36
+            ],
+            [
+              "Wishing",
+              3.44,
+              3.76
+            ],
+            [
+              "Snow",
+              3.92,
+              4.16
+            ],
+            [
+              "Globe.",
+              4.24,
+              4.88
+            ],
+            [
+              "Shake",
+              5.12,
+              5.36
+            ],
+            [
+              "it",
+              5.44,
+              5.68
+            ],
+            [
+              "to",
+              5.76,
+              5.84
+            ],
+            [
+              "zoom",
+              6,
+              6.32
+            ],
+            [
+              "to",
+              6.4,
+              6.48
+            ],
+            [
+              "places",
+              6.56,
+              7.04
+            ],
+            [
+              "you",
+              7.12,
+              7.2
+            ],
+            [
+              "have",
+              7.28,
+              7.44
+            ],
+            [
+              "been.",
+              7.52,
+              8.16
+            ]
+          ],
+          "at": "2026-12-19T08:20:58.860Z"
+        }
+      ],
+      "text": "You learned potions and spells! Take my Wishing Snow Globe. Shake it to zoom to places you have been.",
+      "say": "You learned potions and spells! Take my Wishing Snow Globe. Shake it to zoom to places you have been.",
+      "speaker": "hazel",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668458550.621
+    },
+    "item_rocketfins": {
+      "fingerprint": "9eb6bfe64352db2f",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "item_rocketfins\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "The rocket fins for the trip to the moon",
+          "duration": 2.775,
+          "words": [
+            [
+              "The",
+              0,
+              0.133
+            ],
+            [
+              "rocket",
+              0.213,
+              0.533
+            ],
+            [
+              "fins,",
+              0.613,
+              1.253
+            ],
+            [
+              "for",
+              1.333,
+              1.413
+            ],
+            [
+              "the",
+              1.453,
+              1.493
+            ],
+            [
+              "trip",
+              1.653,
+              1.893
+            ],
+            [
+              "to",
+              1.933,
+              1.973
+            ],
+            [
+              "the",
+              2.053,
+              2.133
+            ],
+            [
+              "Moon!",
+              2.213,
+              3.013
+            ]
+          ],
+          "at": "2026-12-19T08:21:00.262Z"
+        }
+      ],
+      "text": "The rocket fins, for the trip to the Moon!",
+      "say": "The rocket fins, for the trip to the Moon!",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668459962.3062
+    },
+    "item_shrinkingpotion": {
+      "fingerprint": "5266d6e08eadec81",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "item_shrinkingpotion\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "The shrinking potion. Hazel said to try it by the old oak in our garden",
+          "duration": 4.95,
+          "words": [
+            [
+              "The",
+              0,
+              0.127
+            ],
+            [
+              "Shrinking",
+              0.207,
+              0.687
+            ],
+            [
+              "Potion.",
+              0.767,
+              1.327
+            ],
+            [
+              "Hazel",
+              1.807,
+              2.207
+            ],
+            [
+              "said",
+              2.287,
+              2.447
+            ],
+            [
+              "to",
+              2.527,
+              2.607
+            ],
+            [
+              "try",
+              2.727,
+              2.847
+            ],
+            [
+              "it",
+              2.927,
+              3.087
+            ],
+            [
+              "by",
+              3.167,
+              3.247
+            ],
+            [
+              "the",
+              3.287,
+              3.327
+            ],
+            [
+              "old",
+              3.487,
+              3.727
+            ],
+            [
+              "oak",
+              3.807,
+              4.047
+            ],
+            [
+              "in",
+              4.087,
+              4.127
+            ],
+            [
+              "our",
+              4.207,
+              4.287
+            ],
+            [
+              "garden.",
+              4.367,
+              5.167
+            ]
+          ],
+          "at": "2026-12-19T08:21:00.847Z"
+        }
+      ],
+      "text": "The Shrinking Potion. Hazel said to try it by the old oak in our garden.",
+      "say": "The Shrinking Potion. Hazel said to try it by the old oak in our garden.",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668460530.3955
+    },
+    "item_magicwand": {
+      "fingerprint": "53e35ebc82e3ef72",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "item_magicwand\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "The magic wand",
+          "duration": 1.391,
+          "words": [
+            [
+              "The",
+              0,
+              0.121
+            ],
+            [
+              "Magic",
+              0.281,
+              0.681
+            ],
+            [
+              "Wand.",
+              0.841,
+              1.641
+            ]
+          ],
+          "at": "2026-12-19T08:21:01.385Z"
+        }
+      ],
+      "text": "The Magic Wand.",
+      "say": "The Magic Wand.",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668461096.6348
+    },
+    "item_snowglobe": {
+      "fingerprint": "8710e77d98410e2a",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "item_snowglobe\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "The Wishing Snow Globe",
+          "duration": 1.703,
+          "words": [
+            [
+              "The",
+              0,
+              0.201
+            ],
+            [
+              "Wishing",
+              0.281,
+              0.681
+            ],
+            [
+              "Snow",
+              0.841,
+              1.081
+            ],
+            [
+              "Globe.",
+              1.161,
+              1.881
+            ]
+          ],
+          "at": "2026-12-19T08:21:02.009Z"
+        }
+      ],
+      "text": "The Wishing Snow Globe.",
+      "say": "The Wishing Snow Globe.",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668461734.351
+    },
+    "biscuit_wand_on": {
+      "fingerprint": "38732ff4d4af25f7",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "biscuit_wand_on\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Wand on. Tap anywhere for fireworks",
+          "duration": 3.622,
+          "words": [
+            [
+              "Wand",
+              0,
+              0.48
+            ],
+            [
+              "on!",
+              0.72,
+              1.32
+            ],
+            [
+              "Tap",
+              1.52,
+              1.84
+            ],
+            [
+              "anywhere",
+              1.92,
+              2.4
+            ],
+            [
+              "for",
+              2.48,
+              2.56
+            ],
+            [
+              "fireworks!",
+              2.72,
+              3.76
+            ]
+          ],
+          "at": "2026-12-19T08:21:02.778Z"
+        }
+      ],
+      "text": "Wand on! Tap anywhere for fireworks!",
+      "say": "Wand on! Tap anywhere for fireworks!",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668462506.5786
+    },
+    "biscuit_wand_off": {
+      "fingerprint": "daa2ba6b3e162781",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "biscuit_wand_off\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Wand away",
+          "duration": 1.165,
+          "words": [
+            [
+              "Wand",
+              0,
+              0.4
+            ],
+            [
+              "away.",
+              0.48,
+              1.36
+            ]
+          ],
+          "at": "2026-12-19T08:21:02.987Z"
+        }
+      ],
+      "text": "Wand away.",
+      "say": "Wand away.",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668462672.2024
+    },
+    "biscuit_globe_not_yet": {
+      "fingerprint": "e81bfa98c67554c6",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "biscuit_globe_not_yet\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "We have not been there yet",
+          "duration": 1.739,
+          "words": [
+            [
+              "We",
+              0,
+              0.16
+            ],
+            [
+              "have",
+              0.24,
+              0.4
+            ],
+            [
+              "not",
+              0.48,
+              0.72
+            ],
+            [
+              "been",
+              0.8,
+              0.96
+            ],
+            [
+              "there",
+              1.08,
+              1.2
+            ],
+            [
+              "yet.",
+              1.28,
+              1.92
+            ]
+          ],
+          "at": "2026-12-19T08:21:04.177Z"
+        }
+      ],
+      "text": "We have not been there yet.",
+      "say": "We have not been there yet.",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668463805.451
+    },
+    "biscuit_globe_where": {
+      "fingerprint": "27e81411945b4bfe",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "biscuit_globe_where\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Where shall we go? Pick a snow globe",
+          "duration": 2.604,
+          "words": [
+            [
+              "Where",
+              0,
+              0.24
+            ],
+            [
+              "shall",
+              0.32,
+              0.48
+            ],
+            [
+              "we",
+              0.56,
+              0.64
+            ],
+            [
+              "go?",
+              0.8,
+              1.04
+            ],
+            [
+              "Pick",
+              1.44,
+              1.6
+            ],
+            [
+              "a",
+              1.68,
+              1.72
+            ],
+            [
+              "snow",
+              1.76,
+              2
+            ],
+            [
+              "globe!",
+              2.08,
+              2.88
+            ]
+          ],
+          "at": "2026-12-19T08:21:04.334Z"
+        }
+      ],
+      "text": "Where shall we go? Pick a snow globe!",
+      "say": "Where shall we go? Pick a snow globe!",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668463842.006
+    },
+    "biscuit_globe_shake": {
+      "fingerprint": "b9432a0f98570f0c",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "biscuit_globe_shake\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Shake, shake, shake",
+          "duration": 1.573,
+          "words": [
+            [
+              "Shake,",
+              0,
+              0.48
+            ],
+            [
+              "shake,",
+              0.56,
+              0.88
+            ],
+            [
+              "shake!",
+              0.96,
+              1.84
+            ]
+          ],
+          "at": "2026-12-19T08:21:05.393Z"
+        }
+      ],
+      "text": "Shake, shake, shake!",
+      "say": "Shake, shake, shake!",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668465031.5894
+    },
+    "biscuit_potion_oak": {
+      "fingerprint": "712b9ceeaa4da634",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "biscuit_potion_oak\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "One sip and I will be tiny. But the fairies are not ready for visitors yet",
+          "duration": 5.777,
+          "words": [
+            [
+              "One",
+              0,
+              0.32
+            ],
+            [
+              "sip",
+              0.48,
+              0.8
+            ],
+            [
+              "and",
+              0.88,
+              1.04
+            ],
+            [
+              "I",
+              1.2,
+              1.28
+            ],
+            [
+              "will",
+              1.36,
+              1.44
+            ],
+            [
+              "be",
+              1.52,
+              1.6
+            ],
+            [
+              "tiny!",
+              1.76,
+              2.4
+            ],
+            [
+              "But",
+              2.88,
+              3.04
+            ],
+            [
+              "the",
+              3.08,
+              3.12
+            ],
+            [
+              "fairies",
+              3.28,
+              3.68
+            ],
+            [
+              "are",
+              3.76,
+              3.92
+            ],
+            [
+              "not",
+              4,
+              4.24
+            ],
+            [
+              "ready",
+              4.32,
+              4.56
+            ],
+            [
+              "for",
+              4.64,
+              4.72
+            ],
+            [
+              "visitors",
+              4.8,
+              5.28
+            ],
+            [
+              "yet.",
+              5.48,
+              5.92
+            ]
+          ],
+          "at": "2026-12-19T08:21:06.756Z"
+        }
+      ],
+      "text": "One sip and I will be tiny! But the fairies are not ready for visitors yet.",
+      "say": "One sip and I will be tiny! But the fairies are not ready for visitors yet.",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668466406.656
+    },
+    "zibby_hint_bottle": {
+      "fingerprint": "243ffd0db3426ccc",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "zibby_hint_bottle\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Zibby saw a bottle bobbing near the beach",
+          "duration": 2.91,
+          "words": [
+            [
+              "Zibby",
+              0,
+              0.46
+            ],
+            [
+              "saw",
+              0.54,
+              0.7
+            ],
+            [
+              "a",
+              0.74,
+              0.78
+            ],
+            [
+              "bottle",
+              0.94,
+              1.34
+            ],
+            [
+              "bobbing",
+              1.5,
+              1.9
+            ],
+            [
+              "near",
+              1.98,
+              2.06
+            ],
+            [
+              "the",
+              2.14,
+              2.22
+            ],
+            [
+              "beach!",
+              2.3,
+              3.1
+            ]
+          ],
+          "at": "2026-12-19T08:21:06.956Z"
+        }
+      ],
+      "text": "Zibby saw a bottle bobbing near the beach!",
+      "say": "Zibby saw a bottle bobbing near the beach!",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668466691.4556
+    },
+    "zibby_hint_woods": {
+      "fingerprint": "dde4d2ba6622a96b",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "zibby_hint_woods\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Zippy wants to follow the bottle map up into the woods",
+          "duration": 3.329,
+          "words": [
+            [
+              "Zibby",
+              0,
+              0.4
+            ],
+            [
+              "wants",
+              0.44,
+              0.64
+            ],
+            [
+              "to",
+              0.72,
+              0.8
+            ],
+            [
+              "follow",
+              0.88,
+              1.12
+            ],
+            [
+              "the",
+              1.16,
+              1.2
+            ],
+            [
+              "Bottle",
+              1.36,
+              1.6
+            ],
+            [
+              "Map",
+              1.68,
+              2
+            ],
+            [
+              "up",
+              2.08,
+              2.24
+            ],
+            [
+              "into",
+              2.32,
+              2.48
+            ],
+            [
+              "the",
+              2.56,
+              2.64
+            ],
+            [
+              "Woods!",
+              2.72,
+              3.52
+            ]
+          ],
+          "at": "2026-12-19T08:21:08.494Z"
+        }
+      ],
+      "text": "Zibby wants to follow the Bottle Map up into the Woods!",
+      "say": "Zibby wants to follow the Bottle Map up into the Woods!",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668468192.934
+    },
+    "zibby_hint_hazel": {
+      "fingerprint": "dc9637cf2ad239a2",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "zibby_hint_hazel\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Zibby wants to visit Hazel and learn some magic",
+          "duration": 3.131,
+          "words": [
+            [
+              "Zibby",
+              0,
+              0.386
+            ],
+            [
+              "wants",
+              0.466,
+              0.706
+            ],
+            [
+              "to",
+              0.746,
+              0.786
+            ],
+            [
+              "visit",
+              0.866,
+              1.106
+            ],
+            [
+              "Hazel",
+              1.186,
+              1.666
+            ],
+            [
+              "and",
+              1.746,
+              1.906
+            ],
+            [
+              "learn",
+              1.986,
+              2.146
+            ],
+            [
+              "some",
+              2.226,
+              2.386
+            ],
+            [
+              "magic!",
+              2.466,
+              3.266
+            ]
+          ],
+          "at": "2026-12-19T08:21:08.657Z"
+        }
+      ],
+      "text": "Zibby wants to visit Hazel and learn some magic!",
+      "say": "Zibby wants to visit Hazel and learn some magic!",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668468385.3193
+    },
+    "pb_intro": {
+      "fingerprint": "d1fe3af52e3048a1",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "pb_intro\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Let's make a potion",
+          "duration": 1.429,
+          "words": [
+            [
+              "Let's",
+              0,
+              0.307
+            ],
+            [
+              "make",
+              0.387,
+              0.547
+            ],
+            [
+              "a",
+              0.587,
+              0.627
+            ],
+            [
+              "potion!",
+              0.707,
+              1.667
+            ]
+          ],
+          "at": "2026-12-19T08:21:09.598Z"
+        }
+      ],
+      "text": "Let's make a potion!",
+      "say": "Let's make a potion!",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668469324.5361
+    },
+    "pb_scoops_of": {
+      "fingerprint": "c99ebf666c849c46",
+      "status": "approved",
+      "chosen": 2,
+      "takes": [
+        {
+          "n": 1,
+          "file": "pb_scoops_of\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Scoops of",
+          "duration": 0.8,
+          "words": [
+            [
+              "scoops",
+              0,
+              0.56
+            ],
+            [
+              "of",
+              0.72,
+              0.8
+            ]
+          ],
+          "at": "2026-12-19T08:21:09.719Z"
+        },
+        {
+          "n": 2,
+          "file": "pb_scoops_of\\take-2.mp3",
+          "seed": 4256,
+          "failures": [],
+          "transcript": "Scoops of",
+          "duration": 1.252,
+          "words": [
+            [
+              "scoops",
+              0,
+              0.56
+            ],
+            [
+              "of...",
+              0.64,
+              1.52
+            ]
+          ],
+          "at": "2026-12-19T08:30:47.137Z"
+        }
+      ],
+      "text": "scoops of",
+      "say": "scoops of...",
+      "speaker": "biscuit",
+      "kind": "phrase",
+      "area": "woods",
+      "mtime": 1797669046832.1147
+    },
+    "pb_scoop_of": {
+      "fingerprint": "7d806b053a1a07f7",
+      "status": "approved",
+      "chosen": 2,
+      "takes": [
+        {
+          "n": 1,
+          "file": "pb_scoop_of\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Scoop of",
+          "duration": 0.8,
+          "words": [
+            [
+              "scoop",
+              0,
+              0.48
+            ],
+            [
+              "of",
+              0.64,
+              0.8
+            ]
+          ],
+          "at": "2026-12-19T08:21:10.480Z"
+        },
+        {
+          "n": 2,
+          "file": "pb_scoop_of\\take-2.mp3",
+          "seed": 4256,
+          "failures": [],
+          "transcript": "Scoop of",
+          "duration": 1.271,
+          "words": [
+            [
+              "scoop",
+              0,
+              0.48
+            ],
+            [
+              "of...",
+              0.64,
+              1.6
+            ]
+          ],
+          "at": "2026-12-19T08:30:54.811Z"
+        }
+      ],
+      "text": "scoop of",
+      "say": "scoop of...",
+      "speaker": "biscuit",
+      "kind": "phrase",
+      "area": "woods",
+      "mtime": 1797669054520.7383
+    },
+    "pb_tap_jar": {
+      "fingerprint": "73d413e5580c1511",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "pb_tap_jar\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Tap the jar to add each scoop. Then stir with my spoon",
+          "duration": 4.704,
+          "words": [
+            [
+              "Tap",
+              0,
+              0.32
+            ],
+            [
+              "the",
+              0.4,
+              0.48
+            ],
+            [
+              "jar",
+              0.56,
+              0.88
+            ],
+            [
+              "to",
+              0.96,
+              1.04
+            ],
+            [
+              "add",
+              1.2,
+              1.36
+            ],
+            [
+              "each",
+              1.52,
+              1.76
+            ],
+            [
+              "scoop.",
+              1.84,
+              2.56
+            ],
+            [
+              "Then",
+              2.8,
+              3.12
+            ],
+            [
+              "stir",
+              3.28,
+              3.6
+            ],
+            [
+              "with",
+              3.68,
+              3.76
+            ],
+            [
+              "my",
+              3.84,
+              3.92
+            ],
+            [
+              "spoon!",
+              4,
+              4.96
+            ]
+          ],
+          "at": "2026-12-19T08:21:11.663Z"
+        }
+      ],
+      "text": "Tap the jar to add each scoop. Then stir with my spoon!",
+      "say": "Tap the jar to add each scoop. Then stir with my spoon!",
+      "speaker": "hazel",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668471364.2854
+    },
+    "pb_need_more": {
+      "fingerprint": "18ad2fa409a8fa10",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "pb_need_more\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Not yet. It needs more",
+          "duration": 2.362,
+          "words": [
+            [
+              "Not",
+              0,
+              0.4
+            ],
+            [
+              "yet!",
+              0.48,
+              1.08
+            ],
+            [
+              "It",
+              1.28,
+              1.36
+            ],
+            [
+              "needs",
+              1.44,
+              1.76
+            ],
+            [
+              "more.",
+              1.84,
+              2.56
+            ]
+          ],
+          "at": "2026-12-19T08:21:11.672Z"
+        }
+      ],
+      "text": "Not yet! It needs more.",
+      "say": "Not yet! It needs more.",
+      "speaker": "hazel",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668471398.8599
+    },
+    "pb_count_scoops": {
+      "fingerprint": "fd287b9b95a01264",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "pb_count_scoops\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Look at the card. Count each scoop as you add it",
+          "duration": 3.773,
+          "words": [
+            [
+              "Look",
+              0,
+              0.24
+            ],
+            [
+              "at",
+              0.28,
+              0.32
+            ],
+            [
+              "the",
+              0.4,
+              0.48
+            ],
+            [
+              "card.",
+              0.56,
+              1.04
+            ],
+            [
+              "Count",
+              1.44,
+              1.76
+            ],
+            [
+              "each",
+              1.92,
+              2.16
+            ],
+            [
+              "scoop",
+              2.24,
+              2.72
+            ],
+            [
+              "as",
+              2.8,
+              2.96
+            ],
+            [
+              "you",
+              3.04,
+              3.12
+            ],
+            [
+              "add",
+              3.2,
+              3.36
+            ],
+            [
+              "it.",
+              3.44,
+              3.92
+            ]
+          ],
+          "at": "2026-12-19T08:21:13.232Z"
+        }
+      ],
+      "text": "Look at the card. Count each scoop as you add it.",
+      "say": "Look at the card. Count each scoop as you add it.",
+      "speaker": "hazel",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668472933.3142
+    },
+    "pb_too_many": {
+      "fingerprint": "97f861f27a817fb4",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "pb_too_many\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Oops, too many. The pot tipped them out. Let us try again",
+          "duration": 5.425,
+          "words": [
+            [
+              "Oops,",
+              0,
+              0.8
+            ],
+            [
+              "too",
+              0.88,
+              1.12
+            ],
+            [
+              "many!",
+              1.28,
+              1.84
+            ],
+            [
+              "The",
+              2.32,
+              2.4
+            ],
+            [
+              "pot",
+              2.48,
+              2.8
+            ],
+            [
+              "tipped",
+              2.88,
+              3.12
+            ],
+            [
+              "them",
+              3.2,
+              3.28
+            ],
+            [
+              "out.",
+              3.36,
+              3.76
+            ],
+            [
+              "Let",
+              4.24,
+              4.32
+            ],
+            [
+              "us",
+              4.4,
+              4.56
+            ],
+            [
+              "try",
+              4.68,
+              4.8
+            ],
+            [
+              "again.",
+              4.88,
+              5.68
+            ]
+          ],
+          "at": "2026-12-19T08:21:13.736Z"
+        }
+      ],
+      "text": "Oops, too many! The pot tipped them out. Let us try again.",
+      "say": "Oops, too many! The pot tipped them out. Let us try again.",
+      "speaker": "hazel",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668473435.2812
+    },
+    "pb_we_need": {
+      "fingerprint": "9e553db6552ca1d3",
+      "status": "approved",
+      "chosen": 2,
+      "takes": [
+        {
+          "n": 1,
+          "file": "pb_we_need\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "We need",
+          "duration": 0.481,
+          "words": [
+            [
+              "We",
+              0,
+              0.161
+            ],
+            [
+              "need",
+              0.241,
+              0.481
+            ]
+          ],
+          "at": "2026-12-19T08:21:14.081Z"
+        },
+        {
+          "n": 2,
+          "file": "pb_we_need\\take-2.mp3",
+          "seed": 4256,
+          "failures": [],
+          "transcript": "We need",
+          "duration": 0.942,
+          "words": [
+            [
+              "We",
+              0,
+              0.287
+            ],
+            [
+              "need...",
+              0.367,
+              1.167
+            ]
+          ],
+          "at": "2026-12-19T08:31:26.590Z"
+        }
+      ],
+      "text": "We need",
+      "say": "We need...",
+      "speaker": "biscuit",
+      "kind": "phrase",
+      "area": "woods",
+      "mtime": 1797669086352.824
+    },
+    "pb_how_many_all": {
+      "fingerprint": "66cf73a3e9d3dbed",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "pb_how_many_all\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "How many scoops is that in all?",
+          "duration": 2.191,
+          "words": [
+            [
+              "How",
+              0,
+              0.24
+            ],
+            [
+              "many",
+              0.32,
+              0.48
+            ],
+            [
+              "scoops",
+              0.64,
+              1.04
+            ],
+            [
+              "is",
+              1.12,
+              1.2
+            ],
+            [
+              "that",
+              1.28,
+              1.44
+            ],
+            [
+              "in",
+              1.52,
+              1.6
+            ],
+            [
+              "all?",
+              1.68,
+              2.4
+            ]
+          ],
+          "at": "2026-12-19T08:21:15.310Z"
+        }
+      ],
+      "text": "How many scoops is that in all?",
+      "say": "How many scoops is that in all?",
+      "speaker": "hazel",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668475057.9653
+    },
+    "pb_and": {
+      "fingerprint": "01caa9558c651a2f",
+      "status": "approved",
+      "chosen": 5,
+      "takes": [
+        {
+          "n": 1,
+          "file": "pb_and\\take-1.mp3",
+          "seed": 4242,
+          "failures": [
+            "heard \"\""
+          ],
+          "transcript": "",
+          "duration": 0.188,
+          "words": [
+            [
+              "and",
+              0,
+              0.188
+            ]
+          ],
+          "at": "2026-12-19T08:21:14.348Z"
+        },
+        {
+          "n": 2,
+          "file": "pb_and\\take-2.mp3",
+          "seed": 5242,
+          "failures": [
+            "heard \"\""
+          ],
+          "transcript": "",
+          "duration": 0.202,
+          "words": [
+            [
+              "and",
+              0,
+              0.202
+            ]
+          ],
+          "at": "2026-12-19T08:21:14.970Z"
+        },
+        {
+          "n": 3,
+          "file": "pb_and\\take-3.mp3",
+          "seed": 6242,
+          "failures": [
+            "heard \"\""
+          ],
+          "transcript": "",
+          "duration": 0.188,
+          "words": [
+            [
+              "and",
+              0,
+              0.188
+            ]
+          ],
+          "at": "2026-12-19T08:21:15.541Z"
+        },
+        {
+          "n": 4,
+          "file": "pb_and\\take-4.mp3",
+          "seed": 7242,
+          "failures": [
+            "heard \"\""
+          ],
+          "transcript": "",
+          "duration": 0.202,
+          "words": [
+            [
+              "and",
+              0,
+              0.202
+            ]
+          ],
+          "at": "2026-12-19T08:21:16.128Z"
+        },
+        {
+          "n": 5,
+          "file": "pb_and\\take-5.mp3",
+          "seed": 4277,
+          "failures": [],
+          "transcript": "And?",
+          "duration": 0.68,
+          "words": [
+            [
+              "and...",
+              0,
+              0.763
+            ]
+          ],
+          "at": "2026-12-19T08:23:25.987Z"
+        }
+      ],
+      "text": "and",
+      "say": "and...",
+      "speaker": "biscuit",
+      "kind": "phrase",
+      "area": "woods",
+      "mtime": 1797668605721.7983
+    },
+    "pb_count_all": {
+      "fingerprint": "6cc7d3f420f199cb",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "pb_count_all\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Count all the scoops on the card with me",
+          "duration": 2.523,
+          "words": [
+            [
+              "Count",
+              0,
+              0.32
+            ],
+            [
+              "all",
+              0.48,
+              0.64
+            ],
+            [
+              "the",
+              0.72,
+              0.8
+            ],
+            [
+              "scoops",
+              0.88,
+              1.28
+            ],
+            [
+              "on",
+              1.32,
+              1.36
+            ],
+            [
+              "the",
+              1.44,
+              1.52
+            ],
+            [
+              "card",
+              1.6,
+              1.84
+            ],
+            [
+              "with",
+              1.92,
+              2.08
+            ],
+            [
+              "me.",
+              2.16,
+              2.72
+            ]
+          ],
+          "at": "2026-12-19T08:21:16.644Z"
+        }
+      ],
+      "text": "Count all the scoops on the card with me.",
+      "say": "Count all the scoops on the card with me.",
+      "speaker": "hazel",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668476357.074
+    },
+    "pb_heavier": {
+      "fingerprint": "5df691b2fc7fa928",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "pb_heavier\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Which one is heavier?",
+          "duration": 1.641,
+          "words": [
+            [
+              "Which",
+              0,
+              0.32
+            ],
+            [
+              "one",
+              0.4,
+              0.56
+            ],
+            [
+              "is",
+              0.64,
+              0.8
+            ],
+            [
+              "heavier?",
+              0.88,
+              1.92
+            ]
+          ],
+          "at": "2026-12-19T08:21:17.201Z"
+        }
+      ],
+      "text": "Which one is heavier?",
+      "say": "Which one is heavier?",
+      "speaker": "hazel",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668476959.6372
+    },
+    "pb_lighter": {
+      "fingerprint": "9c38c7cd38c4acdd",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "pb_lighter\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Which one is lighter?",
+          "duration": 1.58,
+          "words": [
+            [
+              "Which",
+              0,
+              0.32
+            ],
+            [
+              "one",
+              0.4,
+              0.56
+            ],
+            [
+              "is",
+              0.64,
+              0.8
+            ],
+            [
+              "lighter?",
+              0.88,
+              1.84
+            ]
+          ],
+          "at": "2026-12-19T08:21:17.753Z"
+        }
+      ],
+      "text": "Which one is lighter?",
+      "say": "Which one is lighter?",
+      "speaker": "hazel",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668477468.113
+    },
+    "pb_how_long": {
+      "fingerprint": "aaea33155f12ed90",
+      "status": "approved",
+      "chosen": 2,
+      "takes": [
+        {
+          "n": 1,
+          "file": "pb_how_long\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "How many spoons long is the",
+          "duration": 2.16,
+          "words": [
+            [
+              "How",
+              0,
+              0.24
+            ],
+            [
+              "many",
+              0.32,
+              0.48
+            ],
+            [
+              "spoons",
+              0.56,
+              1.04
+            ],
+            [
+              "long",
+              1.12,
+              1.52
+            ],
+            [
+              "is",
+              1.6,
+              1.84
+            ],
+            [
+              "the",
+              1.92,
+              2.16
+            ]
+          ],
+          "at": "2026-12-19T08:21:18.913Z"
+        },
+        {
+          "n": 2,
+          "file": "pb_how_long\\take-2.mp3",
+          "seed": 4256,
+          "failures": [],
+          "transcript": "How many spoons long is the",
+          "duration": 2.736,
+          "words": [
+            [
+              "How",
+              0,
+              0.24
+            ],
+            [
+              "many",
+              0.32,
+              0.48
+            ],
+            [
+              "spoons",
+              0.56,
+              1.04
+            ],
+            [
+              "long",
+              1.2,
+              1.6
+            ],
+            [
+              "is",
+              1.76,
+              2
+            ],
+            [
+              "the...",
+              2.08,
+              3.12
+            ]
+          ],
+          "at": "2026-12-19T08:31:59.531Z"
+        }
+      ],
+      "text": "How many spoons long is the",
+      "say": "How many spoons long is the...",
+      "speaker": "biscuit",
+      "kind": "phrase",
+      "area": "woods",
+      "mtime": 1797669119247.4243
+    },
+    "pb_heavy_hint": {
+      "fingerprint": "7cd0575ad9d30bc6",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "pb_heavy_hint\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Heavy things are hard to lift. Light things are easy to lift",
+          "duration": 5.097,
+          "words": [
+            [
+              "Heavy",
+              0,
+              0.381
+            ],
+            [
+              "things",
+              0.461,
+              0.861
+            ],
+            [
+              "are",
+              0.941,
+              1.101
+            ],
+            [
+              "hard",
+              1.261,
+              1.581
+            ],
+            [
+              "to",
+              1.661,
+              1.741
+            ],
+            [
+              "lift.",
+              1.821,
+              2.621
+            ],
+            [
+              "Light",
+              2.941,
+              3.181
+            ],
+            [
+              "things",
+              3.261,
+              3.661
+            ],
+            [
+              "are",
+              3.741,
+              3.981
+            ],
+            [
+              "easy",
+              4.061,
+              4.301
+            ],
+            [
+              "to",
+              4.381,
+              4.461
+            ],
+            [
+              "lift.",
+              4.541,
+              5.261
+            ]
+          ],
+          "at": "2026-12-19T08:21:19.071Z"
+        }
+      ],
+      "text": "Heavy things are hard to lift. Light things are easy to lift.",
+      "say": "Heavy things are hard to lift. Light things are easy to lift.",
+      "speaker": "hazel",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668478780.541
+    },
+    "pb_fill_half": {
+      "fingerprint": "f393a18a31f05ec5",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "pb_fill_half\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Fill the jar halfway, then stir",
+          "duration": 3.09,
+          "words": [
+            [
+              "Fill",
+              0,
+              0.302
+            ],
+            [
+              "the",
+              0.382,
+              0.462
+            ],
+            [
+              "jar",
+              0.542,
+              0.862
+            ],
+            [
+              "half",
+              1.022,
+              1.342
+            ],
+            [
+              "way,",
+              1.422,
+              2.062
+            ],
+            [
+              "then",
+              2.142,
+              2.382
+            ],
+            [
+              "stir!",
+              2.462,
+              3.342
+            ]
+          ],
+          "at": "2026-12-19T08:21:20.454Z"
+        }
+      ],
+      "text": "Fill the jar half way, then stir!",
+      "say": "Fill the jar half way, then stir!",
+      "speaker": "hazel",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668480162.1228
+    },
+    "pb_count_spoons": {
+      "fingerprint": "efa6859633e66e77",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "pb_count_spoons\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Count the spoons under it from one end to the other",
+          "duration": 3.738,
+          "words": [
+            [
+              "Count",
+              0,
+              0.32
+            ],
+            [
+              "the",
+              0.36,
+              0.4
+            ],
+            [
+              "spoons",
+              0.48,
+              0.88
+            ],
+            [
+              "under",
+              1.04,
+              1.28
+            ],
+            [
+              "it,",
+              1.36,
+              1.84
+            ],
+            [
+              "from",
+              1.92,
+              2.08
+            ],
+            [
+              "one",
+              2.24,
+              2.4
+            ],
+            [
+              "end",
+              2.48,
+              2.88
+            ],
+            [
+              "to",
+              2.96,
+              3.04
+            ],
+            [
+              "the",
+              3.12,
+              3.2
+            ],
+            [
+              "other.",
+              3.28,
+              3.92
+            ]
+          ],
+          "at": "2026-12-19T08:21:20.462Z"
+        }
+      ],
+      "text": "Count the spoons under it, from one end to the other.",
+      "say": "Count the spoons under it, from one end to the other.",
+      "speaker": "hazel",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668480156.9634
+    },
+    "pb_fill_quarter": {
+      "fingerprint": "b5dcbe4591984514",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "pb_fill_quarter\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Fill the jar one quarter of the way, then stir",
+          "duration": 3.885,
+          "words": [
+            [
+              "Fill",
+              0,
+              0.301
+            ],
+            [
+              "the",
+              0.381,
+              0.461
+            ],
+            [
+              "jar",
+              0.541,
+              0.861
+            ],
+            [
+              "one",
+              1.101,
+              1.261
+            ],
+            [
+              "quarter",
+              1.421,
+              1.741
+            ],
+            [
+              "of",
+              1.821,
+              1.901
+            ],
+            [
+              "the",
+              1.981,
+              2.021
+            ],
+            [
+              "way,",
+              2.061,
+              2.781
+            ],
+            [
+              "then",
+              2.861,
+              3.101
+            ],
+            [
+              "stir!",
+              3.261,
+              4.141
+            ]
+          ],
+          "at": "2026-12-19T08:21:22.061Z"
+        }
+      ],
+      "text": "Fill the jar one quarter of the way, then stir!",
+      "say": "Fill the jar one quarter of the way, then stir!",
+      "speaker": "hazel",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668481771.9846
+    },
+    "pb_fill_three": {
+      "fingerprint": "f1c8db090441a937",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "pb_fill_three\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Fill the jar three quarters of the way, then stir",
+          "duration": 3.977,
+          "words": [
+            [
+              "Fill",
+              0,
+              0.306
+            ],
+            [
+              "the",
+              0.386,
+              0.466
+            ],
+            [
+              "jar",
+              0.546,
+              0.866
+            ],
+            [
+              "three",
+              1.026,
+              1.266
+            ],
+            [
+              "quarters",
+              1.426,
+              1.826
+            ],
+            [
+              "of",
+              1.866,
+              1.906
+            ],
+            [
+              "the",
+              1.986,
+              2.066
+            ],
+            [
+              "way,",
+              2.146,
+              2.786
+            ],
+            [
+              "then",
+              2.946,
+              3.186
+            ],
+            [
+              "stir!",
+              3.346,
+              4.226
+            ]
+          ],
+          "at": "2026-12-19T08:21:22.126Z"
+        }
+      ],
+      "text": "Fill the jar three quarters of the way, then stir!",
+      "say": "Fill the jar three quarters of the way, then stir!",
+      "speaker": "hazel",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668481846.6929
+    },
+    "pb_fill_full": {
+      "fingerprint": "8a43da437b27ebc7",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "pb_fill_full\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Fill the jar all the way to the top, then stir",
+          "duration": 4.062,
+          "words": [
+            [
+              "Fill",
+              0,
+              0.31
+            ],
+            [
+              "the",
+              0.39,
+              0.47
+            ],
+            [
+              "jar",
+              0.55,
+              0.87
+            ],
+            [
+              "all",
+              1.11,
+              1.35
+            ],
+            [
+              "the",
+              1.43,
+              1.51
+            ],
+            [
+              "way",
+              1.59,
+              1.75
+            ],
+            [
+              "to",
+              1.83,
+              1.91
+            ],
+            [
+              "the",
+              1.99,
+              2.07
+            ],
+            [
+              "top,",
+              2.15,
+              2.87
+            ],
+            [
+              "then",
+              2.95,
+              3.27
+            ],
+            [
+              "stir!",
+              3.43,
+              4.31
+            ]
+          ],
+          "at": "2026-12-19T08:21:23.764Z"
+        }
+      ],
+      "text": "Fill the jar all the way to the top, then stir!",
+      "say": "Fill the jar all the way to the top, then stir!",
+      "speaker": "hazel",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668483463.9832
+    },
+    "pb_hint_half": {
+      "fingerprint": "1b0dc3b606c1cb1d",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "pb_hint_half\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Halfway is the middle line. That is two of the four parts",
+          "duration": 4.756,
+          "words": [
+            [
+              "Half",
+              0,
+              0.32
+            ],
+            [
+              "way",
+              0.4,
+              0.72
+            ],
+            [
+              "is",
+              0.8,
+              0.96
+            ],
+            [
+              "the",
+              1.04,
+              1.12
+            ],
+            [
+              "middle",
+              1.2,
+              1.44
+            ],
+            [
+              "line.",
+              1.52,
+              2.16
+            ],
+            [
+              "That",
+              2.4,
+              2.64
+            ],
+            [
+              "is",
+              2.72,
+              2.96
+            ],
+            [
+              "two",
+              3.04,
+              3.36
+            ],
+            [
+              "of",
+              3.44,
+              3.6
+            ],
+            [
+              "the",
+              3.64,
+              3.68
+            ],
+            [
+              "four",
+              3.76,
+              4
+            ],
+            [
+              "parts.",
+              4.08,
+              4.88
+            ]
+          ],
+          "at": "2026-12-19T08:21:23.942Z"
+        }
+      ],
+      "text": "Half way is the middle line. That is two of the four parts.",
+      "say": "Half way is the middle line. That is two of the four parts.",
+      "speaker": "hazel",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668483651.6096
+    },
+    "pb_hint_quarter": {
+      "fingerprint": "f847fb9dfcb8d789",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "pb_hint_quarter\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "A quarter is one of the four parts. Stop at the first line",
+          "duration": 4.51,
+          "words": [
+            [
+              "A",
+              0,
+              0.16
+            ],
+            [
+              "quarter",
+              0.24,
+              0.64
+            ],
+            [
+              "is",
+              0.72,
+              0.88
+            ],
+            [
+              "one",
+              1.04,
+              1.12
+            ],
+            [
+              "of",
+              1.2,
+              1.28
+            ],
+            [
+              "the",
+              1.36,
+              1.44
+            ],
+            [
+              "four",
+              1.52,
+              1.76
+            ],
+            [
+              "parts.",
+              1.84,
+              2.64
+            ],
+            [
+              "Stop",
+              2.88,
+              3.2
+            ],
+            [
+              "at",
+              3.28,
+              3.36
+            ],
+            [
+              "the",
+              3.4,
+              3.44
+            ],
+            [
+              "first",
+              3.6,
+              3.92
+            ],
+            [
+              "line.",
+              4,
+              4.72
+            ]
+          ],
+          "at": "2026-12-19T08:21:25.463Z"
+        }
+      ],
+      "text": "A quarter is one of the four parts. Stop at the first line.",
+      "say": "A quarter is one of the four parts. Stop at the first line.",
+      "speaker": "hazel",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668485202.1985
+    },
+    "pb_hint_three": {
+      "fingerprint": "c2808e03cdf79871",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "pb_hint_three\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Three quarters is three of the four parts. Stop at the third line",
+          "duration": 5.244,
+          "words": [
+            [
+              "Three",
+              0,
+              0.32
+            ],
+            [
+              "quarters",
+              0.4,
+              0.96
+            ],
+            [
+              "is",
+              1.12,
+              1.28
+            ],
+            [
+              "three",
+              1.44,
+              1.76
+            ],
+            [
+              "of",
+              1.92,
+              2
+            ],
+            [
+              "the",
+              2.08,
+              2.16
+            ],
+            [
+              "four",
+              2.24,
+              2.4
+            ],
+            [
+              "parts.",
+              2.56,
+              3.12
+            ],
+            [
+              "Stop",
+              3.52,
+              3.84
+            ],
+            [
+              "at",
+              3.92,
+              4
+            ],
+            [
+              "the",
+              4.08,
+              4.16
+            ],
+            [
+              "third",
+              4.32,
+              4.56
+            ],
+            [
+              "line.",
+              4.72,
+              5.44
+            ]
+          ],
+          "at": "2026-12-19T08:21:26.090Z"
+        }
+      ],
+      "text": "Three quarters is three of the four parts. Stop at the third line.",
+      "say": "Three quarters is three of the four parts. Stop at the third line.",
+      "speaker": "hazel",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668485589.535
+    },
+    "pb_hint_full": {
+      "fingerprint": "f074e7d2f155bf50",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "pb_hint_full\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "All the way means every part, right to the top",
+          "duration": 3.912,
+          "words": [
+            [
+              "All",
+              0,
+              0.268
+            ],
+            [
+              "the",
+              0.348,
+              0.428
+            ],
+            [
+              "way",
+              0.508,
+              0.828
+            ],
+            [
+              "means",
+              0.988,
+              1.308
+            ],
+            [
+              "every",
+              1.548,
+              1.868
+            ],
+            [
+              "part,",
+              2.028,
+              2.668
+            ],
+            [
+              "right",
+              2.828,
+              3.068
+            ],
+            [
+              "to",
+              3.148,
+              3.228
+            ],
+            [
+              "the",
+              3.268,
+              3.308
+            ],
+            [
+              "top.",
+              3.388,
+              4.028
+            ]
+          ],
+          "at": "2026-12-19T08:21:27.067Z"
+        }
+      ],
+      "text": "All the way means every part, right to the top.",
+      "say": "All the way means every part, right to the top.",
+      "speaker": "hazel",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668486645.6394
+    },
+    "pb_pour": {
+      "fingerprint": "57d62c61ae8d00d1",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "pb_pour\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Tap the bottle to pour, then stir with my spoon",
+          "duration": 3.82,
+          "words": [
+            [
+              "Tap",
+              0,
+              0.309
+            ],
+            [
+              "the",
+              0.389,
+              0.469
+            ],
+            [
+              "bottle",
+              0.549,
+              0.869
+            ],
+            [
+              "to",
+              0.949,
+              1.029
+            ],
+            [
+              "pour,",
+              1.109,
+              1.909
+            ],
+            [
+              "then",
+              1.989,
+              2.229
+            ],
+            [
+              "stir",
+              2.389,
+              2.709
+            ],
+            [
+              "with",
+              2.789,
+              2.869
+            ],
+            [
+              "my",
+              2.949,
+              3.029
+            ],
+            [
+              "spoon!",
+              3.109,
+              4.069
+            ]
+          ],
+          "at": "2026-12-19T08:21:27.632Z"
+        }
+      ],
+      "text": "Tap the bottle to pour, then stir with my spoon!",
+      "say": "Tap the bottle to pour, then stir with my spoon!",
+      "speaker": "hazel",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668487363.589
+    },
+    "hazel_last": {
+      "fingerprint": "ca6dbc455c675bfd",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "hazel_last\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "It is this one. Tap it",
+          "duration": 2.121,
+          "words": [
+            [
+              "It",
+              0,
+              0.16
+            ],
+            [
+              "is",
+              0.24,
+              0.32
+            ],
+            [
+              "this",
+              0.4,
+              0.64
+            ],
+            [
+              "one.",
+              0.72,
+              1.24
+            ],
+            [
+              "Tap",
+              1.44,
+              1.68
+            ],
+            [
+              "it!",
+              1.76,
+              2.32
+            ]
+          ],
+          "at": "2026-12-19T08:21:28.320Z"
+        }
+      ],
+      "text": "It is this one. Tap it!",
+      "say": "It is this one. Tap it!",
+      "speaker": "hazel",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668488027.978
+    },
+    "pb_last_stir": {
+      "fingerprint": "71761711765a317e",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "pb_last_stir\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Now tap my spoon to stir",
+          "duration": 2.244,
+          "words": [
+            [
+              "Now",
+              0,
+              0.24
+            ],
+            [
+              "tap",
+              0.4,
+              0.64
+            ],
+            [
+              "my",
+              0.72,
+              0.8
+            ],
+            [
+              "spoon",
+              0.96,
+              1.36
+            ],
+            [
+              "to",
+              1.44,
+              1.52
+            ],
+            [
+              "stir!",
+              1.6,
+              2.48
+            ]
+          ],
+          "at": "2026-12-19T08:21:28.816Z"
+        }
+      ],
+      "text": "Now tap my spoon to stir!",
+      "say": "Now tap my spoon to stir!",
+      "speaker": "hazel",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668488567.9834
+    },
+    "sc_intro": {
+      "fingerprint": "40b1652fca5546a4",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "sc_intro\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Let's cast a spell",
+          "duration": 1.658,
+          "words": [
+            [
+              "Let's",
+              0,
+              0.4
+            ],
+            [
+              "cast",
+              0.48,
+              0.8
+            ],
+            [
+              "a",
+              0.88,
+              0.96
+            ],
+            [
+              "spell!",
+              1.24,
+              1.92
+            ]
+          ],
+          "at": "2026-12-19T08:21:29.427Z"
+        }
+      ],
+      "text": "Let's cast a spell!",
+      "say": "Let's cast a spell!",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668489156.6265
+    },
+    "sc_rhyme_q": {
+      "fingerprint": "19907c8eb2ebbb07",
+      "status": "approved",
+      "chosen": 2,
+      "takes": [
+        {
+          "n": 1,
+          "file": "sc_rhyme_q\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Which one rhymes with",
+          "duration": 1.36,
+          "words": [
+            [
+              "Which",
+              0,
+              0.32
+            ],
+            [
+              "one",
+              0.4,
+              0.56
+            ],
+            [
+              "rhymes",
+              0.72,
+              1.12
+            ],
+            [
+              "with",
+              1.2,
+              1.36
+            ]
+          ],
+          "at": "2026-12-19T08:21:29.825Z"
+        },
+        {
+          "n": 2,
+          "file": "sc_rhyme_q\\take-2.mp3",
+          "seed": 4256,
+          "failures": [],
+          "transcript": "Which one rhymes with",
+          "duration": 1.966,
+          "words": [
+            [
+              "Which",
+              0,
+              0.32
+            ],
+            [
+              "one",
+              0.4,
+              0.56
+            ],
+            [
+              "rhymes",
+              0.64,
+              1.12
+            ],
+            [
+              "with...",
+              1.2,
+              2.16
+            ]
+          ],
+          "at": "2026-12-19T09:01:56.204Z"
+        }
+      ],
+      "text": "Which one rhymes with",
+      "say": "Which one rhymes with...",
+      "speaker": "biscuit",
+      "kind": "phrase",
+      "area": "woods",
+      "mtime": 1797670915921.414
+    },
+    "sc_then_wand": {
+      "fingerprint": "1503a7d580be6f04",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "sc_then_wand\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Pick one, then tap my wand to cast the spell",
+          "duration": 3.768,
+          "words": [
+            [
+              "Pick",
+              0,
+              0.24
+            ],
+            [
+              "one,",
+              0.32,
+              0.96
+            ],
+            [
+              "then",
+              1.04,
+              1.2
+            ],
+            [
+              "tap",
+              1.28,
+              1.52
+            ],
+            [
+              "my",
+              1.6,
+              1.76
+            ],
+            [
+              "wand",
+              1.84,
+              2.24
+            ],
+            [
+              "to",
+              2.32,
+              2.48
+            ],
+            [
+              "cast",
+              2.56,
+              2.88
+            ],
+            [
+              "the",
+              2.96,
+              3.04
+            ],
+            [
+              "spell!",
+              3.12,
+              4
+            ]
+          ],
+          "at": "2026-12-19T08:21:30.927Z"
+        }
+      ],
+      "text": "Pick one, then tap my wand to cast the spell!",
+      "say": "Pick one, then tap my wand to cast the spell!",
+      "speaker": "hazel",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668490660.434
+    },
+    "sc_tap_wand": {
+      "fingerprint": "db4d7955cffd4e9d",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "sc_tap_wand\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Yes. Now tap my wand",
+          "duration": 2.552,
+          "words": [
+            [
+              "Yes!",
+              0,
+              0.96
+            ],
+            [
+              "Now",
+              1.04,
+              1.28
+            ],
+            [
+              "tap",
+              1.36,
+              1.6
+            ],
+            [
+              "my",
+              1.68,
+              1.84
+            ],
+            [
+              "wand!",
+              1.92,
+              2.8
+            ]
+          ],
+          "at": "2026-12-19T08:21:31.028Z"
+        }
+      ],
+      "text": "Yes! Now tap my wand!",
+      "say": "Yes! Now tap my wand!",
+      "speaker": "hazel",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668490752.0732
+    },
+    "sc_this_says": {
+      "fingerprint": "22272c5bf6717a8b",
+      "status": "approved",
+      "chosen": 2,
+      "takes": [
+        {
+          "n": 1,
+          "file": "sc_this_says\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "This says",
+          "duration": 0.72,
+          "words": [
+            [
+              "This",
+              0,
+              0.32
+            ],
+            [
+              "says",
+              0.4,
+              0.72
+            ]
+          ],
+          "at": "2026-12-19T08:21:31.918Z"
+        },
+        {
+          "n": 2,
+          "file": "sc_this_says\\take-2.mp3",
+          "seed": 4256,
+          "failures": [],
+          "transcript": "This says",
+          "duration": 1.082,
+          "words": [
+            [
+              "This",
+              0,
+              0.32
+            ],
+            [
+              "says...",
+              0.4,
+              1.28
+            ]
+          ],
+          "at": "2026-12-19T09:02:19.790Z"
+        }
+      ],
+      "text": "This says",
+      "say": "This says...",
+      "speaker": "biscuit",
+      "kind": "phrase",
+      "area": "woods",
+      "mtime": 1797670939542.9294
+    },
+    "sc_listen_end": {
+      "fingerprint": "ec5259473fee1322",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "sc_listen_end\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Listen to the end of each word. Rhymes sound the same at the end",
+          "duration": 4.683,
+          "words": [
+            [
+              "Listen",
+              0,
+              0.4
+            ],
+            [
+              "to",
+              0.48,
+              0.56
+            ],
+            [
+              "the",
+              0.64,
+              0.72
+            ],
+            [
+              "end",
+              0.8,
+              1.04
+            ],
+            [
+              "of",
+              1.12,
+              1.2
+            ],
+            [
+              "each",
+              1.36,
+              1.6
+            ],
+            [
+              "word.",
+              1.68,
+              2.32
+            ],
+            [
+              "Rhymes",
+              2.56,
+              3.04
+            ],
+            [
+              "sound",
+              3.16,
+              3.28
+            ],
+            [
+              "the",
+              3.36,
+              3.52
+            ],
+            [
+              "same",
+              3.68,
+              3.84
+            ],
+            [
+              "at",
+              3.92,
+              4
+            ],
+            [
+              "the",
+              4.04,
+              4.08
+            ],
+            [
+              "end.",
+              4.24,
+              4.88
+            ]
+          ],
+          "at": "2026-12-19T08:21:32.674Z"
+        }
+      ],
+      "text": "Listen to the end of each word. Rhymes sound the same at the end.",
+      "say": "Listen to the end of each word. Rhymes sound the same at the end.",
+      "speaker": "hazel",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668492335.0874
+    },
+    "sc_sound_hint": {
+      "fingerprint": "c80669cd15dc9ec3",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "sc_sound_hint\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Say the new word slowly. Listen for the sound that changed",
+          "duration": 4.692,
+          "words": [
+            [
+              "Say",
+              0,
+              0.32
+            ],
+            [
+              "the",
+              0.4,
+              0.48
+            ],
+            [
+              "new",
+              0.56,
+              0.72
+            ],
+            [
+              "word",
+              0.8,
+              1.12
+            ],
+            [
+              "slowly.",
+              1.28,
+              2
+            ],
+            [
+              "Listen",
+              2.56,
+              2.96
+            ],
+            [
+              "for",
+              3.04,
+              3.12
+            ],
+            [
+              "the",
+              3.16,
+              3.2
+            ],
+            [
+              "sound",
+              3.36,
+              3.68
+            ],
+            [
+              "that",
+              3.76,
+              3.92
+            ],
+            [
+              "changed.",
+              4,
+              4.88
+            ]
+          ],
+          "at": "2026-12-19T08:21:34.489Z"
+        }
+      ],
+      "text": "Say the new word slowly. Listen for the sound that changed.",
+      "say": "Say the new word slowly. Listen for the sound that changed.",
+      "speaker": "hazel",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668494182.727
+    },
+    "sc_make_it_say": {
+      "fingerprint": "bdd3feabf823031e",
+      "status": "approved",
+      "chosen": 5,
+      "takes": [
+        {
+          "n": 1,
+          "file": "sc_make_it_say\\take-1.mp3",
+          "seed": 4242,
+          "failures": [
+            "heard \"Make it sing\"",
+            "rushed: 4.1 words a second"
+          ],
+          "transcript": "Make it sing",
+          "duration": 0.78,
+          "words": [
+            [
+              "Make",
+              0,
+              0.3
+            ],
+            [
+              "it",
+              0.38,
+              0.46
+            ],
+            [
+              "say",
+              0.54,
+              0.78
+            ]
+          ],
+          "at": "2026-12-19T08:21:32.800Z"
+        },
+        {
+          "n": 2,
+          "file": "sc_make_it_say\\take-2.mp3",
+          "seed": 5242,
+          "failures": [
+            "heard \"Make it six\"",
+            "rushed: 4.2 words a second"
+          ],
+          "transcript": "Make it six",
+          "duration": 0.72,
+          "words": [
+            [
+              "Make",
+              0,
+              0.24
+            ],
+            [
+              "it",
+              0.32,
+              0.4
+            ],
+            [
+              "say",
+              0.48,
+              0.72
+            ]
+          ],
+          "at": "2026-12-19T08:21:33.696Z"
+        },
+        {
+          "n": 3,
+          "file": "sc_make_it_say\\take-3.mp3",
+          "seed": 6242,
+          "failures": [
+            "heard \"Make it sing\"",
+            "rushed: 4.6 words a second"
+          ],
+          "transcript": "Make it sing",
+          "duration": 0.704,
+          "words": [
+            [
+              "Make",
+              0,
+              0.224
+            ],
+            [
+              "it",
+              0.304,
+              0.384
+            ],
+            [
+              "say",
+              0.464,
+              0.704
+            ]
+          ],
+          "at": "2026-12-19T08:21:34.541Z"
+        },
+        {
+          "n": 4,
+          "file": "sc_make_it_say\\take-4.mp3",
+          "seed": 7242,
+          "failures": [
+            "heard \"Make it safe\""
+          ],
+          "transcript": "Make it safe",
+          "duration": 0.8,
+          "words": [
+            [
+              "Make",
+              0,
+              0.24
+            ],
+            [
+              "it",
+              0.32,
+              0.48
+            ],
+            [
+              "say",
+              0.56,
+              0.8
+            ]
+          ],
+          "at": "2026-12-19T08:21:35.408Z"
+        },
+        {
+          "n": 5,
+          "file": "sc_make_it_say\\take-5.mp3",
+          "seed": 4277,
+          "failures": [],
+          "transcript": "Make it say",
+          "duration": 1.403,
+          "words": [
+            [
+              "Make",
+              0,
+              0.32
+            ],
+            [
+              "it",
+              0.4,
+              0.48
+            ],
+            [
+              "say...",
+              0.64,
+              1.52
+            ]
+          ],
+          "at": "2026-12-19T08:23:34.265Z"
+        }
+      ],
+      "text": "Make it say",
+      "say": "Make it say...",
+      "speaker": "biscuit",
+      "kind": "phrase",
+      "area": "woods",
+      "mtime": 1797668613815.913
+    },
+    "sc_magic_e": {
+      "fingerprint": "6fa38a88c872e1e6",
+      "status": "approved",
+      "chosen": 2,
+      "takes": [
+        {
+          "n": 1,
+          "file": "sc_magic_e\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Add a magic E to",
+          "duration": 1.483,
+          "words": [
+            [
+              "Add",
+              0,
+              0.203
+            ],
+            [
+              "a",
+              0.283,
+              0.363
+            ],
+            [
+              "magic",
+              0.563,
+              0.763
+            ],
+            [
+              "e",
+              0.923,
+              1.323
+            ],
+            [
+              "to",
+              1.403,
+              1.483
+            ]
+          ],
+          "at": "2026-12-19T08:21:35.498Z"
+        },
+        {
+          "n": 2,
+          "file": "sc_magic_e\\take-2.mp3",
+          "seed": 4256,
+          "failures": [],
+          "transcript": "Add a magic E to",
+          "duration": 1.999,
+          "words": [
+            [
+              "Add",
+              0,
+              0.22
+            ],
+            [
+              "a",
+              0.3,
+              0.38
+            ],
+            [
+              "magic",
+              0.58,
+              0.78
+            ],
+            [
+              "e",
+              0.94,
+              1.26
+            ],
+            [
+              "to...",
+              1.42,
+              2.14
+            ]
+          ],
+          "at": "2026-12-19T09:02:38.341Z"
+        }
+      ],
+      "text": "Add a magic e to",
+      "say": "Add a magic e to...",
+      "speaker": "biscuit",
+      "kind": "phrase",
+      "area": "woods",
+      "mtime": 1797670958035.5608
+    },
+    "sc_what_now": {
+      "fingerprint": "436551b73ca6ad27",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "sc_what_now\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "What does it say now?",
+          "duration": 1.423,
+          "words": [
+            [
+              "What",
+              0,
+              0.218
+            ],
+            [
+              "does",
+              0.298,
+              0.378
+            ],
+            [
+              "it",
+              0.458,
+              0.538
+            ],
+            [
+              "say",
+              0.618,
+              0.858
+            ],
+            [
+              "now?",
+              1.058,
+              1.658
+            ]
+          ],
+          "at": "2026-12-19T08:21:36.461Z"
+        }
+      ],
+      "text": "What does it say now?",
+      "say": "What does it say now?",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668496195.8206
+    },
+    "sc_e_hint": {
+      "fingerprint": "beb4bcb74c7bfc45",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "sc_e_hint\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "The magic E makes the vowel say its own name",
+          "duration": 3.743,
+          "words": [
+            [
+              "The",
+              0,
+              0.16
+            ],
+            [
+              "magic",
+              0.24,
+              0.72
+            ],
+            [
+              "e",
+              0.88,
+              1.2
+            ],
+            [
+              "makes",
+              1.36,
+              1.6
+            ],
+            [
+              "the",
+              1.64,
+              1.68
+            ],
+            [
+              "vowel",
+              1.84,
+              2.16
+            ],
+            [
+              "say",
+              2.32,
+              2.48
+            ],
+            [
+              "its",
+              2.6,
+              2.72
+            ],
+            [
+              "own",
+              2.8,
+              3.04
+            ],
+            [
+              "name!",
+              3.12,
+              4
+            ]
+          ],
+          "at": "2026-12-19T08:21:37.155Z"
+        }
+      ],
+      "text": "The magic e makes the vowel say its own name!",
+      "say": "The magic e makes the vowel say its own name!",
+      "speaker": "hazel",
+      "kind": "line",
+      "area": "woods",
+      "mtime": 1797668496867.6877
+    },
+    "word_acorn": {
+      "fingerprint": "d1aec97edb54152d",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "word_acorn\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Acorn",
+          "duration": 0.786,
+          "words": [
+            [
+              "acorn.",
+              0,
+              1.068
+            ]
+          ],
+          "at": "2026-12-19T08:21:37.526Z"
+        }
+      ],
+      "text": "acorn",
+      "say": "acorn.",
+      "speaker": "biscuit",
+      "kind": "word",
+      "area": "shared",
+      "mtime": 1797668497277.0337
+    },
+    "word_acorns": {
+      "fingerprint": "85ed339a8db775e9",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "word_acorns\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Acorns",
+          "duration": 0.96,
+          "words": [
+            [
+              "acorns.",
+              0,
+              1.068
+            ]
+          ],
+          "at": "2026-12-19T08:21:38.165Z"
+        }
+      ],
+      "text": "acorns",
+      "say": "acorns.",
+      "speaker": "biscuit",
+      "kind": "word",
+      "area": "shared",
+      "mtime": 1797668497851.9583
+    },
+    "word_broom": {
+      "fingerprint": "1d86904f8c94d0cc",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "word_broom\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Broom",
+          "duration": 0.734,
+          "words": [
+            [
+              "broom.",
+              0,
+              0.96
+            ]
+          ],
+          "at": "2026-12-19T08:21:39.043Z"
+        }
+      ],
+      "text": "broom",
+      "say": "broom.",
+      "speaker": "biscuit",
+      "kind": "word",
+      "area": "shared",
+      "mtime": 1797668498784.9426
+    },
+    "word_bubbles": {
+      "fingerprint": "a68ae57b50aca959",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "word_bubbles\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Bubbles",
+          "duration": 0.906,
+          "words": [
+            [
+              "bubbles.",
+              0,
+              1.12
+            ]
+          ],
+          "at": "2026-12-19T08:21:39.957Z"
+        }
+      ],
+      "text": "bubbles",
+      "say": "bubbles.",
+      "speaker": "biscuit",
+      "kind": "word",
+      "area": "shared",
+      "mtime": 1797668499679.9746
+    },
+    "word_at": {
+      "fingerprint": "ae447d3dfc75bff3",
+      "status": "approved",
+      "chosen": 4,
+      "takes": [
+        {
+          "n": 1,
+          "file": "word_at\\take-1.mp3",
+          "seed": 4242,
+          "failures": [
+            "loudness -23.0 LUFS, target -18"
+          ],
+          "transcript": "At",
+          "duration": 0.625,
+          "words": [
+            [
+              "at.",
+              0,
+              0.88
+            ]
+          ],
+          "at": "2026-12-19T08:21:38.390Z"
+        },
+        {
+          "n": 2,
+          "file": "word_at\\take-2.mp3",
+          "seed": 5242,
+          "failures": [
+            "loudness -22.7 LUFS, target -18"
+          ],
+          "transcript": "At",
+          "duration": 0.642,
+          "words": [
+            [
+              "at.",
+              0,
+              0.88
+            ]
+          ],
+          "at": "2026-12-19T08:21:39.173Z"
+        },
+        {
+          "n": 3,
+          "file": "word_at\\take-3.mp3",
+          "seed": 6242,
+          "failures": [
+            "loudness -21.5 LUFS, target -18",
+            "heard \"Ant\""
+          ],
+          "transcript": "Ant",
+          "duration": 0.626,
+          "words": [
+            [
+              "at.",
+              0,
+              0.88
+            ]
+          ],
+          "at": "2026-12-19T08:21:40.043Z"
+        },
+        {
+          "n": 4,
+          "file": "word_at\\take-4.mp3",
+          "seed": 7242,
+          "failures": [],
+          "transcript": "At",
+          "duration": 0.585,
+          "words": [
+            [
+              "at.",
+              0,
+              0.8
+            ]
+          ],
+          "at": "2026-12-19T08:21:40.885Z"
+        }
+      ],
+      "text": "at",
+      "say": "at.",
+      "speaker": "biscuit",
+      "kind": "word",
+      "area": "shared",
+      "mtime": 1797668500616.1577
+    },
+    "word_cap": {
+      "fingerprint": "d0414f4dd5c7177e",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "word_cap\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Cap",
+          "duration": 0.608,
+          "words": [
+            [
+              "cap.",
+              0,
+              0.8
+            ]
+          ],
+          "at": "2026-12-19T08:21:41.813Z"
+        }
+      ],
+      "text": "cap",
+      "say": "cap.",
+      "speaker": "biscuit",
+      "kind": "word",
+      "area": "shared",
+      "mtime": 1797668501558.748
+    },
+    "word_cane": {
+      "fingerprint": "32721a94b51b2258",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "word_cane\\take-1.mp3",
+          "seed": 4242,
+          "failures": [
+            "heard \"Kane\""
+          ],
+          "transcript": "Kane",
+          "duration": 0.667,
+          "words": [
+            [
+              "cane.",
+              0,
+              0.917
+            ]
+          ],
+          "at": "2026-12-19T08:21:40.901Z"
+        },
+        {
+          "n": 2,
+          "file": "word_cane\\take-2.mp3",
+          "seed": 5242,
+          "failures": [
+            "heard \"Kane\""
+          ],
+          "transcript": "Kane",
+          "duration": 0.722,
+          "words": [
+            [
+              "cane.",
+              0,
+              0.938
+            ]
+          ],
+          "at": "2026-12-19T08:21:41.755Z"
+        },
+        {
+          "n": 3,
+          "file": "word_cane\\take-3.mp3",
+          "seed": 6242,
+          "failures": [
+            "heard \"Kane\""
+          ],
+          "transcript": "Kane",
+          "duration": 0.71,
+          "words": [
+            [
+              "cane.",
+              0,
+              1.014
+            ]
+          ],
+          "at": "2026-12-19T08:21:42.859Z"
+        },
+        {
+          "n": 4,
+          "file": "word_cane\\take-4.mp3",
+          "seed": 7242,
+          "failures": [
+            "heard \"Kane\""
+          ],
+          "transcript": "Kane",
+          "duration": 0.712,
+          "words": [
+            [
+              "cane.",
+              0,
+              1.001
+            ]
+          ],
+          "at": "2026-12-19T08:21:43.756Z"
+        }
+      ],
+      "text": "cane",
+      "say": "cane.",
+      "speaker": "biscuit",
+      "kind": "word",
+      "area": "shared",
+      "mtime": 1797668500604.6467
+    },
+    "word_cape": {
+      "fingerprint": "22b99a2d036dc2c6",
+      "status": "approved",
+      "chosen": 3,
+      "takes": [
+        {
+          "n": 1,
+          "file": "word_cape\\take-1.mp3",
+          "seed": 4242,
+          "failures": [
+            "heard \"Cake\""
+          ],
+          "transcript": "Cake",
+          "duration": 0.567,
+          "words": [
+            [
+              "cape.",
+              0,
+              0.8
+            ]
+          ],
+          "at": "2026-12-19T08:21:42.632Z"
+        },
+        {
+          "n": 2,
+          "file": "word_cape\\take-2.mp3",
+          "seed": 5242,
+          "failures": [
+            "heard \"Cake\""
+          ],
+          "transcript": "Cake",
+          "duration": 0.564,
+          "words": [
+            [
+              "cape.",
+              0,
+              0.8
+            ]
+          ],
+          "at": "2026-12-19T08:21:43.405Z"
+        },
+        {
+          "n": 3,
+          "file": "word_cape\\take-3.mp3",
+          "seed": 6242,
+          "failures": [],
+          "transcript": "Cape",
+          "duration": 0.594,
+          "words": [
+            [
+              "cape.",
+              0,
+              0.8
+            ]
+          ],
+          "at": "2026-12-19T08:21:44.228Z"
+        }
+      ],
+      "text": "cape",
+      "say": "cape.",
+      "speaker": "biscuit",
+      "kind": "word",
+      "area": "shared",
+      "mtime": 1797668503989.685
+    },
+    "word_feather": {
+      "fingerprint": "caeb11119e8eb5fb",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "word_feather\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Feather",
+          "duration": 0.728,
+          "words": [
+            [
+              "feather.",
+              0,
+              0.944
+            ]
+          ],
+          "at": "2026-12-19T08:21:45.080Z"
+        }
+      ],
+      "text": "feather",
+      "say": "feather.",
+      "speaker": "biscuit",
+      "kind": "word",
+      "area": "shared",
+      "mtime": 1797668504841.813
+    },
+    "word_cub": {
+      "fingerprint": "28231fe341a5a238",
+      "status": "approved",
+      "chosen": 2,
+      "takes": [
+        {
+          "n": 1,
+          "file": "word_cub\\take-1.mp3",
+          "seed": 4242,
+          "failures": [
+            "heard \"Come\""
+          ],
+          "transcript": "Come",
+          "duration": 0.584,
+          "words": [
+            [
+              "cub.",
+              0,
+              0.845
+            ]
+          ],
+          "at": "2026-12-19T08:21:44.580Z"
+        },
+        {
+          "n": 2,
+          "file": "word_cub\\take-2.mp3",
+          "seed": 5242,
+          "failures": [],
+          "transcript": "Cub",
+          "duration": 0.599,
+          "words": [
+            [
+              "cub.",
+              0,
+              0.88
+            ]
+          ],
+          "at": "2026-12-19T08:21:45.444Z"
+        }
+      ],
+      "text": "cub",
+      "say": "cub.",
+      "speaker": "biscuit",
+      "kind": "word",
+      "area": "shared",
+      "mtime": 1797668505198.7888
+    },
+    "word_hollow": {
+      "fingerprint": "a3f99b64ec6535de",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "word_hollow\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Hollow",
+          "duration": 0.711,
+          "words": [
+            [
+              "hollow.",
+              0,
+              0.942
+            ]
+          ],
+          "at": "2026-12-19T08:21:46.017Z"
+        }
+      ],
+      "text": "hollow",
+      "say": "hollow.",
+      "speaker": "biscuit",
+      "kind": "word",
+      "area": "shared",
+      "mtime": 1797668505736.7744
+    },
+    "word_kit": {
+      "fingerprint": "9f3a7033d8a93198",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "word_kit\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Kit",
+          "duration": 0.584,
+          "words": [
+            [
+              "kit.",
+              0,
+              0.844
+            ]
+          ],
+          "at": "2026-12-19T08:21:46.267Z"
+        }
+      ],
+      "text": "kit",
+      "say": "kit.",
+      "speaker": "biscuit",
+      "kind": "word",
+      "area": "shared",
+      "mtime": 1797668506034.7937
+    },
+    "word_left": {
+      "fingerprint": "47452248ec7741bf",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "word_left\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Left",
+          "duration": 0.671,
+          "words": [
+            [
+              "left.",
+              0,
+              0.91
+            ]
+          ],
+          "at": "2026-12-19T08:21:47.091Z"
+        }
+      ],
+      "text": "left",
+      "say": "left.",
+      "speaker": "biscuit",
+      "kind": "word",
+      "area": "shared",
+      "mtime": 1797668506849.5986
+    },
+    "word_map": {
+      "fingerprint": "9d21b569572fc89e",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "word_map\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Map",
+          "duration": 0.64,
+          "words": [
+            [
+              "map.",
+              0,
+              0.865
+            ]
+          ],
+          "at": "2026-12-19T08:21:47.963Z"
+        }
+      ],
+      "text": "map",
+      "say": "map.",
+      "speaker": "biscuit",
+      "kind": "word",
+      "area": "shared",
+      "mtime": 1797668507702.5317
+    },
+    "word_laughing": {
+      "fingerprint": "19209e84d45a39c3",
+      "status": "approved",
+      "chosen": 3,
+      "takes": [
+        {
+          "n": 1,
+          "file": "word_laughing\\take-1.mp3",
+          "seed": 4242,
+          "failures": [
+            "heard \"\""
+          ],
+          "transcript": "",
+          "duration": 0.885,
+          "words": [
+            [
+              "laughing.",
+              0,
+              1.12
+            ]
+          ],
+          "at": "2026-12-19T08:21:46.948Z"
+        },
+        {
+          "n": 2,
+          "file": "word_laughing\\take-2.mp3",
+          "seed": 5242,
+          "failures": [
+            "loudness -20.8 LUFS, target -18"
+          ],
+          "transcript": "Laughing",
+          "duration": 0.829,
+          "words": [
+            [
+              "laughing.",
+              0,
+              1.12
+            ]
+          ],
+          "at": "2026-12-19T08:21:47.898Z"
+        },
+        {
+          "n": 3,
+          "file": "word_laughing\\take-3.mp3",
+          "seed": 6242,
+          "failures": [],
+          "transcript": "Laughing",
+          "duration": 0.803,
+          "words": [
+            [
+              "laughing.",
+              0,
+              1.065
+            ]
+          ],
+          "at": "2026-12-19T08:21:48.857Z"
+        }
+      ],
+      "text": "laughing",
+      "say": "laughing.",
+      "speaker": "biscuit",
+      "kind": "word",
+      "area": "shared",
+      "mtime": 1797668508587.552
+    },
+    "word_owl": {
+      "fingerprint": "53870deafae54cc2",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "word_owl\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Owl",
+          "duration": 0.655,
+          "words": [
+            [
+              "owl.",
+              0,
+              0.96
+            ]
+          ],
+          "at": "2026-12-19T08:21:49.742Z"
+        }
+      ],
+      "text": "owl",
+      "say": "owl.",
+      "speaker": "biscuit",
+      "kind": "word",
+      "area": "shared",
+      "mtime": 1797668509502.7585
+    },
+    "word_mushrooms": {
+      "fingerprint": "62ae9c78d5667d5e",
+      "status": "approved",
+      "chosen": 2,
+      "takes": [
+        {
+          "n": 1,
+          "file": "word_mushrooms\\take-1.mp3",
+          "seed": 4242,
+          "failures": [
+            "loudness -21.1 LUFS, target -18"
+          ],
+          "transcript": "Mushrooms",
+          "duration": 0.97,
+          "words": [
+            [
+              "mushrooms.",
+              0,
+              1.087
+            ]
+          ],
+          "at": "2026-12-19T08:21:48.951Z"
+        },
+        {
+          "n": 2,
+          "file": "word_mushrooms\\take-2.mp3",
+          "seed": 5242,
+          "failures": [],
+          "transcript": "Mushrooms",
+          "duration": 0.973,
+          "words": [
+            [
+              "mushrooms.",
+              0,
+              1.095
+            ]
+          ],
+          "at": "2026-12-19T08:21:49.905Z"
+        }
+      ],
+      "text": "mushrooms",
+      "say": "mushrooms.",
+      "speaker": "biscuit",
+      "kind": "word",
+      "area": "shared",
+      "mtime": 1797668509632.8647
+    },
+    "word_petals": {
+      "fingerprint": "0eaa25a7f2534916",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "word_petals\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Petals",
+          "duration": 0.781,
+          "words": [
+            [
+              "petals.",
+              0,
+              0.988
+            ]
+          ],
+          "at": "2026-12-19T08:21:50.646Z"
+        }
+      ],
+      "text": "petals",
+      "say": "petals.",
+      "speaker": "biscuit",
+      "kind": "word",
+      "area": "shared",
+      "mtime": 1797668510386.1675
+    },
+    "word_pin": {
+      "fingerprint": "a31d8220cc730ba6",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "word_pin\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Pin",
+          "duration": 0.582,
+          "words": [
+            [
+              "pin.",
+              0,
+              0.852
+            ]
+          ],
+          "at": "2026-12-19T08:21:50.768Z"
+        }
+      ],
+      "text": "pin",
+      "say": "pin.",
+      "speaker": "biscuit",
+      "kind": "word",
+      "area": "shared",
+      "mtime": 1797668510517.4353
+    },
+    "word_pine": {
+      "fingerprint": "4f0ae9c3e9ca6e12",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "word_pine\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Pine",
+          "duration": 0.698,
+          "words": [
+            [
+              "pine.",
+              0,
+              0.96
+            ]
+          ],
+          "at": "2026-12-19T08:21:51.500Z"
+        }
+      ],
+      "text": "pine",
+      "say": "pine.",
+      "speaker": "biscuit",
+      "kind": "word",
+      "area": "shared",
+      "mtime": 1797668511253.499
+    },
+    "word_pumpkin": {
+      "fingerprint": "3caa3a6bf6e1e29a",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "word_pumpkin\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Pumpkin",
+          "duration": 0.762,
+          "words": [
+            [
+              "pumpkin.",
+              0,
+              1.04
+            ]
+          ],
+          "at": "2026-12-19T08:21:51.704Z"
+        }
+      ],
+      "text": "pumpkin",
+      "say": "pumpkin.",
+      "speaker": "biscuit",
+      "kind": "word",
+      "area": "shared",
+      "mtime": 1797668511471.6082
+    },
+    "word_rock": {
+      "fingerprint": "babf8f4189595938",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "word_rock\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Rock",
+          "duration": 0.676,
+          "words": [
+            [
+              "rock.",
+              0,
+              0.946
+            ]
+          ],
+          "at": "2026-12-19T08:21:52.531Z"
+        }
+      ],
+      "text": "rock",
+      "say": "rock.",
+      "speaker": "biscuit",
+      "kind": "word",
+      "area": "shared",
+      "mtime": 1797668512083.361
+    },
+    "word_sleepy": {
+      "fingerprint": "54cbca1e60597aa7",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "word_sleepy\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Sleepy",
+          "duration": 1.003,
+          "words": [
+            [
+              "sleepy.",
+              0,
+              1.12
+            ]
+          ],
+          "at": "2026-12-19T08:21:52.640Z"
+        }
+      ],
+      "text": "sleepy",
+      "say": "sleepy.",
+      "speaker": "biscuit",
+      "kind": "word",
+      "area": "shared",
+      "mtime": 1797668512388.1184
+    },
+    "word_snake": {
+      "fingerprint": "3fb2d73d8b446d86",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "word_snake\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Snake",
+          "duration": 0.761,
+          "words": [
+            [
+              "snake.",
+              0,
+              0.96
+            ]
+          ],
+          "at": "2026-12-19T08:21:53.396Z"
+        }
+      ],
+      "text": "snake",
+      "say": "snake.",
+      "speaker": "biscuit",
+      "kind": "word",
+      "area": "shared",
+      "mtime": 1797668513126.5967
+    },
+    "word_stardust": {
+      "fingerprint": "e897a67d7a80ca79",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "word_stardust\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Stardust",
+          "duration": 1.084,
+          "words": [
+            [
+              "stardust.",
+              0,
+              1.36
+            ]
+          ],
+          "at": "2026-12-19T08:21:53.561Z"
+        }
+      ],
+      "text": "stardust",
+      "say": "stardust.",
+      "speaker": "biscuit",
+      "kind": "word",
+      "area": "shared",
+      "mtime": 1797668513306.0962
+    },
+    "word_teapot": {
+      "fingerprint": "6eeaab2d76fb983b",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "word_teapot\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Teapot",
+          "duration": 0.767,
+          "words": [
+            [
+              "teapot.",
+              0,
+              1.007
+            ]
+          ],
+          "at": "2026-12-19T08:21:54.269Z"
+        }
+      ],
+      "text": "teapot",
+      "say": "teapot.",
+      "speaker": "biscuit",
+      "kind": "word",
+      "area": "shared",
+      "mtime": 1797668514023.4563
+    },
+    "word_thin": {
+      "fingerprint": "7b70b7073cf4611f",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "word_thin\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Thin",
+          "duration": 0.678,
+          "words": [
+            [
+              "thin.",
+              0,
+              0.942
+            ]
+          ],
+          "at": "2026-12-19T08:21:54.444Z"
+        }
+      ],
+      "text": "thin",
+      "say": "thin.",
+      "speaker": "biscuit",
+      "kind": "word",
+      "area": "shared",
+      "mtime": 1797668514193.5742
+    },
+    "word_tube": {
+      "fingerprint": "e55fc15275f15303",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "word_tube\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Tube",
+          "duration": 0.647,
+          "words": [
+            [
+              "tube.",
+              0,
+              0.96
+            ]
+          ],
+          "at": "2026-12-19T08:21:55.281Z"
+        }
+      ],
+      "text": "tube",
+      "say": "tube.",
+      "speaker": "biscuit",
+      "kind": "word",
+      "area": "shared",
+      "mtime": 1797668514927.7622
+    },
+    "word_wand": {
+      "fingerprint": "b88df5c3f0e0be3c",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "word_wand\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Wand",
+          "duration": 0.755,
+          "words": [
+            [
+              "wand.",
+              0,
+              1.04
+            ]
+          ],
+          "at": "2026-12-19T08:21:55.326Z"
+        }
+      ],
+      "text": "wand",
+      "say": "wand.",
+      "speaker": "biscuit",
+      "kind": "word",
+      "area": "shared",
+      "mtime": 1797668515062.7952
     }
   },
   "dictionary": {

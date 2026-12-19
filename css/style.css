@@ -124,3 +124,5 @@ body.paused * { animation-play-state: paused !important; }
 .shiver { animation: shiver .2s ease-in-out infinite; }
 @keyframes shiver { 50% { transform: translateX(1.5px); } }
 .thought { pointer-events: none; }
+/* the Magic Wand glows in Rolly's pocket while it is switched on */
+.wand-on { filter: drop-shadow(0 0 6px #ffd54a) drop-shadow(0 0 3px #fff); }

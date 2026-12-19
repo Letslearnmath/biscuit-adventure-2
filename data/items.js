@@ -81,6 +81,31 @@ export const ITEMS = {
       <rect x="38" y="16" width="24" height="16" rx="3" fill="#c98f5a"/><rect x="30" y="52" width="40" height="34" rx="4" fill="#f1dfb8" transform="rotate(-8 50 69)"/>
       <path d="M38 76l8-10 8 6 8-12" fill="none" stroke="#e2473b" stroke-width="3" stroke-dasharray="4 4" transform="rotate(-8 50 69)"/><path d="M26 44q-4 10-2 20" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>`,
   },
+
+  // ---- the Witch Hut ----
+  rocketFins: {
+    name: 'Rocket Fins', line: 'item_rocketfins',
+    art: `<g stroke="${O}" stroke-width="3.500" stroke-linejoin="round"><path d="M40 14v60l-28 18V52z" fill="#e2473b"/><path d="M60 14v60l28 18V52z" fill="#e2473b"/>
+      <rect x="38" y="10" width="24" height="70" rx="6" fill="#cfd4dc"/><path d="M18 60l22-12M82 60L60 48" stroke="#ffd54a" stroke-width="5"/><circle cx="50" cy="30" r="6" fill="#bfe6ff"/></g>`,
+  },
+  shrinkingPotion: {
+    name: 'Shrinking Potion', line: 'item_shrinkingpotion',
+    art: `<g stroke="${O}" stroke-width="3.500" stroke-linejoin="round"><rect x="40" y="8" width="20" height="14" rx="4" fill="#c98f5a"/>
+      <path d="M42 22h16v14q26 10 24 34q-2 24-32 24T18 70q-2-24 24-34z" fill="#9be7c4"/><path d="M20 64q30 12 60 0q2 26-30 28T20 64z" fill="#3fb98a"/>
+      <circle cx="40" cy="72" r="4" fill="#fff" stroke="none"/><circle cx="56" cy="80" r="3" fill="#fff" stroke="none"/><path d="M30 46q-6 8-6 16" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      <path d="M58 26l12-6" stroke="#7a4fb0" stroke-width="5" stroke-linecap="round"/></g>`,
+  },
+  magicWand: {
+    name: 'Magic Wand', line: 'item_magicwand', pocket: true,
+    art: `<g stroke="${O}" stroke-width="3.500" stroke-linejoin="round"><path d="M20 86L64 36" stroke="${O}" stroke-width="12" stroke-linecap="round"/><path d="M20 86L64 36" stroke="#3a2412" stroke-width="7" stroke-linecap="round"/>
+      <path d="M24 80l6 6" stroke="#ffd54a" stroke-width="5"/><path d="M72 8l6 14 15 2-11 10 3 15-13-8-13 8 3-15-11-10 15-2z" fill="#ffd54a"/></g>`,
+  },
+  snowGlobe: {
+    name: 'Wishing Snow Globe', line: 'item_snowglobe', pocket: true,
+    art: `<g stroke="${O}" stroke-width="3.500" stroke-linejoin="round"><path d="M20 78h60l6 16H14z" fill="#7a4fb0"/><circle cx="50" cy="46" r="34" fill="#d6f1ff" fill-opacity=".9"/>
+      <path d="M30 66q20-12 40 0" fill="#fff"/><path d="M50 30l12 22H38z" fill="#4f9d52"/><rect x="47" y="52" width="6" height="10" fill="#8a5a34"/>
+      ${[[32, 34], [64, 28], [40, 22], [68, 48], [30, 52]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.600" fill="#fff" stroke="none"/>`).join('')}<path d="M30 30q4-10 14-14" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/></g>`,
+  },
 };
 
 // Worn gear (it goes to the wardrobe, not Rolly). Bought at Dockside Sea Supply.

@@ -28,6 +28,19 @@ function make(tier, step) {
   return { tier, start, n, dir, end: start + dir * n * 10, max: 100, by: 10 };
 }
 
+// The scenery track behind the number line (the same curve as the path in background()):
+// its height at x, so the support posts reach up to it.
+const TRACK = [[[0, 360], [120, 210], [250, 300]], [[250, 300], [380, 390], [500, 210]], [[500, 210], [620, 30], [750, 310]], [[750, 310], [880, 590], [1024, 260]]];
+function trackY(x) {
+  for (const [a, c, b] of TRACK) {
+    if (x < a[0] || x > b[0]) continue;
+    let lo = 0, hi = 1;
+    for (let k = 0; k < 30; k++) { const t = (lo + hi) / 2, px = (1 - t) ** 2 * a[0] + 2 * (1 - t) * t * c[0] + t * t * b[0]; if (px < x) lo = t; else hi = t; }
+    const t = lo; return (1 - t) ** 2 * a[1] + 2 * (1 - t) * t * c[1] + t * t * b[1];
+  }
+  return 400;
+}
+
 export default {
   id: 'rollerCoasterHops',
   rounds: 5,
@@ -37,9 +50,9 @@ export default {
   background() {
     return `<rect width="1024" height="768" fill="url(#skyDay)"/>
       <path d="M-10 420q140-200 260-120t240-160 260 140 290-60v548H-10z" fill="#bfe8a8"/>
+      ${[60, 190, 330, 470, 610, 760, 900].map((x) => `<path d="M${x} ${(trackY(x) + 6).toFixed(0)}V580" stroke="#a8713f" stroke-width="8"/>`).join('')}
       <path d="M0 360q120-150 250-60t250-90 250 100 274-50" fill="none" stroke="#e2473b" stroke-width="12" stroke-linecap="round"/>
       <path d="M0 360q120-150 250-60t250-90 250 100 274-50" fill="none" stroke="${O}" stroke-width="3" stroke-dasharray="4 18"/>
-      ${[60, 190, 330, 470, 610, 760, 900].map((x) => `<path d="M${x} 340v180" stroke="#a8713f" stroke-width="8"/>`).join('')}
       <path d="M0 580h1024v188H0z" fill="#8fd16f"/>
       <rect x="40" y="${LINE_Y - 14}" width="944" height="28" rx="12" fill="#c98f5a" stroke="${O}" stroke-width="5"/>
       <path d="M48 ${LINE_Y}h928" stroke="#7a4a2a" stroke-width="3" stroke-dasharray="10 10"/>`;

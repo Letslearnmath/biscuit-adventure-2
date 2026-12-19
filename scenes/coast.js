@@ -103,11 +103,11 @@ const coastArt = () => `
     <path d="M370 600V480q0-40 50-40t50 40v120z" fill="#2f6b8f" ${st} stroke-width="5"/><circle cx="452" cy="530" r="5" fill="#ffd54a"/>
     <path d="M400 452q20-14 40 0" fill="none" stroke="#7fd0d8" stroke-width="4"/>
   </g>
-  <g id="slot-walter"></g>
   <!-- cliff fence and the seagull's post -->
   <path d="M600 520h424M600 540h424" stroke="#c9a77a" stroke-width="5"/>
   ${[610, 700, 790, 880, 970].map((x) => `<rect x="${x - 6}" y="${x === 880 ? 470 : 506}" width="12" height="${x === 880 ? 90 : 54}" rx="4" fill="#a8713f" ${st} stroke-width="3"/>`).join('')}
   <g transform="translate(880,470)">${seagullArt}</g>
+  <g id="slot-walter"></g>
   <g id="slot-biscuit"></g>
   ${tuft(560, 740, 0.4)}${tuft(80, 740, 1.2)}`;
 
@@ -443,9 +443,12 @@ const lighthouseArt = () => `
   <path d="M60 800q-20-70 20-130" fill="none" stroke="#f1dfb8" stroke-width="90" stroke-linecap="round"/>
   <path d="M80 670q200-20 400-40" fill="none" stroke="#f1dfb8" stroke-width="40" stroke-linecap="round"/>
   <!-- the foghorn -->
-  <g id="foghorn" transform="translate(880,620)"><rect x="-50" y="-40" width="100" height="40" rx="6" fill="#8a5a34" ${st}/>
-    <path d="M-30-40v-30h24" fill="none" stroke="${O}" stroke-width="10"/><path d="M-30-40v-30h24" fill="none" stroke="#c98f2c" stroke-width="6"/>
-    <g class="horn"><path d="M-6-80l70-30v60z" fill="#e8b25a" ${st}/><ellipse cx="64" cy="-80" rx="10" ry="30" fill="#c98f2c" ${st}/></g></g>
+  <g id="foghorn" transform="translate(860,630)">
+    <rect x="-60" y="-26" width="120" height="26" rx="4" fill="#a9a39a" ${st}/>
+    <rect x="-44" y="-74" width="70" height="50" rx="8" fill="#3f7fc4" ${st}/><circle cx="-24" cy="-50" r="9" fill="#fffaf0" ${st} stroke-width="3"/><path d="M-24-50l5-5" stroke="${O}" stroke-width="2.500" stroke-linecap="round"/>
+    <rect x="-4" y="-102" width="16" height="30" rx="3" fill="#c98f2c" ${st} stroke-width="3"/>
+    <g class="horn"><path d="M2-112h20q30-4 66-34v76q-36-30-66-34h-20z" fill="#e8b25a" ${st}/><path d="M22-112v18" stroke="${O}" stroke-width="3"/>
+      <ellipse cx="88" cy="-108" rx="12" ry="38" fill="#c98f2c" ${st}/><ellipse cx="88" cy="-108" rx="5" ry="22" fill="#8a5a34"/></g></g>
   <g id="slot-clementine"></g>
   <g id="slot-biscuit"></g>
   ${tuft(300, 720, 0.4)}${tuft(980, 740, 1.2)}`;
@@ -453,8 +456,8 @@ const lighthouseArt = () => `
 async function foghorn(game, root) {
   const h = root.querySelector('#foghorn .horn');
   sfx('foghorn');
-  anim(h, [{ transform: 'scale(1)' }, { transform: 'scale(1.15)' }, { transform: 'scale(1)' }, { transform: 'scale(1.12)' }, { transform: 'scale(1)' }], { duration: 1500, origin: '0% 50%' });
-  const rings = [0, 1, 2].map((i) => S(`<path d="M960 500q30 40 0 80" fill="none" stroke="#fffaf0" stroke-width="6" stroke-linecap="round"/>`, { 'pointer-events': 'none' }, root));
+  anim(h, [{ transform: 'scale(1)' }, { transform: 'scale(1.12)' }, { transform: 'scale(1)' }, { transform: 'scale(1.1)' }, { transform: 'scale(1)' }], { duration: 1500, origin: '0% 50%' });
+  const rings = [0, 1, 2].map((i) => S(`<path d="M962 482q30 40 0 80" fill="none" stroke="#fffaf0" stroke-width="6" stroke-linecap="round"/>`, { 'pointer-events': 'none' }, root));
   rings.forEach((r, i) => tween(1200, (t) => { r.setAttribute('transform', `translate(${t * 60 + i * 20},0)`); r.style.opacity = 1 - t; }).then(() => r.remove()));
   const b = game.biscuit;
   if (b) { b.node.querySelectorAll('.p-ear').forEach((e) => flash(e, 'twitch', 350)); b.react('bounce'); }
@@ -482,7 +485,7 @@ const lighthouseScene = {
     { dir: 'up', to: 'lampRoom', rect: [456, 520, 90, 120], walkX: 500 },
   ],
   hotspots: [
-    { id: 'foghorn', rect: [820, 500, 160, 130], surprise: foghorn },
+    { id: 'foghorn', rect: [800, 480, 170, 160], surprise: foghorn },
     { id: 'clementine', rect: [620, 450, 160, 200], walkX: 590, do: visitClementine },
   ],
   next() {

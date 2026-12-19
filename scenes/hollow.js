@@ -23,6 +23,7 @@ import { CLOVER } from '../characters/clover.js';
 import { ZIBBY, TEACUP } from '../characters/zibby.js';
 import { POD_ART } from './intro.js';
 import { tankPreview, watchTank } from './aquarium.js';
+import { consumeBlown } from './woods.js';
 import { tankState } from '../data/aquarium.js';
 import { game } from '../engine/game.js';
 import { O, st, cloud, maple, tuft, envelope, biscuitHouse, moon, bush, coinPile, sign, balloonEnvelope } from './parts.js';
@@ -137,6 +138,8 @@ function zibbyHint() {
   if (hasItem('shinyButton') && !flag('magsTraded')) return 'zibby_hint_mags';
   if (['gigi', 'leo', 'tobias', 'wendell', 'sunny', 'momo', 'ellie', 'fifi'].some((a) => !flag(`helped_${a}`))) return 'zibby_hint_animals';
   if (!flag('signalDone')) return 'zibby_hint_lighthouse';
+  if (!flag('woodsSolved')) return flag('got_bottleMap') ? 'zibby_hint_woods' : 'zibby_hint_bottle';
+  if (!hasItem('snowGlobe') && !game.state.chest.includes('snowGlobe')) return 'zibby_hint_hazel';
   if (!tankState(game.state).fish.length && (game.state.wallet.coins || 0) >= 10) return 'zibby_hint_tank';
   return 'zibby_hint_play';
 }
@@ -300,7 +303,8 @@ const garden = {
     { id: 'mailbox', rect: [322, 480, 110, 130], walkX: 300, do: tapMailbox },
     { id: 'pod', rect: [590, 500, 120, 80], walkX: 600, say: 'biscuit_pod' },
     { id: 'plots', rect: [436, 584, 300, 70], walkX: 520, say: 'biscuit_plots' },
-    { id: 'knothole', rect: [848, 570, 56, 56], walkX: 800, say: 'biscuit_knothole' },
+    { id: 'knothole', rect: [848, 570, 56, 56], walkX: 800, say: 'biscuit_knothole',
+      accepts: { shrinkingPotion: async (game) => { game.biscuit.react('tilt'); await game.say('biscuit_potion_oak'); } } },
   ],
   next() { return flag('postcard1Read') ? null : 'mailbox'; },
 };
@@ -606,6 +610,9 @@ const parkArt = () => `
   <rect x="436" y="430" width="22" height="82" rx="4" fill="#b9b9b0" ${st}/><rect x="566" y="430" width="22" height="82" rx="4" fill="#b9b9b0" ${st}/>
   <g id="mossygate"><rect x="650" y="414" width="100" height="98" rx="10" fill="#7a5a3c" ${st}/><path d="M675 414v98M700 414v98M725 414v98" stroke="${O}" stroke-width="3"/>
     <path d="M648 430q20 10 40-4t34 6 30-6M652 480q20-10 36 4t30-6 32 4" fill="none" stroke="#6dbb5a" stroke-width="9" stroke-linecap="round"/><circle cx="736" cy="466" r="6" fill="#ffd54a" ${st} stroke-width="2"/></g>
+  <!-- once the Woods are solved the gate stands open: a shortcut to the Witch Hut -->
+  <g id="mossyopen" style="display:none"><rect x="650" y="414" width="100" height="98" rx="10" fill="#1f3a28" ${st}/><path d="M660 512q40-40 80 0" fill="#3c6b4a"/>
+    <path d="M650 414l-26 12v94l26-8z" fill="#7a5a3c" ${st}/><path d="M628 440q10 8 20 0M628 490q10-8 20 2" fill="none" stroke="#6dbb5a" stroke-width="7" stroke-linecap="round"/></g>
   <path d="M0 520q512-40 1024 0v248H0z" fill="#8fd16f"/>
   <!-- duck pond -->
   <ellipse cx="500" cy="614" rx="150" ry="34" fill="#7cc8f2" stroke="#4a9fd0" stroke-width="5"/>
@@ -690,12 +697,22 @@ async function squirrelSurprise(game, root) {
 const park = {
   area: 'hollow', ground: GROUND + 6, scale: SCALE,
   art: parkArt,
-  update(root) { showPile(root, 'parkCoins'); },
+  update(root) {
+    showPile(root, 'parkCoins');
+    const open = flag('woodsSolved');
+    root.querySelector('#mossygate').style.display = open ? 'none' : '';
+    root.querySelector('#mossyopen').style.display = open ? '' : 'none';
+  },
+  async onEnter(game) {
+    if (!consumeBlown()) return;
+    if (game.biscuit) game.biscuit.react('tilt');
+    await game.say('biscuit_woods_blown');
+  },
   exits: [
     { dir: 'right', to: 'garden' },
     { dir: 'left', to: 'zooGate' },
-    { dir: 'up', to: 'woods', rect: [456, 290, 112, 180], walkX: 512, soon: 'biscuit_woods_soon' },
-    { dir: 'up', to: 'witchHut', rect: [646, 410, 108, 104], walkX: 700, blocked: () => 'biscuit_mossy_gate' },
+    { dir: 'up', to: 'woods', rect: [456, 290, 112, 180], walkX: 512 },
+    { dir: 'in', to: 'witchHut', rect: [646, 410, 108, 104], walkX: 700, blocked: () => (flag('woodsSolved') ? null : 'biscuit_mossy_gate') },
   ],
   hotspots: [
     { id: 'swing', rect: [270, 430, 80, 140], surprise: swingSurprise },

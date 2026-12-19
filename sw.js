@@ -2,7 +2,7 @@
 // Strategy: pre-cache the whole app on install, then serve from cache first
 // and refresh each file in the background (updates show on the next launch).
 // When you add a new file (scene, puzzle, data), add it to SHELL and bump VERSION.
-const VERSION = 'v7-coast';
+const VERSION = 'v8-woods';
 // Caches are shared with game 1 (same site). Game 1 deletes every cache whose name starts with
 // "biscuit-", so this game's caches start with "bom-" and it only ever deletes its own.
 const CACHE = 'bom-' + VERSION;
@@ -19,6 +19,7 @@ const SHELL = [
   'characters/ollie.js',
   'characters/pip.js',
   'characters/rosie.js',
+  'characters/woods.js',
   'characters/zibby.js',
   'characters/zoo.js',
   'css/style.css',
@@ -29,6 +30,7 @@ const SHELL = [
   'data/dialogue/hollow.js',
   'data/dialogue/meadowHills.js',
   'data/dialogue/puzzles.js',
+  'data/dialogue/woods.js',
   'data/dialogue/zoo.js',
   'data/foods.js',
   'data/items.js',
@@ -37,6 +39,7 @@ const SHELL = [
   'data/words.js',
   'engine/dialogue.js',
   'engine/drag.js',
+  'engine/fireworks.js',
   'engine/game.js',
   'engine/hotspots.js',
   'engine/idle.js',
@@ -74,10 +77,12 @@ const SHELL = [
   'puzzles/makeChange.js',
   'puzzles/penguinParade.js',
   'puzzles/popcornCart.js',
+  'puzzles/potionBrewing.js',
   'puzzles/recipeCards.js',
   'puzzles/ringToss.js',
   'puzzles/rollerCoasterHops.js',
   'puzzles/signalLight.js',
+  'puzzles/spellCasting.js',
   'puzzles/tidePoolCount.js',
   'puzzles/wordFishing.js',
   'scenes/aquarium.js',
@@ -88,6 +93,7 @@ const SHELL = [
   'scenes/parts.js',
   'scenes/shop.js',
   'scenes/title.js',
+  'scenes/woods.js',
   'scenes/zoo.js',
   'voice-list.html',
 ];

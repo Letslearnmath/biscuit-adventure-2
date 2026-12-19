@@ -23,4 +23,7 @@ export const JUMPS = [
   { name: 'Coast: Dock', scene: 'dock', flags: { ...OPENED, coastArrived: true } },
   { name: 'Coast: Lighthouse', scene: 'lighthouse', flags: { ...OPENED, coastArrived: true } },
   { name: 'Coast: Lamp Room', scene: 'lampRoom', flags: { ...OPENED, coastArrived: true, lampRoomArrived: true } },
+  { name: 'Whispering Woods (start of the path)', scene: 'woods', flags: { ...OPENED, woodsIntro: true } },
+  { name: 'Witch Hut: Clearing', scene: 'witchHut', flags: { ...OPENED, woodsIntro: true, woodsSolved: true, metHazel: true } },
+  { name: 'Witch Hut: Inside', scene: 'hutInside', flags: { ...OPENED, woodsIntro: true, woodsSolved: true, metHazel: true, hutInsideHi: true } },
 ];

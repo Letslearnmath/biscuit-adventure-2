@@ -17,6 +17,7 @@ export function freshState() {
     tiers: { math: 1, reading: 1 },        // set separately in the grown-ups' menu
     scene: 'home', flags: {},
     inv: [],                               // Rolly, 8 slots
+    pocket: [],                            // Rolly's side pocket, 2 items (Magic Wand, Snow Globe)
     chest: [],                             // Toy Chest at home, 24 slots (later phase)
     wallet: { coins: 0, shells: 0, crystals: 0 },
     steps: {},                             // adaptive step inside each puzzle tier

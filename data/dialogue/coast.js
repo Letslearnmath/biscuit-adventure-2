@@ -100,10 +100,10 @@ export default {
 
   // ---- Word Fishing (Clementine) ----
   wf_intro: ['biscuit', "Let's go fishing!"],
-  wf_q: ['clementine', 'Catch the fish that says'],
-  wf_q_short: ['clementine', 'Catch'],
-  wf_starts: ['clementine', 'Look for this letter at the start. The word is'],
-  wf_here: ['clementine', 'Here it is. It says'],
+  wf_q: ['biscuit', 'Catch the fish that says'],
+  wf_q_short: ['biscuit', 'Catch'],
+  wf_starts: ['biscuit', 'Look for this letter at the start. The word is'],
+  wf_here: ['biscuit', 'Here it is. It says'],
   wf_last: ['clementine', 'It is this one. Tap it!'],
 
   // ---- items ----

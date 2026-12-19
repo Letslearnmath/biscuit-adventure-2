@@ -31,7 +31,8 @@ export default {
     return `<rect width="1024" height="768" fill="url(#skyDay)"/>
       <path d="M-10 420q200-60 420-20t620-10v400H-10z" fill="#e9d48a"/>
       <path d="M0 470q512-40 1024 0v298H0z" fill="#d9c070"/>
-      <path d="M60 420q20-60 60-70q-30 30-20 70zM880 410q30-80 80-80q-40 30-40 80z" fill="#7aa84a" stroke="${O}" stroke-width="3"/>`;
+      ${[[90, 430, 0.8], [930, 420, 1]].map(([x, y, s]) => `<g transform="translate(${x},${y}) scale(${s})"><path d="M-4 0q2-40-16-70M4 0q0-40 20-66" fill="none" stroke="#8a5a34" stroke-width="7" stroke-linecap="round"/>
+        <path d="M-70-72q30-30 70-26q50-6 74 22q-34 14-74 10q-40 6-70-6z" fill="#7aa84a" stroke="${O}" stroke-width="3" stroke-linejoin="round"/></g>`).join('')}`;
   },
 
   generate(tier, step) {

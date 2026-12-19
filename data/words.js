@@ -124,3 +124,26 @@ export const LOOKALIKE = [['was', 'saw'], ['the', 'then', 'them', 'they', 'there
 /** Tide Pool Count: the little creatures in the pools (singular, plural). */
 export const CRITTERS = [['starfish', 'starfish'], ['crab', 'crabs'], ['shell', 'shells'], ['snail', 'snails'], ['fish', 'fish']];
 SPOKEN_WORDS.push(...SIGHT_WORDS[1], ...SIGHT_WORDS[2], ...SIGHT_WORDS[3], ...LOOKALIKE.flat(), ...CRITTERS.flat());
+
+// ---- game 2: the Whispering Woods and the Witch Hut ----
+/** Spell Casting. Tier 1: rhyme families (every word pictured). Tier 2: one letter changes
+ *  [from, to] (both pictured). Tier 3: magic e [short, long] plus a look-alike distractor. */
+export const SPELL_RHYMES = [['cat', 'hat', 'bat', 'rat'], ['dog', 'log', 'frog'], ['bug', 'jug', 'mug', 'slug'], ['hen', 'pen'], ['pig', 'wig'],
+  ['can', 'pan', 'van'], ['cap', 'map'], ['star', 'car'], ['cone', 'bone'], ['sun', 'bun']];
+export const SPELL_CHANGES = [['pig', 'pin'], ['pin', 'pen'], ['pen', 'hen'], ['cat', 'hat'], ['hat', 'bat'], ['bat', 'rat'], ['cat', 'cap'], ['cap', 'cup'],
+  ['bug', 'bus'], ['bug', 'mug'], ['mug', 'jug'], ['dog', 'log'], ['can', 'pan'], ['pan', 'pin'], ['van', 'can'], ['map', 'cap'], ['sun', 'bun'], ['bun', 'bus'], ['pig', 'wig']];
+export const MAGIC_E = [['cap', 'cape', 'cup'], ['kit', 'kite', 'cat'], ['cub', 'cube', 'cup'], ['pin', 'pine', 'pen'], ['tub', 'tube', 'bus'], ['can', 'cane', 'cone']];
+/** Potion Brewing: scoop ingredients (singular, plural); weighing pairs [heavy, light]; things to measure. */
+export const POTION_STUFF = ['stardust', 'berries', 'acorns', 'petals', 'bubbles'];
+export const WEIGH_PAIRS = [['pumpkin', 'feather'], ['rock', 'leaf'], ['teapot', 'acorn'], ['pumpkin', 'acorn'], ['rock', 'feather'], ['apple', 'feather'], ['teapot', 'leaf'], ['pumpkin', 'leaf']];
+export const MEASURE_THINGS = ['wand', 'broom', 'snake'];
+/** The Bottle Map: the Woods path in short phrases (Tier 2) and sentences (Tier 3). */
+export const WOODS_PATH = [
+  { dir: 'up', mark: 'rock', short: ['up', 'at', 'rock'], long: ['Go', 'up', 'at', 'the', 'thin', 'rock.'] },
+  { dir: 'right', mark: 'bird', short: ['right', 'at', 'bird'], long: ['Go', 'right', 'at', 'the', 'laughing', 'bird.'] },
+  { dir: 'up', mark: 'mushrooms', short: ['up', 'at', 'mushrooms'], long: ['Go', 'up', 'past', 'the', 'red', 'mushrooms.'] },
+  { dir: 'left', mark: 'log', short: ['left', 'at', 'log'], long: ['Go', 'left', 'at', 'the', 'hollow', 'log.'] },
+  { dir: 'up', mark: 'owl', short: ['up', 'at', 'owl'], long: ['Go', 'up', 'by', 'the', 'sleepy', 'owl.'] },
+];
+SPOKEN_WORDS.push(...SPELL_RHYMES.flat(), ...SPELL_CHANGES.flat(), ...MAGIC_E.flat(), ...POTION_STUFF, ...WEIGH_PAIRS.flat(), ...MEASURE_THINGS,
+  ...WOODS_PATH.flatMap((p) => [...p.short, ...p.long.map((w) => w.toLowerCase().replace(/[.]/g, ''))]));

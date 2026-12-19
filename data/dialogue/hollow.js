@@ -77,7 +77,6 @@ export default {
   biscuit_ducks: ['biscuit', 'Quack quack! The ducks are following me!'],
   biscuit_hat_back: ['biscuit', 'Hey! My hat! Thank you, silly squirrel.'],
   biscuit_mossy_gate: ['biscuit', 'A mossy old gate. It is stuck shut tight.'],
-  biscuit_woods_soon: ['biscuit', 'The Whispering Woods. It looks twisty in there. Maybe another day.'],
   biscuit_zoo_soon: ['biscuit', 'The Zoo! Hattie the Hippo is still getting it ready.'],
   biscuit_swing: ['biscuit', 'Wheee!'],
 

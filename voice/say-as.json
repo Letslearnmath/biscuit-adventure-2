@@ -51,6 +51,16 @@
   "tp_wave_takes": "A wave takes...",
   "tp_start_at": "Start at...",
   "wf_q": "Catch the fish that says...",
-  "wf_q_short": "Catch...",
-  "wf_starts": "Look for this letter at the start. The word is..."
+  "wf_q_short": "Catch [the]",
+  "wf_starts": "Look for this letter at the start. The word is...",
+  "pb_and": "and...",
+  "sc_make_it_say": "Make it say...",
+  "biscuit_cauldron": "[happy]Excuse you, cauldron!",
+  "pb_scoops_of": "scoops of...",
+  "pb_scoop_of": "scoop of...",
+  "pb_we_need": "We need...",
+  "pb_how_long": "How many spoons long is the...",
+  "sc_rhyme_q": "Which one rhymes with...",
+  "sc_this_says": "This says...",
+  "sc_magic_e": "Add a magic e to..."
 }

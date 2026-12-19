@@ -17,6 +17,8 @@
 //   dir 'in' | 'out'      a door at `rect`; a circle wipe like game 1.
 //   blocked(game)         return a line id to say instead of leaving (a shut gate), or null.
 //   soon                  this place is not built yet: Biscuit says the line and stays.
+//   go(game)              custom move instead of a plain trip to `to` (the Woods loop uses it;
+//                         `to` is then only the hotspot's name).
 // Biscuit's entry spot on the new screen comes from the exit that leads back where she
 // came from, so every screen only lists its own exits.
 // When the child does nothing for a while every exit shows a bouncing arrow.
@@ -60,6 +62,7 @@ function exitHotspots(def) {
       async do(g) {
         const no = x.soon || (x.blocked && x.blocked(g));
         if (no) { if (g.biscuit) g.biscuit.react('tilt'); await g.say(no); return; }
+        if (x.go) { await x.go(g); return; }
         await gotoScene(x.to, cur.id, x.dir);
       },
     };

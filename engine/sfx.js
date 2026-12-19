@@ -79,6 +79,12 @@ const SOUNDS = {
   foghorn() { tone(110, 0, 1.6, { type: 'sawtooth', gain: 0.16 }); tone(82, 0, 1.6, { type: 'sawtooth', gain: 0.12 }); tone(165, 0.05, 1.4, { gain: 0.08 }); },
   squawk() { tone(1400, 0, 0.12, { type: 'sawtooth', to: 900, gain: 0.08 }); tone(1300, 0.16, 0.2, { type: 'sawtooth', to: 800, gain: 0.08 }); },
   wave() { noise(0, 1.4, { f: 400, to: 1600, gain: 0.22 }); noise(0.6, 1.0, { type: 'highpass', f: 2000, gain: 0.08 }); },
+  giggle() { noise(0, 1.2, { type: 'bandpass', f: 600, to: 2600, gain: 0.22 }); [0, 1, 2, 3, 4].forEach((i) => tone(900 + (i % 2) * 260, 0.25 + i * 0.11, 0.09, { type: 'triangle', to: 1300, gain: 0.07 })); },
+  kooka() { for (let i = 0; i < 9; i++) tone(620 + (i % 3) * 180 + i * 30, i * 0.11, 0.1, { type: 'sawtooth', to: 900 + i * 40, gain: 0.06 }); },
+  burp() { tone(110, 0, 0.35, { type: 'sawtooth', to: 70, gain: 0.14 }); for (let i = 0; i < 4; i++) tone(600 + i * 200, 0.3 + i * 0.08, 0.06, { to: 1200 + i * 200, gain: 0.08 }); },
+  sweep() { noise(0, 0.25, { type: 'highpass', f: 1800, gain: 0.18 }); noise(0.35, 0.25, { type: 'highpass', f: 1800, gain: 0.18 }); },
+  zap() { tone(400, 0, 0.35, { type: 'triangle', to: 2400, gain: 0.12 }); for (let i = 0; i < 6; i++) tone(1600 + Math.random() * 1600, 0.2 + i * 0.05, 0.15, { type: 'triangle', gain: 0.08 }); },
+  bubble() { tone(500, 0, 0.08, { to: 1100, gain: 0.12 }); },
   scale() { SCALE.forEach((f, i) => tone(f, i * 0.1, 0.25, { type: 'triangle', gain: 0.14 })); },
 };
 
