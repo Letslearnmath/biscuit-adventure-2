@@ -26,4 +26,7 @@ export const JUMPS = [
   { name: 'Whispering Woods (start of the path)', scene: 'woods', flags: { ...OPENED, woodsIntro: true } },
   { name: 'Witch Hut: Clearing', scene: 'witchHut', flags: { ...OPENED, woodsIntro: true, woodsSolved: true, metHazel: true } },
   { name: 'Witch Hut: Inside', scene: 'hutInside', flags: { ...OPENED, woodsIntro: true, woodsSolved: true, metHazel: true, hutInsideHi: true } },
+  { name: 'Fairy Garden: Root Tunnel', scene: 'rootTunnel', flags: { ...OPENED, tunnelHi: true } },
+  { name: 'Fairy Garden: Mushroom Village', scene: 'mushroomVillage', flags: { ...OPENED, tunnelHi: true, metThistle: true } },
+  { name: 'Fairy Garden: Dewdrop Pond', scene: 'dewdropPond', flags: { ...OPENED, tunnelHi: true, metThistle: true, metFennimorePond: true } },
 ];

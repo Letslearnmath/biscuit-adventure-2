@@ -41,7 +41,6 @@ export default {
 
   // ---- Garden ----
   biscuit_pod: ['biscuit', "Zibby's pod is too broken to fly. We will need a whole rocket!"],
-  biscuit_plots: ['biscuit', 'Twelve flower beds, all ready for seeds. Clover sells seeds on Market Lane.'],
   biscuit_knothole: ['biscuit', 'A teeny tiny door in the old oak! I am much too big to fit.'],
   biscuit_blessyou: ['biscuit', 'Bless you, mailbox!'],
   biscuit_postcard_01: ['biscuit', 'A postcard! It says: Come cook with me at my food truck! Love, Rosie.'],
@@ -70,7 +69,6 @@ export default {
   bea_again: ['bea', 'Buzz buzz! Ready to count more bees?'],
   clover_hi_01: ['clover', "Hello, Biscuit! I'm Clover. Welcome to Sprout's Seed Shop!"],
   clover_hi_02: ['clover', 'My magic seeds grow a little every time you finish a puzzle. Fairies love the flowers!'],
-  clover_soon: ['clover', 'My seed shelves are almost ready. Come back soon!'],
   biscuit_apples: ['biscuit', 'Whoa! Rolling apples!'],
 
   // ---- Park ----

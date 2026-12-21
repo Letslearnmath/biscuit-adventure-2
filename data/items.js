@@ -88,6 +88,11 @@ export const ITEMS = {
     art: `<g stroke="${O}" stroke-width="3.500" stroke-linejoin="round"><path d="M40 14v60l-28 18V52z" fill="#e2473b"/><path d="M60 14v60l28 18V52z" fill="#e2473b"/>
       <rect x="38" y="10" width="24" height="70" rx="6" fill="#cfd4dc"/><path d="M18 60l22-12M82 60L60 48" stroke="#ffd54a" stroke-width="5"/><circle cx="50" cy="30" r="6" fill="#bfe6ff"/></g>`,
   },
+  noseCone: {
+    name: 'Nose Cone', line: 'item_nosecone',
+    art: `<g stroke="${O}" stroke-width="3.500" stroke-linejoin="round"><path d="M50 6q30 30 30 84H20q0-54 30-84z" fill="#e2473b"/><path d="M34 40q16-6 32 0" fill="none" stroke="#fffaf0" stroke-width="6"/>
+      <rect x="16" y="84" width="68" height="12" rx="4" fill="#cfd4dc"/><circle cx="50" cy="62" r="9" fill="#bfe6ff"/><path d="M47 20q-6 10-8 20" stroke="#ffb0a8" stroke-width="4" stroke-linecap="round"/></g>`,
+  },
   shrinkingPotion: {
     name: 'Shrinking Potion', line: 'item_shrinkingpotion',
     art: `<g stroke="${O}" stroke-width="3.500" stroke-linejoin="round"><rect x="40" y="8" width="20" height="14" rx="4" fill="#c98f5a"/>

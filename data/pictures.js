@@ -103,5 +103,5 @@ Object.assign(PICS, {
   pine: `<rect x="44" y="76" width="12" height="18" fill="#8a5a34"/><path d="M50 6L20 46h14L14 78h72L66 46h14z" fill="#3f8f52"/><path d="M30 60l10-4M60 52l10 4M42 34l8-4" fill="none" stroke="#2f6f3f" stroke-width="3"/>`,
   tub: `<path d="M8 44h84v8q0 30-42 30T8 52z" fill="#fffaf0"/><path d="M8 44h84" stroke-width="6"/><path d="M22 84l-4 8M78 84l4 8" stroke-width="5"/>${[[30, 38], [44, 32], [60, 36], [72, 30]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="7" fill="#d6f1ff"/>`).join('')}`,
   tube: `<path d="M30 14h40l-4 60H34z" fill="#3fb5b0"/><rect x="40" y="74" width="20" height="14" rx="3" fill="#fffaf0"/><path d="M28 14h44" stroke-width="6"/><path d="M38 34h24M38 46h18" stroke="#fff" stroke-width="4"/>`,
-  cane: `<path d="M44 94V34q0-22 18-22t18 22v6" fill="none" stroke-width="14"/><path d="M44 94V34q0-22 18-22t18 22v6" fill="none" stroke="#fffaf0" stroke-width="9"/><path d="M44 86v-8M44 66v-8M44 46v-8M50 18l6 8M70 16l2 10M78 30h-8" stroke="#e2473b" stroke-width="5"/>`,
+  cane: `<path d="M44 94V34q0-22 18-22t18 22v6" fill="none" stroke-width="15"/><path d="M44 94V34q0-22 18-22t18 22v6" fill="none" stroke="#fffaf0" stroke-width="9"/><path d="M44 94V34q0-22 18-22t18 22v6" fill="none" stroke="#e2473b" stroke-width="9" stroke-dasharray="7 9" stroke-linecap="butt"/>`,
 });

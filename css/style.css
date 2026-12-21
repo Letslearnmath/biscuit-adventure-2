@@ -126,3 +126,5 @@ body.paused * { animation-play-state: paused !important; }
 .thought { pointer-events: none; }
 /* the Magic Wand glows in Rolly's pocket while it is switched on */
 .wand-on { filter: drop-shadow(0 0 6px #ffd54a) drop-shadow(0 0 3px #fff); }
+.rainbow { animation: rainbow 5s linear infinite; }
+@keyframes rainbow { to { filter: hue-rotate(360deg); } }

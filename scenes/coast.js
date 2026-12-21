@@ -246,7 +246,7 @@ const beachArt = () => `
   <path d="M-10 500q300-30 560-10t484 0v278H-10z" fill="#f1dfb8"/>
   <path d="M-10 500q300-30 560-10t484 0" fill="none" stroke="#fffaf0" stroke-width="10" stroke-linecap="round" opacity=".8"/>
   <!-- Sandy's tide pools -->
-  <g id="pools"><ellipse cx="170" cy="600" rx="140" ry="52" fill="#a9a39a" ${st}/><ellipse cx="170" cy="596" rx="112" ry="36" fill="#7cc8f2" stroke="#4a9fd0" stroke-width="4"/>
+  <g id="pools" transform="translate(0,-22)"><ellipse cx="170" cy="600" rx="140" ry="46" fill="#a9a39a" ${st}/><ellipse cx="170" cy="596" rx="112" ry="31" fill="#7cc8f2" stroke="#4a9fd0" stroke-width="4"/>
     <path d="M110 590l5 10 11 1-8 8 2 11-10-5-10 5 2-11-8-8 11-1z" fill="#ff9a5a" stroke="${O}" stroke-width="2"/><ellipse cx="220" cy="600" rx="12" ry="7" fill="#ffc2d4" stroke="${O}" stroke-width="2"/>
     <ellipse cx="70" cy="640" rx="40" ry="20" fill="#a9a39a" ${st} stroke-width="3"/></g>
   <g id="slot-sandy"></g>
@@ -309,7 +309,7 @@ async function visitSandy(game) {
 const beach = {
   area: 'coast', ground: GROUND + 4, scale: SCALE,
   art: beachArt,
-  actors: [{ def: SANDY, x: 304, y: 614, scale: 0.74, slot: '#slot-sandy', dir: 1 }],
+  actors: [{ def: SANDY, x: 304, y: 600, scale: 0.74, slot: '#slot-sandy', dir: 1 }],
   update(root) { showPile(root, 'beachCoins'); const b = root.querySelector('#bottle'); if (b) b.style.display = flag('got_bottleMap') ? 'none' : ''; },
   exits: [
     { dir: 'left', to: 'coastPath' },

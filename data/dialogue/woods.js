@@ -59,7 +59,6 @@ export default {
   biscuit_globe_where: ['biscuit', 'Where shall we go? Pick a snow globe!'],
   biscuit_globe_not_yet: ['biscuit', 'We have not been there yet.'],
   biscuit_globe_shake: ['biscuit', 'Shake, shake, shake!'],
-  biscuit_potion_oak: ['biscuit', 'One sip and I will be tiny! But the fairies are not ready for visitors yet.'],
 
   // ---- Zibby's hints ----
   zibby_hint_bottle: ['biscuit', 'Zibby saw a bottle bobbing near the beach!'],

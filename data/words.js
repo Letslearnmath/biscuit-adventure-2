@@ -147,3 +147,12 @@ export const WOODS_PATH = [
 ];
 SPOKEN_WORDS.push(...SPELL_RHYMES.flat(), ...SPELL_CHANGES.flat(), ...MAGIC_E.flat(), ...POTION_STUFF, ...WEIGH_PAIRS.flat(), ...MEASURE_THINGS,
   ...WOODS_PATH.flatMap((p) => [...p.short, ...p.long.map((w) => w.toLowerCase().replace(/[.]/g, ''))]));
+
+// ---- game 2: the Fairy Garden ----
+/** Bluebell Word Families: Tier 2 short families, Tier 3 longer families, and look-alike extras. */
+export const BELL_FAMILIES = {
+  2: { at: ['cat', 'hat', 'bat', 'rat', 'mat', 'sat'], ig: ['pig', 'wig', 'dig', 'big', 'jig'], op: ['mop', 'top', 'hop', 'pop', 'stop'] },
+  3: { ake: ['cake', 'lake', 'make', 'bake', 'rake', 'snake'], ight: ['light', 'night', 'right', 'bright', 'tight', 'sight'], ing: ['king', 'ring', 'sing', 'wing', 'swing', 'thing'] },
+};
+export const BELL_EXTRAS = { 2: ['pin', 'hut', 'pet', 'bag', 'tip', 'cup', 'hen', 'bug'], 3: ['bike', 'kite', 'like', 'sink', 'wink', 'cape', 'late', 'fig'] };
+SPOKEN_WORDS.push(...Object.values(BELL_FAMILIES).flatMap((t) => Object.values(t).flat()));

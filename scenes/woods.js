@@ -526,6 +526,7 @@ const PLACES = [
   { id: 'zooGate', name: 'Zoo Gate', art: `<path d="M-32 20v-36q32-26 64 0v36" fill="none" stroke="#62b865" stroke-width="9"/><text y="-2" font-size="18" text-anchor="middle" fill="#3a2412">ZOO</text>` },
   { id: 'dock', name: 'Lighthouse Dock', art: `<path d="M-10 20l4-44h12l4 44z" fill="#fffaf0" ${st} stroke-width="3"/><path d="M-8 0h16M-6-14h12" stroke="#e2473b" stroke-width="5"/><path d="M-36 20h72" stroke="#5fb2e8" stroke-width="8"/>` },
   { id: 'witchHut', name: 'Witch Hut', art: `<path d="M-24 20l2-22h44l2 22z" fill="#c98f5a" ${st} stroke-width="3"/><path d="M-30 0q20 4 56-2q-20-20-26-40q-10 20-30 42z" fill="#4b3a8c" ${st} stroke-width="3"/>` },
+  { id: 'mushroomVillage', name: 'Fairy Garden', later: true, art: `<path d="M-6 20v-16h12v16z" fill="#fff3d6" ${st} stroke-width="3"/><path d="M-30 6q2-34 30-36q28 2 30 36q-30 8-60 0z" fill="#e2473b" ${st} stroke-width="3"/><circle cx="-12" cy="-12" r="5" fill="#fff"/><circle cx="10" cy="-18" r="6" fill="#fff"/><circle cx="16" cy="-2" r="4" fill="#fff"/>` },
 ];
 async function snowSwirl() {
   sfx('whoosh');
@@ -541,14 +542,19 @@ async function useGlobe(game) {
       <rect x="70" y="170" width="884" height="380" rx="36" fill="#fffaf0" stroke="${O}" stroke-width="6"/>`, {}, stage.fx);
     let chosen = null;
     const done = new Promise((res) => {
-      PLACES.forEach((p, i) => {
-        const x = 170 + i * 171, y = 340, here = currentScene() === p.id, open = flag(`seen_${p.id}`) && !here;
+      // places marked `later` only appear once Biscuit has been there; more than 5 go in two rows
+      const list = PLACES.filter((p) => !p.later || flag(`seen_${p.id}`));
+      const two = list.length > 5, per = two ? Math.ceil(list.length / 2) : list.length, sc = two ? 0.72 : 1;
+      list.forEach((p, i) => {
+        const col = i % per, row = Math.floor(i / per);
+        const x = 512 + (col - (per - 1) / 2) * (two ? 240 : 171), y = two ? 258 + row * 176 : 340;
+        const here = currentScene() === p.id, open = flag(`seen_${p.id}`) && !here;
         const b = S(`<path d="M-56 70h112l10 26H-66z" fill="#7a4fb0" ${st}/>
           <circle cx="0" cy="0" r="72" fill="#d6f1ff" ${st}/><g transform="scale(1.3)">${p.art}</g>
           ${[[-40, -30], [30, -44], [44, 20], [-30, 34], [0, -56]].map(([fx, fy]) => `<circle cx="${fx}" cy="${fy}" r="3.500" fill="#fff"/>`).join('')}
           <path d="M-46-40q14-24 40-32" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>
-          <text y="134" font-size="24" text-anchor="middle" fill="#3a2412">${p.name}</text>
-          <rect x="-80" y="-80" width="160" height="230" fill="transparent" pointer-events="all"/>`, { transform: `translate(${x},${y})`, class: open ? 'hot' : 'hot dim' }, g);
+          <text y="${two ? 136 : 134}" font-size="${(24 / sc).toFixed(1)}" text-anchor="middle" fill="#3a2412">${p.name}</text>
+          <rect x="-80" y="-80" width="160" height="230" fill="transparent" pointer-events="all"/>`, { transform: `translate(${x},${y}) scale(${sc})`, class: open ? 'hot' : 'hot dim' }, g);
         b.addEventListener('pointerdown', (e) => {
           e.preventDefault();
           if (!open) { sfx('boing'); if (!here) say('biscuit_globe_not_yet'); return; }

@@ -23,6 +23,7 @@ import meadowLines from '../data/dialogue/meadowHills.js';
 import zooLines from '../data/dialogue/zoo.js';
 import coastLines from '../data/dialogue/coast.js';
 import woodsLines from '../data/dialogue/woods.js';
+import fairyLines from '../data/dialogue/fairy.js';
 import { title } from '../scenes/title.js';
 import { intro } from '../scenes/intro.js';
 import hollowScenes from '../scenes/hollow.js';
@@ -30,6 +31,7 @@ import meadowScenes from '../scenes/meadowHills.js';
 import zooScenes from '../scenes/zoo.js';
 import coastScenes from '../scenes/coast.js';
 import woodsScenes from '../scenes/woods.js';
+import fairyScenes from '../scenes/fairy.js';
 import mailSort from '../puzzles/mailSort.js';
 import recipeCards from '../puzzles/recipeCards.js';
 import makeChange from '../puzzles/makeChange.js';
@@ -48,6 +50,8 @@ import tidePoolCount from '../puzzles/tidePoolCount.js';
 import wordFishing from '../puzzles/wordFishing.js';
 import potionBrewing from '../puzzles/potionBrewing.js';
 import spellCasting from '../puzzles/spellCasting.js';
+import ladybugDoubles from '../puzzles/ladybugDoubles.js';
+import bluebellFamilies from '../puzzles/bluebellFamilies.js';
 
 registerLines(commonLines);
 registerLines(puzzleLines);
@@ -56,10 +60,12 @@ registerLines(meadowLines);
 registerLines(zooLines);
 registerLines(coastLines);
 registerLines(woodsLines);
-registerScenes({ title, intro, ...hollowScenes, ...meadowScenes, ...zooScenes, ...coastScenes, ...woodsScenes });
+registerLines(fairyLines);
+registerScenes({ title, intro, ...hollowScenes, ...meadowScenes, ...zooScenes, ...coastScenes, ...woodsScenes, ...fairyScenes });
 registerPuzzles([mailSort, recipeCards, makeChange, beeCount, signalLight,
   lemonadeStand, popcornCart, ringToss, duckPond, carouselSentences, rollerCoasterHops,
-  feedingTime, penguinParade, animalSoundMatch, tidePoolCount, wordFishing, potionBrewing, spellCasting]);
+  feedingTime, penguinParade, animalSoundMatch, tidePoolCount, wordFishing, potionBrewing, spellCasting,
+  ladybugDoubles, bluebellFamilies]);
 
 // ---- game context ----
 game.state = loadState();

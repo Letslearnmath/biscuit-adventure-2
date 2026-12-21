@@ -9,9 +9,9 @@ export const OLLIE = {
   markup: `
 <g class="p-breathe">
   <g class="p-tail" style="transform-origin:-30px -16px"><path d="M-30-30q-56 10-66-34q10-10 20 2q8 20 46 6z" fill="${DARK}" ${st}/></g>
-  <ellipse cx="-18" cy="-8" rx="17" ry="10" fill="${DARK}" ${st}/><ellipse cx="18" cy="-8" rx="17" ry="10" fill="${DARK}" ${st}/>
   <path d="M-40-10q-10-112 40-124q50 12 40 124q-40 12-80 0z" fill="${FUR}" ${st}/>
   <ellipse cx="0" cy="-54" rx="24" ry="42" fill="${CREAM}"/>
+  <ellipse cx="-20" cy="-4" rx="17" ry="9" fill="${DARK}" ${st}/><ellipse cx="20" cy="-4" rx="17" ry="9" fill="${DARK}" ${st}/>
   <ellipse cx="-40" cy="-66" rx="10" ry="22" transform="rotate(16 -40 -66)" fill="${FUR}" ${st}/>
   <g class="p-arm" style="transform-origin:38px -84px"><ellipse cx="40" cy="-66" rx="10" ry="22" transform="rotate(-16 40 -66)" fill="${FUR}" ${st}/></g>
   <path d="M-20-112l-30 26 10 12 28-22z" fill="#e2473b" ${st}/>

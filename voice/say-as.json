@@ -62,5 +62,11 @@
   "pb_how_long": "How many spoons long is the...",
   "sc_rhyme_q": "Which one rhymes with...",
   "sc_this_says": "This says...",
-  "sc_magic_e": "Add a magic e to..."
+  "sc_magic_e": "Add a magic e to...",
+  "ld_q_one_wing": "This ladybug has...",
+  "ld_one_more": "and one more makes...",
+  "ld_odd": "One spot is left over. [statement]Odd!",
+  "bb_q_rhyme": "Ring every bell that rhymes with...",
+  "bb_q_family": "Ring every bell in the same word family as...",
+  "bb_rhymes": "rhymes with..."
 }

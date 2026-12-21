@@ -28,9 +28,9 @@ export default {
   background() {
     return `<rect width="1024" height="768" fill="url(#skyDay)"/>
       <path d="M0 420h1024v348H0z" fill="#8fd16f"/>
-      <rect x="120" y="140" width="680" height="400" rx="28" fill="#fff3d6" stroke="${O}" stroke-width="5"/>
-      ${Array.from({ length: 9 }, (_, i) => `<path d="M${150 + i * 76} 140v-28" stroke="#e2473b" stroke-width="22"/>`).join('')}
-      <path d="M110 118h700" stroke="${O}" stroke-width="5"/>`;
+      <rect x="170" y="140" width="660" height="400" rx="28" fill="#fff3d6" stroke="${O}" stroke-width="5"/>
+      ${Array.from({ length: 9 }, (_, i) => `<path d="M${200 + i * 76} 140v-28" stroke="#e2473b" stroke-width="22"/>`).join('')}
+      <path d="M160 118h680" stroke="${O}" stroke-width="5"/>`;
   },
 
   generate(tier, step) {
@@ -90,7 +90,7 @@ export default {
   mount(layer, api) {
     const { tier } = round;
     if (tier === 1) {
-      return choices(layer, api, round.piles.map((n, i) => ({ value: i, art: (cx, cy) => pile(n, cx, cy - 20) })), round.right, { y: 360, w: 300, h: 300, gap: 50 });
+      return choices(layer, api, round.piles.map((n, i) => ({ value: i, art: (cx, cy) => pile(n, cx, cy - 20) })), round.right, { y: 360, w: 280, h: 300, gap: 40 });
     }
     if (tier === 2) {
       const { coins } = round;

@@ -413,8 +413,8 @@ const coveArt = () => `
     <path d="M282 520l10-50M398 520l-10-50M292 476q48 14 96 0" fill="none" stroke="${O}" stroke-width="4"/>
     ${[0, 1, 2, 3, 4].map((i) => `<path d="M${300 + i * 18} ${478 + (i === 0 || i === 4 ? 0 : 4)}l8 14 8-14z" fill="${['#e2473b', '#ffd54a', '#7cc8f2', '#62b865', '#ff9ec4'][i]}" stroke="${O}" stroke-width="1.500"/>`).join('')}</g>
   <!-- Sunny's show pool -->
-  <path d="M600 660q-10-110 200-110t220 110z" fill="#5fb2e8" stroke="#3a8cc4" stroke-width="5"/>
-  <path d="M650 610q20-6 40 0M800 590q20-6 40 0M900 630q20-6 40 0" stroke="#d6f1ff" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M580 636q-10-96 180-96t190 96z" fill="#5fb2e8" stroke="#3a8cc4" stroke-width="5"/>
+  <path d="M640 600q20-6 40 0M790 580q20-6 40 0M870 616q20-6 40 0" stroke="#d6f1ff" stroke-width="4" fill="none" stroke-linecap="round"/>
   <rect x="780" y="520" width="100" height="70" rx="10" fill="#e2473b" ${st}/><path d="M780 540h100" stroke="#ffd54a" stroke-width="8"/>
   <g id="slot-sunny"></g>
   <g id="slot-wendell"></g>
@@ -552,11 +552,11 @@ const pondArt = () => `
   <path d="M-10 450q200-60 420-30t620-20v120H-10z" fill="#b5e09a"/>
   ${Array.from({ length: 6 }, (_, i) => `<path d="M${40 + i * 180} 470q-10-60 6-110" stroke="#4f9d52" stroke-width="5" fill="none"/><ellipse cx="${46 + i * 180}" cy="356" rx="7" ry="20" fill="#8a5a34" stroke="${O}" stroke-width="2"/>`).join('')}
   <path d="M0 500q512-40 1024 0v268H0z" fill="#8fd16f"/>
-  <ellipse cx="560" cy="590" rx="420" ry="86" fill="#7cc8f2" stroke="#4a9fd0" stroke-width="6"/>
-  <path d="M250 570q20-6 40 0M700 620q20-6 40 0M480 640q20-6 40 0" stroke="#d6f1ff" stroke-width="4" fill="none" stroke-linecap="round"/>
-  ${[[420, 580], [520, 600], [610, 570], [680, 610], [360, 620]].map(([x, y]) => `<path d="M${x} ${y}m-34 0a34 12 0 1 0 68 0a34 12 0 1 0-68 0" fill="#62b865" stroke="${O}" stroke-width="3"/><path d="M${x} ${y}l30-6" stroke="#8fd16f" stroke-width="4"/>`).join('')}
-  ${[[460, 566], [650, 596]].map(([x, y]) => `<g transform="translate(${x},${y})"><circle r="8" fill="#ffb3d1" stroke="${O}" stroke-width="2"/><circle r="3" fill="#ffd54a"/></g>`).join('')}
-  <g class="bob" style="animation-duration:2.4s">${itemAt('stripedBall', 520, 576, 0.5)}</g>
+  <ellipse cx="560" cy="568" rx="410" ry="58" fill="#7cc8f2" stroke="#4a9fd0" stroke-width="6"/>
+  <path d="M250 556q20-6 40 0M720 590q20-6 40 0M470 600q20-6 40 0" stroke="#d6f1ff" stroke-width="4" fill="none" stroke-linecap="round"/>
+  ${[[420, 561], [540, 580], [610, 555], [680, 585], [340, 588]].map(([x, y]) => `<path d="M${x} ${y}m-34 0a34 12 0 1 0 68 0a34 12 0 1 0-68 0" fill="#62b865" stroke="${O}" stroke-width="3"/><path d="M${x} ${y}l30-6" stroke="#8fd16f" stroke-width="4"/>`).join('')}
+  ${[[460, 552], [650, 574]].map(([x, y]) => `<g transform="translate(${x},${y})"><circle r="8" fill="#ffb3d1" stroke="${O}" stroke-width="2"/><circle r="3" fill="#ffd54a"/></g>`).join('')}
+  <g class="bob" style="animation-duration:2.4s">${itemAt('stripedBall', 520, 556, 0.5)}</g>
   <g id="slot-ellie"></g>
   <g id="slot-fifi"></g>
   ${coinPile(64, 548, 'pondCoins')}
@@ -574,7 +574,7 @@ const lilyPond = {
   exits: [{ dir: 'down', to: 'penguinCove', rect: [20, 640, 170, 110], walkX: 110 }],
   hotspots: [
     coinSpot('pondCoins', [30, 518, 70, 46], 64, 536),
-    itemSpot('stripedBall', [480, 540, 80, 80], 'biscuit_found_ball', 420),
+    itemSpot('stripedBall', [480, 516, 80, 80], 'biscuit_found_ball', 420),
     animalSpot('ellie', [140, 420, 200, 190], 360),
     animalSpot('fifi', [740, 380, 140, 240], 700),
   ],

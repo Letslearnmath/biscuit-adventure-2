@@ -24,7 +24,10 @@ import { ZIBBY, TEACUP } from '../characters/zibby.js';
 import { POD_ART } from './intro.js';
 import { tankPreview, watchTank } from './aquarium.js';
 import { consumeBlown } from './woods.js';
+import { seedShop, gardenLife, gardenGrew, watchGarden } from './garden.js';
+import { refreshScene, gotoScene } from '../engine/scenes.js';
 import { tankState } from '../data/aquarium.js';
+import { gardenState, seedCount } from '../data/seeds.js';
 import { game } from '../engine/game.js';
 import { O, st, cloud, maple, tuft, envelope, biscuitHouse, moon, bush, coinPile, sign, balloonEnvelope } from './parts.js';
 
@@ -141,6 +144,11 @@ function zibbyHint() {
   if (!flag('woodsSolved')) return flag('got_bottleMap') ? 'zibby_hint_woods' : 'zibby_hint_bottle';
   if (!hasItem('snowGlobe') && !game.state.chest.includes('snowGlobe')) return 'zibby_hint_hazel';
   if (!tankState(game.state).fish.length && (game.state.wallet.coins || 0) >= 10) return 'zibby_hint_tank';
+  const gs = gardenState(game.state);
+  if (!gs.plots.some(Boolean) && seedCount(game.state)) return 'zibby_hint_plant';
+  if (!gs.plots.some(Boolean) && (game.state.wallet.coins || 0) >= 8) return 'zibby_hint_seeds';
+  if (!flag('seen_rootTunnel')) return 'zibby_hint_fairydoor';
+  if (!hasItem('noseCone') && !game.state.chest.includes('noseCone')) return 'zibby_hint_flowers';
   return 'zibby_hint_play';
 }
 async function tapZibby(game) {
@@ -219,13 +227,14 @@ const gardenArt = () => `
     <g id="mailflag"><path d="M394 528h10v-26h18v12h-18" fill="#e2473b" ${st} stroke-width="3"/></g></g>
 
   <!-- the crashed pod, and the dent it made -->
-  <ellipse cx="650" cy="574" rx="70" ry="10" fill="#6aa457"/>
-  <g transform="translate(650,574) scale(.62) rotate(-8)">${POD_ART}</g>
+  <ellipse cx="650" cy="548" rx="64" ry="9" fill="#6aa457"/>
+  <g transform="translate(650,548) scale(.56) rotate(-8)">${POD_ART}</g>
 
   <!-- 12 flower plots -->
   <rect x="438" y="586" width="296" height="64" rx="12" fill="#a8713f" ${st}/>
   ${PLOTS.map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="17" ry="8" fill="#7a4f2c" stroke="#5a3a22" stroke-width="2"/>`).join('')}
   <path d="M446 586v-22M726 586v-22" stroke="${O}" stroke-width="5" stroke-linecap="round"/>
+  <g id="plants"></g>
 
   <!-- Moe's dirt mounds -->
   <clipPath id="clip-moe-garden"><rect x="250" y="400" width="640" height="220"/></clipPath>
@@ -243,6 +252,7 @@ const gardenArt = () => `
     <circle class="twinkle" cx="871" cy="592" r="16" fill="url(#glowGold)"/></g>
 
   <g id="slot-biscuit"></g>
+  <g id="gfairies"></g>
   ${tuft(40, 700, 0.3)}${tuft(290, 742, 1.1)}${tuft(980, 740, 1.6)}`;
 
 async function readPostcard(game) {
@@ -289,9 +299,12 @@ async function moeSurprise(game, root) {
 
 const garden = {
   area: 'hollow', ground: GROUND + 4, scale: SCALE,
-  entries: { default: [143, 1] },
   art: gardenArt,
-  update(root) { root.querySelector('#mailflag').style.display = flag('postcard1Read') ? 'none' : ''; },
+  get entries() { return { default: [143, 1], rootTunnel: [800, -1] }; },
+  update(root) {
+    root.querySelector('#mailflag').style.display = flag('postcard1Read') ? 'none' : '';
+    gardenLife(root, PLOTS);
+  },
   exits: [
     { dir: 'left', to: 'park' },
     { dir: 'right', to: 'square' },
@@ -301,13 +314,42 @@ const garden = {
     { id: 'moe', rect: [282, 580, 76, 46], surprise: moeSurprise },
     { id: 'moe2', rect: [752, 580, 76, 46], surprise: moeSurprise },
     { id: 'mailbox', rect: [322, 480, 110, 130], walkX: 300, do: tapMailbox },
-    { id: 'pod', rect: [590, 500, 120, 80], walkX: 600, say: 'biscuit_pod' },
-    { id: 'plots', rect: [436, 584, 300, 70], walkX: 520, say: 'biscuit_plots' },
-    { id: 'knothole', rect: [848, 570, 56, 56], walkX: 800, say: 'biscuit_knothole',
-      accepts: { shrinkingPotion: async (game) => { game.biscuit.react('tilt'); await game.say('biscuit_potion_oak'); } } },
+    { id: 'pod', rect: [596, 470, 110, 76], walkX: 600, say: 'biscuit_pod' },
+    { id: 'plots', rect: [436, 560, 300, 94], walkX: 520, async do(game) { await watchGarden(); refreshScene(); } },
+    { id: 'knothole', rect: [848, 570, 56, 56], walkX: 800,
+      async do(game) { if (hasItem('shrinkingPotion') || game.state.chest.includes('shrinkingPotion')) await shrinkIn(game); else await game.say('biscuit_knothole'); },
+      accepts: { shrinkingPotion: (game) => shrinkIn(game) } },
   ],
   next() { return flag('postcard1Read') ? null : 'mailbox'; },
+  async onEnter(game, from) {
+    if (from === 'rootTunnel') {
+      sparkles(stage.fx, game.biscuit.x, game.biscuit.y - 60, 10, 60);
+      game.biscuit.react('bounce');
+      await game.say('biscuit_big_again');
+    }
+    if (gardenGrew(game.state)) {
+      sparkles(stage.fx, 586, 600, 12, 160);
+      sfx('sparkle');
+      await game.say('biscuit_garden_grew');
+    }
+  },
 };
+
+/** One sip of the Shrinking Potion at the old oak: Biscuit shrinks and goes through the tiny door. */
+async function shrinkIn(game) {
+  const b = game.biscuit;
+  if (Math.abs(b.x - 800) > 10) await b.walkTo(800);
+  b.face(1);
+  sfx('bubble');
+  await game.say('biscuit_potion_sip');
+  sfx('zap');
+  if (b.rolly) b.rolly.style.opacity = 0;
+  const y = GROUND + 4;
+  await tween(900, (t) => { b.setPos(800 + 64 * t, y - 14 * t, SCALE * (1 - 0.86 * t)); });
+  sparkles(stage.fx, 866, 600, 10, 40);
+  await wait(300);
+  await gotoScene('rootTunnel', 'garden', 'down');
+}
 
 // =====================================================================
 //  Town Square
@@ -547,7 +589,7 @@ async function visitClover(game) {
     await game.say(['clover_hi_01', 'clover_hi_02']);
     setFlag('talkedClover');
   }
-  await game.say('clover_soon');
+  await seedShop(game);
 }
 async function applesSurprise(game, root) {
   const a = root.querySelector('#apples');
@@ -591,7 +633,7 @@ const market = {
 // =====================================================================
 const duck = (i) => `<g id="duck${i}"><g class="bob" style="animation-delay:-${i * 0.7}s;animation-duration:2.2s">
   <path d="M-22 0q-4-22 18-22q8-18 22-8q8 8 0 16q12 2 8 14z" fill="#fffaf0" ${st} stroke-width="3"/><path d="M18-22l14 3-12 5z" fill="#f6a52c" ${st} stroke-width="2"/><circle cx="12" cy="-24" r="2.400" fill="${O}"/></g></g>`;
-const DUCKS = [[420, 612], [500, 622], [580, 610]];
+const DUCKS = [[420, 592], [500, 602], [580, 590]];
 const parkArt = () => `
   <rect width="1024" height="768" fill="url(#skyDay)"/>
   ${sun(620, 70)}${cloud(80, 0.9, 100, 50)}${cloud(160, 0.6, 130, 5)}
@@ -615,8 +657,8 @@ const parkArt = () => `
     <path d="M650 414l-26 12v94l26-8z" fill="#7a5a3c" ${st}/><path d="M628 440q10 8 20 0M628 490q10-8 20 2" fill="none" stroke="#6dbb5a" stroke-width="7" stroke-linecap="round"/></g>
   <path d="M0 520q512-40 1024 0v248H0z" fill="#8fd16f"/>
   <!-- duck pond -->
-  <ellipse cx="500" cy="614" rx="150" ry="34" fill="#7cc8f2" stroke="#4a9fd0" stroke-width="5"/>
-  <path d="M396 606q14-6 28 0M560 620q14-6 28 0" stroke="#d6f1ff" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <ellipse cx="500" cy="594" rx="150" ry="28" fill="#7cc8f2" stroke="#4a9fd0" stroke-width="5"/>
+  <path d="M396 588q14-6 28 0M560 600q14-6 28 0" stroke="#d6f1ff" stroke-width="4" stroke-linecap="round" fill="none"/>
   ${DUCKS.map(([x, y], i) => `<g transform="translate(${x},${y})">${duck(i)}</g>`).join('')}
   <!-- swing set -->
   <path d="M240 600l30-170M380 600l-30-170M260 430h100" fill="none" stroke="#e2473b" stroke-width="10" stroke-linecap="round"/>
@@ -717,7 +759,7 @@ const park = {
   hotspots: [
     { id: 'swing', rect: [270, 430, 80, 140], surprise: swingSurprise },
     { id: 'squirrel', rect: [858, 340, 64, 60], surprise: squirrelSurprise },
-    { id: 'pond', rect: [360, 586, 280, 60], surprise: ducksFollow },
+    { id: 'pond', rect: [360, 564, 280, 56], surprise: ducksFollow },
     coinSpot('parkCoins', [40, 540, 170, 80], 176, 590),
   ],
   next() { return flag('coins_parkCoins') ? null : 'parkCoins'; },
@@ -745,7 +787,7 @@ const hilltopArt = () => `
     <g transform="translate(620,230)">${balloonEnvelope(130)}</g>
     <rect x="580" y="490" width="80" height="58" rx="8" fill="#a8713f" ${st} stroke-width="5"/><path d="M580 510h80M580 530h80M600 490v58M620 490v58M640 490v58" stroke="${O}" stroke-width="2.500"/>
   </g></g>
-  <path d="M700 550q30 10 46 50" fill="none" stroke="#c9a15a" stroke-width="5"/><path d="M736 596l14-14 10 20z" fill="#8a5a34" ${st} stroke-width="3"/>
+  <path d="M672 552q14 14 12 40" fill="none" stroke="#c9a15a" stroke-width="5"/><path d="M674 600l12-16 10 20z" fill="#8a5a34" ${st} stroke-width="3"/>
   <g id="slot-ollie"></g>
   <!-- kite tree -->
   <rect x="884" y="380" width="26" height="180" rx="6" fill="#8a5a34" ${st} stroke-width="4"/>

@@ -35121,9 +35121,9 @@
       "mtime": 1797499047701.2566
     },
     "tp_there_are": {
-      "fingerprint": "d5d0369723d621b5",
+      "fingerprint": "c69b2f16ab7f24f8",
       "status": "approved",
-      "chosen": 3,
+      "chosen": 4,
       "takes": [
         {
           "n": 1,
@@ -35189,19 +35189,40 @@
             ]
           ],
           "at": "2026-12-18T06:19:02.066Z"
+        },
+        {
+          "n": 4,
+          "file": "tp_there_are\\take-4.mp3",
+          "seed": 4270,
+          "failures": [],
+          "transcript": "There are",
+          "duration": 0.954,
+          "words": [
+            [
+              "There",
+              0,
+              0.32
+            ],
+            [
+              "are:",
+              0.4,
+              1.04
+            ]
+          ],
+          "at": "2026-12-19T21:34:40.321Z"
         }
       ],
       "text": "There are",
       "say": "There are:",
-      "speaker": "sandy",
+      "speaker": "biscuit",
       "kind": "phrase",
       "area": "coast",
-      "mtime": 1797574741691.0054
+      "mtime": 1797716080053.7173
     },
     "tp_wp_have": {
-      "fingerprint": "8f1e2db815bfe16d",
+      "fingerprint": "85816d50ae90bb88",
       "status": "approved",
-      "chosen": 3,
+      "chosen": 4,
       "takes": [
         {
           "n": 1,
@@ -35340,19 +35361,65 @@
             ]
           ],
           "at": "2026-12-18T06:19:33.985Z"
+        },
+        {
+          "n": 4,
+          "file": "tp_wp_have\\take-4.mp3",
+          "seed": 4270,
+          "failures": [],
+          "transcript": "Look, in my tide pool there are",
+          "duration": 2.416,
+          "words": [
+            [
+              "Look!",
+              0,
+              0.8
+            ],
+            [
+              "In",
+              0.88,
+              0.96
+            ],
+            [
+              "my",
+              1.08,
+              1.2
+            ],
+            [
+              "tide",
+              1.24,
+              1.52
+            ],
+            [
+              "pool",
+              1.6,
+              1.84
+            ],
+            [
+              "there",
+              1.96,
+              2.08
+            ],
+            [
+              "are...",
+              2.2,
+              2.88
+            ]
+          ],
+          "at": "2026-12-19T21:34:41.543Z"
         }
       ],
-      "text": "Look! In my tide pool there are",
+      "text": "Look! In the tide pool there are",
       "say": "Look! In my tide pool there are...",
-      "speaker": "sandy",
+      "speaker": "biscuit",
       "kind": "phrase",
       "area": "coast",
-      "mtime": 1797574773663.2708
+      "mtime": 1797716081263.635
     },
     "tp_there_is": {
-      "fingerprint": "c931b51ef2eb3112",
+      "fingerprint": "4fa128ae51dc0a94",
       "status": "approved",
-      "chosen": 3,
+      "chosen": 4,
       "takes": [
         {
           "n": 1,
@@ -35418,14 +35485,35 @@
             ]
           ],
           "at": "2026-12-18T06:19:13.088Z"
+        },
+        {
+          "n": 4,
+          "file": "tp_there_is\\take-4.mp3",
+          "seed": 4270,
+          "failures": [],
+          "transcript": "There is",
+          "duration": 0.839,
+          "words": [
+            [
+              "There",
+              0,
+              0.32
+            ],
+            [
+              "is:",
+              0.4,
+              0.88
+            ]
+          ],
+          "at": "2026-12-19T21:34:40.274Z"
         }
       ],
       "text": "There is",
       "say": "There is:",
-      "speaker": "sandy",
+      "speaker": "biscuit",
       "kind": "phrase",
       "area": "coast",
-      "mtime": 1797574752827.6006
+      "mtime": 1797716080041.7178
     },
     "tp_one_less": {
       "fingerprint": "6df9cbe09a422071",
@@ -35576,9 +35664,9 @@
       "mtime": 1797499051662.5564
     },
     "tp_wave_brings": {
-      "fingerprint": "0eb1869560c3e921",
+      "fingerprint": "547a7a9f3c51ba4e",
       "status": "approved",
-      "chosen": 2,
+      "chosen": 3,
       "takes": [
         {
           "n": 1,
@@ -35631,19 +35719,45 @@
             ]
           ],
           "at": "2026-12-18T06:19:55.516Z"
+        },
+        {
+          "n": 3,
+          "file": "tp_wave_brings\\take-3.mp3",
+          "seed": 4263,
+          "failures": [],
+          "transcript": "A wave brings",
+          "duration": 1.587,
+          "words": [
+            [
+              "A",
+              0,
+              0.116
+            ],
+            [
+              "wave",
+              0.276,
+              0.676
+            ],
+            [
+              "brings...",
+              0.756,
+              1.636
+            ]
+          ],
+          "at": "2026-12-19T21:34:41.657Z"
         }
       ],
       "text": "A wave brings",
       "say": "A wave brings...",
-      "speaker": "sandy",
+      "speaker": "biscuit",
       "kind": "phrase",
       "area": "coast",
-      "mtime": 1797574795220.2646
+      "mtime": 1797716081097.6445
     },
     "tp_more_now": {
-      "fingerprint": "3853f75c7b3e8a88",
+      "fingerprint": "ab8c2c7b65fb56e4",
       "status": "approved",
-      "chosen": 1,
+      "chosen": 2,
       "takes": [
         {
           "n": 1,
@@ -35685,19 +35799,60 @@
             ]
           ],
           "at": "2026-12-17T09:17:33.420Z"
+        },
+        {
+          "n": 2,
+          "file": "tp_more_now\\take-2.mp3",
+          "seed": 4256,
+          "failures": [],
+          "transcript": "More. How many are there now?",
+          "duration": 2.502,
+          "words": [
+            [
+              "more.",
+              0,
+              0.8
+            ],
+            [
+              "How",
+              1.04,
+              1.2
+            ],
+            [
+              "many",
+              1.28,
+              1.52
+            ],
+            [
+              "are",
+              1.6,
+              1.76
+            ],
+            [
+              "there",
+              1.88,
+              2
+            ],
+            [
+              "now?",
+              2.2,
+              2.56
+            ]
+          ],
+          "at": "2026-12-19T21:34:42.806Z"
         }
       ],
       "text": "more. How many are there now?",
       "say": "more. How many are there now?",
-      "speaker": "sandy",
+      "speaker": "biscuit",
       "kind": "phrase",
       "area": "coast",
-      "mtime": 1797499053087.175
+      "mtime": 1797716082490.2231
     },
     "tp_wave_takes": {
-      "fingerprint": "58833ff7a10e8737",
+      "fingerprint": "51df6bc549e4eea2",
       "status": "approved",
-      "chosen": 2,
+      "chosen": 3,
       "takes": [
         {
           "n": 1,
@@ -35750,19 +35905,45 @@
             ]
           ],
           "at": "2026-12-18T06:20:10.918Z"
+        },
+        {
+          "n": 3,
+          "file": "tp_wave_takes\\take-3.mp3",
+          "seed": 4263,
+          "failures": [],
+          "transcript": "A wave takes",
+          "duration": 1.43,
+          "words": [
+            [
+              "A",
+              0,
+              0.16
+            ],
+            [
+              "wave",
+              0.24,
+              0.64
+            ],
+            [
+              "takes...",
+              0.72,
+              1.68
+            ]
+          ],
+          "at": "2026-12-19T21:34:42.667Z"
         }
       ],
       "text": "A wave takes",
       "say": "A wave takes...",
-      "speaker": "sandy",
+      "speaker": "biscuit",
       "kind": "phrase",
       "area": "coast",
-      "mtime": 1797574810634.0188
+      "mtime": 1797716082378.2292
     },
     "tp_away_left": {
-      "fingerprint": "9c5a66a46b439c22",
+      "fingerprint": "5193eb51c125ad67",
       "status": "approved",
-      "chosen": 1,
+      "chosen": 2,
       "takes": [
         {
           "n": 1,
@@ -35799,14 +35980,50 @@
             ]
           ],
           "at": "2026-12-17T09:17:35.302Z"
+        },
+        {
+          "n": 2,
+          "file": "tp_away_left\\take-2.mp3",
+          "seed": 4256,
+          "failures": [],
+          "transcript": "Away. How many are left?",
+          "duration": 2.428,
+          "words": [
+            [
+              "away.",
+              0,
+              1.12
+            ],
+            [
+              "How",
+              1.2,
+              1.36
+            ],
+            [
+              "many",
+              1.44,
+              1.68
+            ],
+            [
+              "are",
+              1.76,
+              1.84
+            ],
+            [
+              "left?",
+              1.92,
+              2.56
+            ]
+          ],
+          "at": "2026-12-19T21:34:43.863Z"
         }
       ],
       "text": "away. How many are left?",
       "say": "away. How many are left?",
-      "speaker": "sandy",
+      "speaker": "biscuit",
       "kind": "phrase",
       "area": "coast",
-      "mtime": 1797499054814.0547
+      "mtime": 1797716083581.287
     },
     "tp_count_with_me": {
       "fingerprint": "113b85a6e7d9f848",
@@ -35853,9 +36070,9 @@
       "mtime": 1797499055212.987
     },
     "tp_start_at": {
-      "fingerprint": "f00e87bca2a5c257",
+      "fingerprint": "b28b63593c80453b",
       "status": "approved",
-      "chosen": 2,
+      "chosen": 4,
       "takes": [
         {
           "n": 1,
@@ -35898,14 +36115,58 @@
             ]
           ],
           "at": "2026-12-18T06:20:24.140Z"
+        },
+        {
+          "n": 3,
+          "file": "tp_start_at\\take-3.mp3",
+          "seed": 4263,
+          "failures": [
+            "loudness -20.7 LUFS, target -18"
+          ],
+          "transcript": "Start at",
+          "duration": 1.243,
+          "words": [
+            [
+              "Start",
+              0,
+              0.48
+            ],
+            [
+              "at...",
+              0.64,
+              1.36
+            ]
+          ],
+          "at": "2026-12-19T21:34:43.808Z"
+        },
+        {
+          "n": 4,
+          "file": "tp_start_at\\take-4.mp3",
+          "seed": 5270,
+          "failures": [],
+          "transcript": "Start at",
+          "duration": 1.366,
+          "words": [
+            [
+              "Start",
+              0,
+              0.48
+            ],
+            [
+              "at...",
+              0.64,
+              1.52
+            ]
+          ],
+          "at": "2026-12-19T21:34:44.786Z"
         }
       ],
       "text": "Start at",
       "say": "Start at...",
-      "speaker": "sandy",
+      "speaker": "biscuit",
       "kind": "phrase",
       "area": "coast",
-      "mtime": 1797574823848.1074
+      "mtime": 1797716084518.3877
     },
     "tp_last": {
       "fingerprint": "c9cf468048aa9d2c",
@@ -49275,6 +49536,5660 @@
       "kind": "word",
       "area": "shared",
       "mtime": 1797668515062.7952
+    },
+    "clover_shop": {
+      "fingerprint": "3d409230895a711b",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "clover_shop\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Tap a seed packet to hear what it grows",
+          "duration": 2.497,
+          "words": [
+            [
+              "Tap",
+              0,
+              0.24
+            ],
+            [
+              "a",
+              0.32,
+              0.4
+            ],
+            [
+              "seed",
+              0.48,
+              0.64
+            ],
+            [
+              "packet",
+              0.72,
+              1.12
+            ],
+            [
+              "to",
+              1.2,
+              1.28
+            ],
+            [
+              "hear",
+              1.36,
+              1.52
+            ],
+            [
+              "what",
+              1.6,
+              1.68
+            ],
+            [
+              "it",
+              1.72,
+              1.76
+            ],
+            [
+              "grows!",
+              1.84,
+              2.8
+            ]
+          ],
+          "at": "2026-12-19T21:34:45.245Z"
+        }
+      ],
+      "text": "Tap a seed packet to hear what it grows!",
+      "say": "Tap a seed packet to hear what it grows!",
+      "speaker": "clover",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716084966.0596
+    },
+    "clover_again": {
+      "fingerprint": "23a23ff34011d9d8",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "clover_again\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Hello again, Biscuit. How is your garden growing?",
+          "duration": 3.242,
+          "words": [
+            [
+              "Hello",
+              0,
+              0.329
+            ],
+            [
+              "again,",
+              0.409,
+              0.689
+            ],
+            [
+              "Biscuit!",
+              0.729,
+              1.289
+            ],
+            [
+              "How",
+              1.769,
+              1.849
+            ],
+            [
+              "is",
+              1.929,
+              2.009
+            ],
+            [
+              "your",
+              2.089,
+              2.169
+            ],
+            [
+              "garden",
+              2.249,
+              2.569
+            ],
+            [
+              "growing?",
+              2.649,
+              3.449
+            ]
+          ],
+          "at": "2026-12-19T21:34:46.247Z"
+        }
+      ],
+      "text": "Hello again, Biscuit! How is your garden growing?",
+      "say": "Hello again, Biscuit! How is your garden growing?",
+      "speaker": "clover",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716085974.3313
+    },
+    "clover_daisy": {
+      "fingerprint": "80a30ac36d7b4979",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "clover_daisy\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Daisies. Sweet and simple. Eight coins",
+          "duration": 3.93,
+          "words": [
+            [
+              "Daisies!",
+              0,
+              1.02
+            ],
+            [
+              "Sweet",
+              1.26,
+              1.66
+            ],
+            [
+              "and",
+              1.74,
+              1.9
+            ],
+            [
+              "simple.",
+              2.06,
+              2.54
+            ],
+            [
+              "Eight",
+              3.02,
+              3.18
+            ],
+            [
+              "coins.",
+              3.34,
+              4.14
+            ]
+          ],
+          "at": "2026-12-19T21:34:46.731Z"
+        }
+      ],
+      "text": "Daisies! Sweet and simple. Eight coins.",
+      "say": "Daisies! Sweet and simple. Eight coins.",
+      "speaker": "clover",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716086418.904
+    },
+    "clover_tulip": {
+      "fingerprint": "5598b104d151b836",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "clover_tulip\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "A bright red tulip. Eight coins",
+          "duration": 3.272,
+          "words": [
+            [
+              "A",
+              0,
+              0.14
+            ],
+            [
+              "bright",
+              0.3,
+              0.62
+            ],
+            [
+              "red",
+              0.7,
+              0.94
+            ],
+            [
+              "tulip.",
+              1.02,
+              1.94
+            ],
+            [
+              "Eight",
+              2.22,
+              2.46
+            ],
+            [
+              "coins.",
+              2.54,
+              3.5
+            ]
+          ],
+          "at": "2026-12-19T21:34:47.698Z"
+        }
+      ],
+      "text": "A bright red tulip. Eight coins.",
+      "say": "A bright red tulip. Eight coins.",
+      "speaker": "clover",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716087406.1736
+    },
+    "clover_sunflower": {
+      "fingerprint": "33222797c75e5fc9",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "clover_sunflower\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "A sunflower. It turns its face to follow you. Ten coins",
+          "duration": 4.977,
+          "words": [
+            [
+              "A",
+              0,
+              0.125
+            ],
+            [
+              "sunflower!",
+              0.285,
+              1.085
+            ],
+            [
+              "It",
+              1.485,
+              1.645
+            ],
+            [
+              "turns",
+              1.765,
+              1.965
+            ],
+            [
+              "its",
+              2.045,
+              2.125
+            ],
+            [
+              "face",
+              2.285,
+              2.525
+            ],
+            [
+              "to",
+              2.605,
+              2.685
+            ],
+            [
+              "follow",
+              2.765,
+              3.085
+            ],
+            [
+              "you.",
+              3.165,
+              3.485
+            ],
+            [
+              "Ten",
+              3.965,
+              4.205
+            ],
+            [
+              "coins.",
+              4.285,
+              5.165
+            ]
+          ],
+          "at": "2026-12-19T21:34:48.451Z"
+        }
+      ],
+      "text": "A sunflower! It turns its face to follow you. Ten coins.",
+      "say": "A sunflower! It turns its face to follow you. Ten coins.",
+      "speaker": "clover",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716088162.5642
+    },
+    "clover_bluebell": {
+      "fingerprint": "8ba08c0a03feb52b",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "clover_bluebell\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Bluebells, like little blue bells. Ten coins",
+          "duration": 4.026,
+          "words": [
+            [
+              "Bluebells,",
+              0,
+              1.04
+            ],
+            [
+              "like",
+              1.12,
+              1.36
+            ],
+            [
+              "little",
+              1.44,
+              1.68
+            ],
+            [
+              "blue",
+              1.76,
+              2
+            ],
+            [
+              "bells.",
+              2.08,
+              2.88
+            ],
+            [
+              "Ten",
+              3.12,
+              3.28
+            ],
+            [
+              "coins.",
+              3.44,
+              4.24
+            ]
+          ],
+          "at": "2026-12-19T21:34:49.305Z"
+        }
+      ],
+      "text": "Bluebells, like little blue bells. Ten coins.",
+      "say": "Bluebells, like little blue bells. Ten coins.",
+      "speaker": "clover",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716088996.2405
+    },
+    "clover_glowmushroom": {
+      "fingerprint": "0705aa3a8a1ac030",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "clover_glowmushroom\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "A glow mushroom. It glows softly. 12 coins",
+          "duration": 4.876,
+          "words": [
+            [
+              "A",
+              0,
+              0.125
+            ],
+            [
+              "glow",
+              0.205,
+              0.525
+            ],
+            [
+              "mushroom!",
+              0.605,
+              1.325
+            ],
+            [
+              "It",
+              1.805,
+              1.965
+            ],
+            [
+              "glows",
+              2.045,
+              2.365
+            ],
+            [
+              "softly.",
+              2.445,
+              3.085
+            ],
+            [
+              "Twelve",
+              3.725,
+              4.045
+            ],
+            [
+              "coins.",
+              4.205,
+              5.085
+            ]
+          ],
+          "at": "2026-12-19T21:34:50.192Z"
+        }
+      ],
+      "text": "A glow mushroom! It glows softly. Twelve coins.",
+      "say": "A glow mushroom! It glows softly. Twelve coins.",
+      "speaker": "clover",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716089878.5176
+    },
+    "clover_bubblebloom": {
+      "fingerprint": "8f12f867b512c473",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "clover_bubblebloom\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "A bubble bloom. It blows bubbles. 15 coins",
+          "duration": 4.562,
+          "words": [
+            [
+              "A",
+              0,
+              0.11
+            ],
+            [
+              "bubble",
+              0.27,
+              0.59
+            ],
+            [
+              "bloom!",
+              0.67,
+              1.23
+            ],
+            [
+              "It",
+              1.63,
+              1.71
+            ],
+            [
+              "blows",
+              1.79,
+              2.11
+            ],
+            [
+              "bubbles.",
+              2.19,
+              3.03
+            ],
+            [
+              "Fifteen",
+              3.31,
+              3.79
+            ],
+            [
+              "coins.",
+              3.95,
+              4.75
+            ]
+          ],
+          "at": "2026-12-19T21:34:51.407Z"
+        }
+      ],
+      "text": "A bubble bloom! It blows bubbles. Fifteen coins.",
+      "say": "A bubble bloom! It blows bubbles. Fifteen coins.",
+      "speaker": "clover",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716091118.0078
+    },
+    "clover_lanternflower": {
+      "fingerprint": "4b47dc58385a51eb",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "clover_lanternflower\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "A lantern flower. It lights up when fairies dance near it. 15 coins",
+          "duration": 6.001,
+          "words": [
+            [
+              "A",
+              0,
+              0.124
+            ],
+            [
+              "lantern",
+              0.204,
+              0.604
+            ],
+            [
+              "flower.",
+              0.684,
+              1.404
+            ],
+            [
+              "It",
+              1.644,
+              1.804
+            ],
+            [
+              "lights",
+              1.884,
+              2.124
+            ],
+            [
+              "up",
+              2.204,
+              2.364
+            ],
+            [
+              "when",
+              2.444,
+              2.524
+            ],
+            [
+              "fairies",
+              2.684,
+              3.084
+            ],
+            [
+              "dance",
+              3.164,
+              3.484
+            ],
+            [
+              "near",
+              3.604,
+              3.724
+            ],
+            [
+              "it.",
+              3.844,
+              4.284
+            ],
+            [
+              "Fifteen",
+              4.604,
+              5.164
+            ],
+            [
+              "coins.",
+              5.324,
+              6.204
+            ]
+          ],
+          "at": "2026-12-19T21:34:52.107Z"
+        }
+      ],
+      "text": "A lantern flower. It lights up when fairies dance near it. Fifteen coins.",
+      "say": "A lantern flower. It lights up when fairies dance near it. Fifteen coins.",
+      "speaker": "clover",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716091779.841
+    },
+    "clover_rainbowrose": {
+      "fingerprint": "c3d2550fdd76dcf8",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "clover_rainbowrose\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "A rainbow rose. Its petals change color. 20 coins",
+          "duration": 5.177,
+          "words": [
+            [
+              "A",
+              0,
+              0.108
+            ],
+            [
+              "rainbow",
+              0.268,
+              0.748
+            ],
+            [
+              "rose.",
+              0.908,
+              1.668
+            ],
+            [
+              "Its",
+              1.868,
+              2.028
+            ],
+            [
+              "petals",
+              2.108,
+              2.508
+            ],
+            [
+              "change",
+              2.588,
+              2.828
+            ],
+            [
+              "color!",
+              2.908,
+              3.468
+            ],
+            [
+              "Twenty",
+              4.028,
+              4.348
+            ],
+            [
+              "coins.",
+              4.428,
+              5.388
+            ]
+          ],
+          "at": "2026-12-19T21:34:54.078Z"
+        }
+      ],
+      "text": "A rainbow rose. Its petals change color! Twenty coins.",
+      "say": "A rainbow rose. Its petals change color! Twenty coins.",
+      "speaker": "clover",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716093753.7852
+    },
+    "clover_musicbellflower": {
+      "fingerprint": "7f252e022f5c6a2f",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "clover_musicbellflower\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "A music bellflower. Tap it and it plays a note. Twenty coins",
+          "duration": 5.287,
+          "words": [
+            [
+              "A",
+              0,
+              0.16
+            ],
+            [
+              "music",
+              0.24,
+              0.64
+            ],
+            [
+              "bellflower!",
+              0.72,
+              1.76
+            ],
+            [
+              "Tap",
+              2,
+              2.24
+            ],
+            [
+              "it,",
+              2.32,
+              2.56
+            ],
+            [
+              "and",
+              2.6,
+              2.64
+            ],
+            [
+              "it",
+              2.72,
+              2.8
+            ],
+            [
+              "plays",
+              2.92,
+              3.04
+            ],
+            [
+              "a",
+              3.12,
+              3.16
+            ],
+            [
+              "note.",
+              3.2,
+              3.88
+            ],
+            [
+              "Twenty",
+              4.16,
+              4.48
+            ],
+            [
+              "coins.",
+              4.56,
+              5.52
+            ]
+          ],
+          "at": "2026-12-19T21:34:54.402Z"
+        }
+      ],
+      "text": "A music bellflower! Tap it, and it plays a note. Twenty coins.",
+      "say": "A music bellflower! Tap it, and it plays a note. Twenty coins.",
+      "speaker": "clover",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716094070.1204
+    },
+    "clover_sold": {
+      "fingerprint": "b896a2fb9e582b0b",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "clover_sold\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Here you go. Plant it in your garden and water it once",
+          "duration": 3.724,
+          "words": [
+            [
+              "Here",
+              0,
+              0.24
+            ],
+            [
+              "you",
+              0.28,
+              0.32
+            ],
+            [
+              "go!",
+              0.4,
+              0.72
+            ],
+            [
+              "Plant",
+              1.12,
+              1.44
+            ],
+            [
+              "it",
+              1.48,
+              1.52
+            ],
+            [
+              "in",
+              1.56,
+              1.6
+            ],
+            [
+              "your",
+              1.68,
+              1.76
+            ],
+            [
+              "garden,",
+              1.84,
+              2.4
+            ],
+            [
+              "and",
+              2.48,
+              2.56
+            ],
+            [
+              "water",
+              2.64,
+              2.88
+            ],
+            [
+              "it",
+              2.96,
+              3.12
+            ],
+            [
+              "once.",
+              3.2,
+              3.92
+            ]
+          ],
+          "at": "2026-12-19T21:34:55.920Z"
+        }
+      ],
+      "text": "Here you go! Plant it in your garden, and water it once.",
+      "say": "Here you go! Plant it in your garden, and water it once.",
+      "speaker": "clover",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716095617.6685
+    },
+    "clover_starlily": {
+      "fingerprint": "a3428aecc5e0abe5",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "clover_starlily\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "A star lily. It sparkles like the night sky. 25 coins",
+          "duration": 5.64,
+          "words": [
+            [
+              "A",
+              0,
+              0.122
+            ],
+            [
+              "star",
+              0.282,
+              0.602
+            ],
+            [
+              "lily!",
+              0.682,
+              1.402
+            ],
+            [
+              "It",
+              1.642,
+              1.802
+            ],
+            [
+              "sparkles",
+              1.882,
+              2.442
+            ],
+            [
+              "like",
+              2.522,
+              2.602
+            ],
+            [
+              "the",
+              2.682,
+              2.762
+            ],
+            [
+              "night",
+              2.842,
+              3.082
+            ],
+            [
+              "sky.",
+              3.162,
+              3.722
+            ],
+            [
+              "Twenty-five",
+              4.282,
+              4.842
+            ],
+            [
+              "coins.",
+              5.002,
+              5.882
+            ]
+          ],
+          "at": "2026-12-19T21:34:56.130Z"
+        }
+      ],
+      "text": "A star lily! It sparkles like the night sky. Twenty-five coins.",
+      "say": "A star lily! It sparkles like the night sky. Twenty-five coins.",
+      "speaker": "clover",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716095776.6614
+    },
+    "clover_need_more": {
+      "fingerprint": "008cb38a59958db3",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "clover_need_more\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "You need this many more coins. Play games to earn them",
+          "duration": 3.739,
+          "words": [
+            [
+              "You",
+              0,
+              0.16
+            ],
+            [
+              "need",
+              0.24,
+              0.48
+            ],
+            [
+              "this",
+              0.56,
+              0.8
+            ],
+            [
+              "many",
+              0.88,
+              1.04
+            ],
+            [
+              "more",
+              1.12,
+              1.28
+            ],
+            [
+              "coins.",
+              1.36,
+              2.08
+            ],
+            [
+              "Play",
+              2.24,
+              2.48
+            ],
+            [
+              "games",
+              2.56,
+              2.88
+            ],
+            [
+              "to",
+              2.96,
+              3.04
+            ],
+            [
+              "earn",
+              3.12,
+              3.28
+            ],
+            [
+              "them!",
+              3.36,
+              3.92
+            ]
+          ],
+          "at": "2026-12-19T21:34:57.557Z"
+        }
+      ],
+      "text": "You need this many more coins. Play games to earn them!",
+      "say": "You need this many more coins. Play games to earn them!",
+      "speaker": "clover",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716097227.88
+    },
+    "clover_bag_full": {
+      "fingerprint": "4c5de5dd739d25ea",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "clover_bag_full\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "You have a seed for every flower bed already. Plant those first",
+          "duration": 4.247,
+          "words": [
+            [
+              "You",
+              0,
+              0.16
+            ],
+            [
+              "have",
+              0.24,
+              0.32
+            ],
+            [
+              "a",
+              0.4,
+              0.48
+            ],
+            [
+              "seed",
+              0.56,
+              0.8
+            ],
+            [
+              "for",
+              0.92,
+              1.04
+            ],
+            [
+              "every",
+              1.12,
+              1.36
+            ],
+            [
+              "flower",
+              1.44,
+              1.76
+            ],
+            [
+              "bed",
+              1.84,
+              2
+            ],
+            [
+              "already!",
+              2.28,
+              2.64
+            ],
+            [
+              "Plant",
+              3.12,
+              3.36
+            ],
+            [
+              "those",
+              3.48,
+              3.6
+            ],
+            [
+              "first.",
+              3.68,
+              4.48
+            ]
+          ],
+          "at": "2026-12-19T21:34:57.808Z"
+        }
+      ],
+      "text": "You have a seed for every flower bed already! Plant those first.",
+      "say": "You have a seed for every flower bed already! Plant those first.",
+      "speaker": "clover",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716097496.155
+    },
+    "biscuit_garden_plant": {
+      "fingerprint": "fd97ab53177b1ef8",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "biscuit_garden_plant\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Drag a seed packet onto a flower bed",
+          "duration": 2.652,
+          "words": [
+            [
+              "Drag",
+              0,
+              0.4
+            ],
+            [
+              "a",
+              0.44,
+              0.48
+            ],
+            [
+              "seed",
+              0.56,
+              0.8
+            ],
+            [
+              "packet",
+              0.88,
+              1.28
+            ],
+            [
+              "onto",
+              1.36,
+              1.6
+            ],
+            [
+              "a",
+              1.68,
+              1.76
+            ],
+            [
+              "flower",
+              1.84,
+              2.16
+            ],
+            [
+              "bed!",
+              2.24,
+              2.88
+            ]
+          ],
+          "at": "2026-12-19T21:34:59.169Z"
+        }
+      ],
+      "text": "Drag a seed packet onto a flower bed!",
+      "say": "Drag a seed packet onto a flower bed!",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716098824.5713
+    },
+    "biscuit_garden_noseeds": {
+      "fingerprint": "b108293cae9c151f",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "biscuit_garden_noseeds\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Our flower beds are empty. Clover sells seeds on Market Lane",
+          "duration": 4.561,
+          "words": [
+            [
+              "Our",
+              0,
+              0.195
+            ],
+            [
+              "flower",
+              0.275,
+              0.595
+            ],
+            [
+              "beds",
+              0.675,
+              0.915
+            ],
+            [
+              "are",
+              0.995,
+              1.075
+            ],
+            [
+              "empty.",
+              1.155,
+              1.995
+            ],
+            [
+              "Clover",
+              2.275,
+              2.675
+            ],
+            [
+              "sells",
+              2.755,
+              3.075
+            ],
+            [
+              "seeds",
+              3.155,
+              3.475
+            ],
+            [
+              "on",
+              3.555,
+              3.635
+            ],
+            [
+              "Market",
+              3.795,
+              3.955
+            ],
+            [
+              "Lane!",
+              4.035,
+              4.755
+            ]
+          ],
+          "at": "2026-12-19T21:34:59.343Z"
+        }
+      ],
+      "text": "Our flower beds are empty. Clover sells seeds on Market Lane!",
+      "say": "Our flower beds are empty. Clover sells seeds on Market Lane!",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716099003.562
+    },
+    "biscuit_garden_water": {
+      "fingerprint": "a01b85a71ea8cb19",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "biscuit_garden_water\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Now tap the watering can",
+          "duration": 1.724,
+          "words": [
+            [
+              "Now",
+              0,
+              0.24
+            ],
+            [
+              "tap",
+              0.32,
+              0.56
+            ],
+            [
+              "the",
+              0.64,
+              0.72
+            ],
+            [
+              "watering",
+              0.8,
+              1.2
+            ],
+            [
+              "can!",
+              1.28,
+              1.92
+            ]
+          ],
+          "at": "2026-12-19T21:35:00.377Z"
+        }
+      ],
+      "text": "Now tap the watering can!",
+      "say": "Now tap the watering can!",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716100125.193
+    },
+    "biscuit_garden_watered": {
+      "fingerprint": "a7e9920266086e90",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "biscuit_garden_watered\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Every puzzle we finish will help it grow",
+          "duration": 2.711,
+          "words": [
+            [
+              "Every",
+              0,
+              0.361
+            ],
+            [
+              "puzzle",
+              0.441,
+              0.761
+            ],
+            [
+              "we",
+              0.881,
+              1.001
+            ],
+            [
+              "finish",
+              1.241,
+              1.481
+            ],
+            [
+              "will",
+              1.601,
+              1.721
+            ],
+            [
+              "help",
+              1.801,
+              1.881
+            ],
+            [
+              "it",
+              1.961,
+              2.121
+            ],
+            [
+              "grow!",
+              2.361,
+              2.921
+            ]
+          ],
+          "at": "2026-12-19T21:35:00.670Z"
+        }
+      ],
+      "text": "Every puzzle we finish will help it grow!",
+      "say": "Every puzzle we finish will help it grow!",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716100365.6216
+    },
+    "biscuit_garden_grow": {
+      "fingerprint": "acae67a6e57b2f91",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "biscuit_garden_grow\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "It is still growing. Let us go and play a puzzle",
+          "duration": 3.491,
+          "words": [
+            [
+              "It",
+              0,
+              0.16
+            ],
+            [
+              "is",
+              0.24,
+              0.32
+            ],
+            [
+              "still",
+              0.4,
+              0.72
+            ],
+            [
+              "growing.",
+              0.8,
+              1.68
+            ],
+            [
+              "Let",
+              1.92,
+              2
+            ],
+            [
+              "us",
+              2.08,
+              2.16
+            ],
+            [
+              "go",
+              2.24,
+              2.32
+            ],
+            [
+              "and",
+              2.4,
+              2.48
+            ],
+            [
+              "play",
+              2.56,
+              2.64
+            ],
+            [
+              "a",
+              2.72,
+              2.8
+            ],
+            [
+              "puzzle!",
+              2.88,
+              3.76
+            ]
+          ],
+          "at": "2026-12-19T21:35:01.958Z"
+        }
+      ],
+      "text": "It is still growing. Let us go and play a puzzle!",
+      "say": "It is still growing. Let us go and play a puzzle!",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716101642.904
+    },
+    "biscuit_garden_look": {
+      "fingerprint": "47945f972314adc3",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "biscuit_garden_look\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Look at our flowers. Tap one and the fairies will come",
+          "duration": 3.921,
+          "words": [
+            [
+              "Look",
+              0,
+              0.24
+            ],
+            [
+              "at",
+              0.28,
+              0.32
+            ],
+            [
+              "our",
+              0.4,
+              0.56
+            ],
+            [
+              "flowers!",
+              0.64,
+              1.36
+            ],
+            [
+              "Tap",
+              1.68,
+              2
+            ],
+            [
+              "one,",
+              2.08,
+              2.48
+            ],
+            [
+              "and",
+              2.52,
+              2.56
+            ],
+            [
+              "the",
+              2.64,
+              2.72
+            ],
+            [
+              "fairies",
+              2.8,
+              3.2
+            ],
+            [
+              "will",
+              3.28,
+              3.44
+            ],
+            [
+              "come.",
+              3.52,
+              4.16
+            ]
+          ],
+          "at": "2026-12-19T21:35:02.318Z"
+        }
+      ],
+      "text": "Look at our flowers! Tap one, and the fairies will come.",
+      "say": "Look at our flowers! Tap one, and the fairies will come.",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716101996.329
+    },
+    "biscuit_garden_move": {
+      "fingerprint": "9911bcb5b7b16044",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "biscuit_garden_move\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "You can drag a plant to a new spot too",
+          "duration": 2.608,
+          "words": [
+            [
+              "You",
+              0,
+              0.113
+            ],
+            [
+              "can",
+              0.193,
+              0.353
+            ],
+            [
+              "drag",
+              0.513,
+              0.673
+            ],
+            [
+              "a",
+              0.753,
+              0.833
+            ],
+            [
+              "plant",
+              0.993,
+              1.153
+            ],
+            [
+              "to",
+              1.233,
+              1.313
+            ],
+            [
+              "a",
+              1.353,
+              1.393
+            ],
+            [
+              "new",
+              1.473,
+              1.633
+            ],
+            [
+              "spot,",
+              1.713,
+              2.113
+            ],
+            [
+              "too.",
+              2.313,
+              2.753
+            ]
+          ],
+          "at": "2026-12-19T21:35:03.299Z"
+        }
+      ],
+      "text": "You can drag a plant to a new spot, too.",
+      "say": "You can drag a plant to a new spot, too.",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716102997.4492
+    },
+    "biscuit_garden_fairy": {
+      "fingerprint": "5c47bb8ba4964812",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "biscuit_garden_fairy\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "A fairy. She came out to play in our flowers",
+          "duration": 3.44,
+          "words": [
+            [
+              "A",
+              0,
+              0.16
+            ],
+            [
+              "fairy!",
+              0.32,
+              0.96
+            ],
+            [
+              "She",
+              1.28,
+              1.44
+            ],
+            [
+              "came",
+              1.52,
+              1.76
+            ],
+            [
+              "out",
+              1.84,
+              1.92
+            ],
+            [
+              "to",
+              1.96,
+              2
+            ],
+            [
+              "play",
+              2.08,
+              2.24
+            ],
+            [
+              "in",
+              2.32,
+              2.4
+            ],
+            [
+              "our",
+              2.48,
+              2.56
+            ],
+            [
+              "flowers!",
+              2.64,
+              3.6
+            ]
+          ],
+          "at": "2026-12-19T21:35:03.849Z"
+        }
+      ],
+      "text": "A fairy! She came out to play in our flowers!",
+      "say": "A fairy! She came out to play in our flowers!",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716103493.6765
+    },
+    "biscuit_garden_grew": {
+      "fingerprint": "5bc9ee84b8152f73",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "biscuit_garden_grew\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Our garden grew",
+          "duration": 1.619,
+          "words": [
+            [
+              "Our",
+              0,
+              0.281
+            ],
+            [
+              "garden",
+              0.361,
+              0.761
+            ],
+            [
+              "grew!",
+              0.921,
+              1.881
+            ]
+          ],
+          "at": "2026-12-19T21:35:04.312Z"
+        }
+      ],
+      "text": "Our garden grew!",
+      "say": "Our garden grew!",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716104052.222
+    },
+    "zibby_hint_seeds": {
+      "fingerprint": "f59b92575e6974ff",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "zibby_hint_seeds\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Zippy wants flowers in our garden. Clover sells seeds on Market Lane",
+          "duration": 4.971,
+          "words": [
+            [
+              "Zibby",
+              0,
+              0.44
+            ],
+            [
+              "wants",
+              0.48,
+              0.72
+            ],
+            [
+              "flowers",
+              0.8,
+              1.28
+            ],
+            [
+              "in",
+              1.36,
+              1.4
+            ],
+            [
+              "our",
+              1.44,
+              1.6
+            ],
+            [
+              "garden!",
+              1.68,
+              2.24
+            ],
+            [
+              "Clover",
+              2.72,
+              3.12
+            ],
+            [
+              "sells",
+              3.2,
+              3.52
+            ],
+            [
+              "seeds",
+              3.6,
+              3.92
+            ],
+            [
+              "on",
+              4,
+              4.08
+            ],
+            [
+              "Market",
+              4.28,
+              4.48
+            ],
+            [
+              "Lane.",
+              4.56,
+              5.2
+            ]
+          ],
+          "at": "2026-12-19T21:35:05.678Z"
+        }
+      ],
+      "text": "Zibby wants flowers in our garden! Clover sells seeds on Market Lane.",
+      "say": "Zibby wants flowers in our garden! Clover sells seeds on Market Lane.",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716105346.25
+    },
+    "zibby_hint_plant": {
+      "fingerprint": "4ff45803649ddb36",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "zibby_hint_plant\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Zibby wants us to plant our seeds. Tap the flower beds in our garden",
+          "duration": 4.663,
+          "words": [
+            [
+              "Zibby",
+              0,
+              0.4
+            ],
+            [
+              "wants",
+              0.48,
+              0.72
+            ],
+            [
+              "us",
+              0.8,
+              0.88
+            ],
+            [
+              "to",
+              0.96,
+              1.04
+            ],
+            [
+              "plant",
+              1.2,
+              1.36
+            ],
+            [
+              "our",
+              1.48,
+              1.6
+            ],
+            [
+              "seeds!",
+              1.68,
+              2.56
+            ],
+            [
+              "Tap",
+              2.72,
+              2.88
+            ],
+            [
+              "the",
+              2.96,
+              3.04
+            ],
+            [
+              "flower",
+              3.2,
+              3.36
+            ],
+            [
+              "beds",
+              3.44,
+              3.76
+            ],
+            [
+              "in",
+              3.8,
+              3.84
+            ],
+            [
+              "our",
+              3.92,
+              4
+            ],
+            [
+              "garden.",
+              4.08,
+              4.88
+            ]
+          ],
+          "at": "2026-12-19T21:35:06.427Z"
+        }
+      ],
+      "text": "Zibby wants us to plant our seeds! Tap the flower beds in our garden.",
+      "say": "Zibby wants us to plant our seeds! Tap the flower beds in our garden.",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716106078.7324
+    },
+    "zibby_hint_fairydoor": {
+      "fingerprint": "cddac48a6a4f0a6c",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "zibby_hint_fairydoor\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Zibby is pointing at the tiny door in the old oak. Our potion could make us small",
+          "duration": 5.639,
+          "words": [
+            [
+              "Zibby",
+              0,
+              0.465
+            ],
+            [
+              "is",
+              0.545,
+              0.625
+            ],
+            [
+              "pointing",
+              0.785,
+              1.025
+            ],
+            [
+              "at",
+              1.105,
+              1.185
+            ],
+            [
+              "the",
+              1.265,
+              1.345
+            ],
+            [
+              "tiny",
+              1.545,
+              1.745
+            ],
+            [
+              "door",
+              1.905,
+              2.145
+            ],
+            [
+              "in",
+              2.185,
+              2.225
+            ],
+            [
+              "the",
+              2.305,
+              2.385
+            ],
+            [
+              "old",
+              2.465,
+              2.705
+            ],
+            [
+              "oak.",
+              2.785,
+              3.585
+            ],
+            [
+              "Our",
+              3.665,
+              3.825
+            ],
+            [
+              "potion",
+              3.905,
+              4.385
+            ],
+            [
+              "could",
+              4.465,
+              4.545
+            ],
+            [
+              "make",
+              4.625,
+              4.785
+            ],
+            [
+              "us",
+              4.865,
+              4.945
+            ],
+            [
+              "small!",
+              5.225,
+              5.905
+            ]
+          ],
+          "at": "2026-12-19T21:35:07.937Z"
+        }
+      ],
+      "text": "Zibby is pointing at the tiny door in the old oak. Our potion could make us small!",
+      "say": "Zibby is pointing at the tiny door in the old oak. Our potion could make us small!",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716107606.576
+    },
+    "zibby_hint_flowers": {
+      "fingerprint": "11388a17e0cc850c",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "zibby_hint_flowers\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Zibby says the fairies want five blooming flowers. Puzzles make them grow",
+          "duration": 5.475,
+          "words": [
+            [
+              "Zibby",
+              0,
+              0.4
+            ],
+            [
+              "says",
+              0.48,
+              0.72
+            ],
+            [
+              "the",
+              0.8,
+              0.96
+            ],
+            [
+              "fairies",
+              1.12,
+              1.44
+            ],
+            [
+              "want",
+              1.52,
+              1.76
+            ],
+            [
+              "five",
+              1.92,
+              2.24
+            ],
+            [
+              "blooming",
+              2.32,
+              2.72
+            ],
+            [
+              "flowers.",
+              2.8,
+              3.44
+            ],
+            [
+              "Puzzles",
+              3.84,
+              4.32
+            ],
+            [
+              "make",
+              4.4,
+              4.56
+            ],
+            [
+              "them",
+              4.64,
+              4.72
+            ],
+            [
+              "grow!",
+              4.88,
+              5.68
+            ]
+          ],
+          "at": "2026-12-19T21:35:08.376Z"
+        }
+      ],
+      "text": "Zibby says the fairies want five blooming flowers. Puzzles make them grow!",
+      "say": "Zibby says the fairies want five blooming flowers. Puzzles make them grow!",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716108055.3728
+    },
+    "biscuit_potion_sip": {
+      "fingerprint": "0952a01ca4ecb701",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "biscuit_potion_sip\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Just one little sip",
+          "duration": 1.885,
+          "words": [
+            [
+              "Just",
+              0,
+              0.307
+            ],
+            [
+              "one",
+              0.547,
+              0.787
+            ],
+            [
+              "little",
+              0.947,
+              1.187
+            ],
+            [
+              "sip...",
+              1.347,
+              2.067
+            ]
+          ],
+          "at": "2026-12-19T21:35:09.049Z"
+        }
+      ],
+      "text": "Just one little sip...",
+      "say": "Just one little sip...",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716108783.268
+    },
+    "biscuit_tiny": {
+      "fingerprint": "0f0ce0e0cfb2563f",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "biscuit_tiny\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Whoa. I am teeny tiny. Now I fit through the little door",
+          "duration": 5.279,
+          "words": [
+            [
+              "Whoa!",
+              0,
+              0.769
+            ],
+            [
+              "I",
+              1.169,
+              1.329
+            ],
+            [
+              "am",
+              1.409,
+              1.489
+            ],
+            [
+              "teeny",
+              1.729,
+              2.129
+            ],
+            [
+              "tiny!",
+              2.289,
+              2.929
+            ],
+            [
+              "Now",
+              3.409,
+              3.649
+            ],
+            [
+              "I",
+              3.689,
+              3.729
+            ],
+            [
+              "fit",
+              3.889,
+              4.049
+            ],
+            [
+              "through",
+              4.129,
+              4.209
+            ],
+            [
+              "the",
+              4.289,
+              4.369
+            ],
+            [
+              "little",
+              4.489,
+              4.609
+            ],
+            [
+              "door.",
+              4.689,
+              5.489
+            ]
+          ],
+          "at": "2026-12-19T21:35:10.365Z"
+        }
+      ],
+      "text": "Whoa! I am teeny tiny! Now I fit through the little door.",
+      "say": "Whoa! I am teeny tiny! Now I fit through the little door.",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716109998.2458
+    },
+    "biscuit_big_again": {
+      "fingerprint": "d96daffce3d5d45e",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "biscuit_big_again\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Pop! I am back to my own size",
+          "duration": 2.735,
+          "words": [
+            [
+              "Pop!",
+              0,
+              0.8
+            ],
+            [
+              "I",
+              0.88,
+              0.96
+            ],
+            [
+              "am",
+              1.08,
+              1.2
+            ],
+            [
+              "back",
+              1.32,
+              1.44
+            ],
+            [
+              "to",
+              1.48,
+              1.52
+            ],
+            [
+              "my",
+              1.6,
+              1.76
+            ],
+            [
+              "own",
+              1.88,
+              2
+            ],
+            [
+              "size.",
+              2.32,
+              2.88
+            ]
+          ],
+          "at": "2026-12-19T21:35:10.452Z"
+        }
+      ],
+      "text": "Pop! I am back to my own size.",
+      "say": "Pop! I am back to my own size.",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716110117.239
+    },
+    "biscuit_roots": {
+      "fingerprint": "96f80a9a4847351b",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "biscuit_roots\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "The roots glow when I touch them",
+          "duration": 2.368,
+          "words": [
+            [
+              "The",
+              0,
+              0.16
+            ],
+            [
+              "roots",
+              0.24,
+              0.56
+            ],
+            [
+              "glow",
+              0.64,
+              1.12
+            ],
+            [
+              "when",
+              1.2,
+              1.28
+            ],
+            [
+              "I",
+              1.36,
+              1.44
+            ],
+            [
+              "touch",
+              1.52,
+              1.84
+            ],
+            [
+              "them!",
+              1.92,
+              2.56
+            ]
+          ],
+          "at": "2026-12-19T21:35:11.797Z"
+        }
+      ],
+      "text": "The roots glow when I touch them!",
+      "say": "The roots glow when I touch them!",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716111500.4983
+    },
+    "biscuit_tunnel_arrive": {
+      "fingerprint": "a2e432744d68e1bb",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "biscuit_tunnel_arrive\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Everything is giant. These roots are as big as trees",
+          "duration": 4.491,
+          "words": [
+            [
+              "Everything",
+              0,
+              0.684
+            ],
+            [
+              "is",
+              0.804,
+              0.924
+            ],
+            [
+              "giant!",
+              1.004,
+              2.124
+            ],
+            [
+              "These",
+              2.284,
+              2.444
+            ],
+            [
+              "roots",
+              2.604,
+              2.924
+            ],
+            [
+              "are",
+              3.004,
+              3.084
+            ],
+            [
+              "as",
+              3.204,
+              3.324
+            ],
+            [
+              "big",
+              3.404,
+              3.484
+            ],
+            [
+              "as",
+              3.604,
+              3.724
+            ],
+            [
+              "trees.",
+              4.044,
+              4.684
+            ]
+          ],
+          "at": "2026-12-19T21:35:12.015Z"
+        }
+      ],
+      "text": "Everything is giant! These roots are as big as trees.",
+      "say": "Everything is giant! These roots are as big as trees.",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716111681.4358
+    },
+    "biscuit_lanterns": {
+      "fingerprint": "ad77f382f0402c72",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "biscuit_lanterns\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Fairy lanterns. They're just my size now",
+          "duration": 3.364,
+          "words": [
+            [
+              "Fairy",
+              0,
+              0.378
+            ],
+            [
+              "lanterns!",
+              0.538,
+              1.378
+            ],
+            [
+              "They",
+              1.578,
+              1.658
+            ],
+            [
+              "are",
+              1.778,
+              1.898
+            ],
+            [
+              "just",
+              1.978,
+              2.218
+            ],
+            [
+              "my",
+              2.338,
+              2.458
+            ],
+            [
+              "size",
+              2.658,
+              2.858
+            ],
+            [
+              "now.",
+              3.058,
+              3.578
+            ]
+          ],
+          "at": "2026-12-19T21:35:13.242Z"
+        }
+      ],
+      "text": "Fairy lanterns! They are just my size now.",
+      "say": "Fairy lanterns! They are just my size now.",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716112876.7117
+    },
+    "biscuit_hi_thistle": {
+      "fingerprint": "dfa1129a31bf5534",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "biscuit_hi_thistle\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Hi, I'm Biscuit. I live in the house by the big oak tree",
+          "duration": 4.35,
+          "words": [
+            [
+              "Hi!",
+              0,
+              0.72
+            ],
+            [
+              "I'm",
+              0.76,
+              0.88
+            ],
+            [
+              "Biscuit.",
+              0.96,
+              1.92
+            ],
+            [
+              "I",
+              2,
+              2.08
+            ],
+            [
+              "live",
+              2.16,
+              2.32
+            ],
+            [
+              "in",
+              2.36,
+              2.4
+            ],
+            [
+              "the",
+              2.44,
+              2.48
+            ],
+            [
+              "house",
+              2.56,
+              2.88
+            ],
+            [
+              "by",
+              2.96,
+              3.04
+            ],
+            [
+              "the",
+              3.08,
+              3.12
+            ],
+            [
+              "big",
+              3.28,
+              3.52
+            ],
+            [
+              "oak",
+              3.6,
+              3.84
+            ],
+            [
+              "tree!",
+              3.92,
+              4.56
+            ]
+          ],
+          "at": "2026-12-19T21:35:14.959Z"
+        }
+      ],
+      "text": "Hi! I'm Biscuit. I live in the house by the big oak tree!",
+      "say": "Hi! I'm Biscuit. I live in the house by the big oak tree!",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716114620.835
+    },
+    "biscuit_got_cone": {
+      "fingerprint": "5579f5aed59c1043",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "biscuit_got_cone\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "A rocket nose cone. Our rocket needs one. Thank you, Queen Thistle",
+          "duration": 4.996,
+          "words": [
+            [
+              "A",
+              0,
+              0.16
+            ],
+            [
+              "rocket",
+              0.24,
+              0.64
+            ],
+            [
+              "nose",
+              0.72,
+              0.96
+            ],
+            [
+              "cone!",
+              1.04,
+              1.76
+            ],
+            [
+              "Our",
+              1.84,
+              1.92
+            ],
+            [
+              "rocket",
+              2,
+              2.32
+            ],
+            [
+              "needs",
+              2.4,
+              2.72
+            ],
+            [
+              "one.",
+              2.8,
+              3.44
+            ],
+            [
+              "Thank",
+              3.52,
+              3.84
+            ],
+            [
+              "you,",
+              3.92,
+              4.08
+            ],
+            [
+              "Queen",
+              4.2,
+              4.32
+            ],
+            [
+              "Thistle!",
+              4.4,
+              5.28
+            ]
+          ],
+          "at": "2026-12-19T21:35:17.110Z"
+        }
+      ],
+      "text": "A rocket nose cone! Our rocket needs one. Thank you, Queen Thistle!",
+      "say": "A rocket nose cone! Our rocket needs one. Thank you, Queen Thistle!",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716116685.1504
+    },
+    "biscuit_beetle": {
+      "fingerprint": "41dc598a891e9225",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "biscuit_beetle\\take-1.mp3",
+          "seed": 4242,
+          "failures": [
+            "heard \"Hello, Mr. Beetle. He is as big as a pony\""
+          ],
+          "transcript": "Hello, Mr. Beetle. He is as big as a pony",
+          "duration": 3.892,
+          "words": [
+            [
+              "Hello,",
+              0,
+              0.48
+            ],
+            [
+              "Mister",
+              0.52,
+              0.8
+            ],
+            [
+              "Beetle!",
+              0.88,
+              1.52
+            ],
+            [
+              "He",
+              1.76,
+              1.92
+            ],
+            [
+              "is",
+              2,
+              2.16
+            ],
+            [
+              "as",
+              2.24,
+              2.32
+            ],
+            [
+              "big",
+              2.56,
+              2.72
+            ],
+            [
+              "as",
+              2.8,
+              2.88
+            ],
+            [
+              "a",
+              2.92,
+              2.96
+            ],
+            [
+              "pony!",
+              3.12,
+              4.16
+            ]
+          ],
+          "at": "2026-12-19T21:35:13.781Z"
+        },
+        {
+          "n": 2,
+          "file": "biscuit_beetle\\take-2.mp3",
+          "seed": 5242,
+          "failures": [
+            "heard \"Hello, Mr. Beetle. He's as big as a pony\""
+          ],
+          "transcript": "Hello, Mr. Beetle. He's as big as a pony",
+          "duration": 3.832,
+          "words": [
+            [
+              "Hello,",
+              0,
+              0.48
+            ],
+            [
+              "Mister",
+              0.52,
+              0.72
+            ],
+            [
+              "Beetle!",
+              0.88,
+              1.28
+            ],
+            [
+              "He",
+              1.76,
+              1.92
+            ],
+            [
+              "is",
+              2,
+              2.08
+            ],
+            [
+              "as",
+              2.16,
+              2.24
+            ],
+            [
+              "big",
+              2.48,
+              2.72
+            ],
+            [
+              "as",
+              2.8,
+              2.88
+            ],
+            [
+              "a",
+              2.96,
+              3.04
+            ],
+            [
+              "pony!",
+              3.12,
+              4.08
+            ]
+          ],
+          "at": "2026-12-19T21:35:15.358Z"
+        },
+        {
+          "n": 3,
+          "file": "biscuit_beetle\\take-3.mp3",
+          "seed": 6242,
+          "failures": [
+            "heard \"Hello, Mr. Beetle. He is as big as a pony\""
+          ],
+          "transcript": "Hello, Mr. Beetle. He is as big as a pony",
+          "duration": 3.877,
+          "words": [
+            [
+              "Hello,",
+              0,
+              0.44
+            ],
+            [
+              "Mister",
+              0.48,
+              0.72
+            ],
+            [
+              "Beetle!",
+              0.8,
+              1.44
+            ],
+            [
+              "He",
+              1.68,
+              1.84
+            ],
+            [
+              "is",
+              1.92,
+              2.08
+            ],
+            [
+              "as",
+              2.16,
+              2.24
+            ],
+            [
+              "big",
+              2.48,
+              2.72
+            ],
+            [
+              "as",
+              2.8,
+              2.88
+            ],
+            [
+              "a",
+              2.96,
+              3.04
+            ],
+            [
+              "pony!",
+              3.12,
+              4.08
+            ]
+          ],
+          "at": "2026-12-19T21:35:16.961Z"
+        },
+        {
+          "n": 4,
+          "file": "biscuit_beetle\\take-4.mp3",
+          "seed": 7242,
+          "failures": [
+            "heard \"Hello, Mr. Beetle. He is as big as a pony\""
+          ],
+          "transcript": "Hello, Mr. Beetle. He is as big as a pony",
+          "duration": 3.888,
+          "words": [
+            [
+              "Hello,",
+              0,
+              0.44
+            ],
+            [
+              "Mister",
+              0.48,
+              0.72
+            ],
+            [
+              "Beetle!",
+              0.8,
+              1.28
+            ],
+            [
+              "He",
+              1.68,
+              1.84
+            ],
+            [
+              "is",
+              1.92,
+              2.08
+            ],
+            [
+              "as",
+              2.16,
+              2.24
+            ],
+            [
+              "big",
+              2.48,
+              2.72
+            ],
+            [
+              "as",
+              2.8,
+              2.88
+            ],
+            [
+              "a",
+              2.92,
+              2.96
+            ],
+            [
+              "pony!",
+              3.12,
+              4.08
+            ]
+          ],
+          "at": "2026-12-19T21:35:18.545Z"
+        }
+      ],
+      "text": "Hello, Mister Beetle! He is as big as a pony!",
+      "say": "Hello, Mister Beetle! He is as big as a pony!",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716113278.347
+    },
+    "biscuit_mushroom_house": {
+      "fingerprint": "5b12b03c0f87aaa5",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "biscuit_mushroom_house\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "A mushroom house. I can hear snoring inside",
+          "duration": 3.6,
+          "words": [
+            [
+              "A",
+              0,
+              0.16
+            ],
+            [
+              "mushroom",
+              0.32,
+              0.8
+            ],
+            [
+              "house!",
+              0.96,
+              1.44
+            ],
+            [
+              "I",
+              1.84,
+              1.92
+            ],
+            [
+              "can",
+              2,
+              2.08
+            ],
+            [
+              "hear",
+              2.16,
+              2.32
+            ],
+            [
+              "snoring",
+              2.4,
+              2.88
+            ],
+            [
+              "inside.",
+              2.96,
+              3.84
+            ]
+          ],
+          "at": "2026-12-19T21:35:20.085Z"
+        }
+      ],
+      "text": "A mushroom house! I can hear snoring inside.",
+      "say": "A mushroom house! I can hear snoring inside.",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716119747.0054
+    },
+    "biscuit_snail": {
+      "fingerprint": "7a07b8c3ca1c2f58",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "biscuit_snail\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "A snail with a teapot shell",
+          "duration": 2.234,
+          "words": [
+            [
+              "A",
+              0,
+              0.203
+            ],
+            [
+              "snail",
+              0.323,
+              0.683
+            ],
+            [
+              "with",
+              0.763,
+              0.923
+            ],
+            [
+              "a",
+              1.003,
+              1.083
+            ],
+            [
+              "teapot",
+              1.163,
+              1.643
+            ],
+            [
+              "shell!",
+              1.723,
+              2.523
+            ]
+          ],
+          "at": "2026-12-19T21:35:21.218Z"
+        }
+      ],
+      "text": "A snail with a teapot shell!",
+      "say": "A snail with a teapot shell!",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716120942.523
+    },
+    "biscuit_slide": {
+      "fingerprint": "681019adf2108da0",
+      "status": "approved",
+      "chosen": 3,
+      "takes": [
+        {
+          "n": 1,
+          "file": "biscuit_slide\\take-1.mp3",
+          "seed": 4242,
+          "failures": [
+            "heard \"Wee! The fairies use it as a slide\""
+          ],
+          "transcript": "Wee! The fairies use it as a slide",
+          "duration": 3.351,
+          "words": [
+            [
+              "Wheee!",
+              0,
+              0.8
+            ],
+            [
+              "The",
+              1.04,
+              1.36
+            ],
+            [
+              "fairies",
+              1.52,
+              2
+            ],
+            [
+              "use",
+              2.08,
+              2.24
+            ],
+            [
+              "it",
+              2.28,
+              2.32
+            ],
+            [
+              "as",
+              2.4,
+              2.48
+            ],
+            [
+              "a",
+              2.56,
+              2.64
+            ],
+            [
+              "slide!",
+              2.96,
+              3.6
+            ]
+          ],
+          "at": "2026-12-19T21:35:18.596Z"
+        },
+        {
+          "n": 2,
+          "file": "biscuit_slide\\take-2.mp3",
+          "seed": 5242,
+          "failures": [
+            "heard \"Wee! The fairies use it as a slide\""
+          ],
+          "transcript": "Wee! The fairies use it as a slide",
+          "duration": 3.488,
+          "words": [
+            [
+              "Wheee!",
+              0,
+              0.96
+            ],
+            [
+              "The",
+              1.04,
+              1.44
+            ],
+            [
+              "fairies",
+              1.6,
+              2.08
+            ],
+            [
+              "use",
+              2.16,
+              2.32
+            ],
+            [
+              "it",
+              2.4,
+              2.48
+            ],
+            [
+              "as",
+              2.56,
+              2.64
+            ],
+            [
+              "a",
+              2.68,
+              2.72
+            ],
+            [
+              "slide!",
+              2.8,
+              3.76
+            ]
+          ],
+          "at": "2026-12-19T21:35:20.096Z"
+        },
+        {
+          "n": 3,
+          "file": "biscuit_slide\\take-3.mp3",
+          "seed": 6242,
+          "failures": [],
+          "transcript": "Whee! The fairies use it as a slide",
+          "duration": 3.402,
+          "words": [
+            [
+              "Wheee!",
+              0,
+              0.88
+            ],
+            [
+              "The",
+              0.96,
+              1.36
+            ],
+            [
+              "fairies",
+              1.52,
+              2
+            ],
+            [
+              "use",
+              2.08,
+              2.24
+            ],
+            [
+              "it",
+              2.32,
+              2.4
+            ],
+            [
+              "as",
+              2.48,
+              2.56
+            ],
+            [
+              "a",
+              2.6,
+              2.64
+            ],
+            [
+              "slide!",
+              2.72,
+              3.68
+            ]
+          ],
+          "at": "2026-12-19T21:35:22.014Z"
+        }
+      ],
+      "text": "Wheee! The fairies use it as a slide!",
+      "say": "Wheee! The fairies use it as a slide!",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716121486.6843
+    },
+    "item_nosecone": {
+      "fingerprint": "20becf0b77ec83a5",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "item_nosecone\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "The rocket nose cone from the fairies",
+          "duration": 2.77,
+          "words": [
+            [
+              "The",
+              0,
+              0.114
+            ],
+            [
+              "rocket",
+              0.194,
+              0.514
+            ],
+            [
+              "nose",
+              0.594,
+              0.914
+            ],
+            [
+              "cone,",
+              1.114,
+              1.634
+            ],
+            [
+              "from",
+              1.714,
+              1.794
+            ],
+            [
+              "the",
+              1.874,
+              1.954
+            ],
+            [
+              "fairies.",
+              2.034,
+              2.914
+            ]
+          ],
+          "at": "2026-12-19T21:35:22.500Z"
+        }
+      ],
+      "text": "The rocket nose cone, from the fairies.",
+      "say": "The rocket nose cone, from the fairies.",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716122217.8787
+    },
+    "fennimore_pond_hi_01": {
+      "fingerprint": "4fa6e3cbe375f95f",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "fennimore_pond_hi_01\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Why, Biscuit, what a pleasant surprise. You look rather small today",
+          "duration": 5.224,
+          "words": [
+            [
+              "Why,",
+              0,
+              0.466
+            ],
+            [
+              "Biscuit!",
+              0.506,
+              1.266
+            ],
+            [
+              "What",
+              1.506,
+              1.666
+            ],
+            [
+              "a",
+              1.706,
+              1.746
+            ],
+            [
+              "pleasant",
+              1.826,
+              2.226
+            ],
+            [
+              "surprise.",
+              2.346,
+              3.026
+            ],
+            [
+              "You",
+              3.506,
+              3.586
+            ],
+            [
+              "look",
+              3.666,
+              3.826
+            ],
+            [
+              "rather",
+              3.906,
+              4.146
+            ],
+            [
+              "small",
+              4.306,
+              4.626
+            ],
+            [
+              "today.",
+              4.706,
+              5.426
+            ]
+          ],
+          "at": "2026-12-19T21:35:23.950Z"
+        }
+      ],
+      "text": "Why, Biscuit! What a pleasant surprise. You look rather small today.",
+      "say": "Why, Biscuit! What a pleasant surprise. You look rather small today.",
+      "speaker": "fennimore",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716123622.2932
+    },
+    "biscuit_hi_fennimore": {
+      "fingerprint": "3f20c4b82d385835",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "biscuit_hi_fennimore\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Fenimore, I drank a shrinking potion. Now I can visit you",
+          "duration": 4.697,
+          "words": [
+            [
+              "Fennimore!",
+              0,
+              0.8
+            ],
+            [
+              "I",
+              1.2,
+              1.36
+            ],
+            [
+              "drank",
+              1.44,
+              1.68
+            ],
+            [
+              "a",
+              1.72,
+              1.76
+            ],
+            [
+              "shrinking",
+              1.84,
+              2.32
+            ],
+            [
+              "potion.",
+              2.4,
+              3.08
+            ],
+            [
+              "Now",
+              3.28,
+              3.52
+            ],
+            [
+              "I",
+              3.56,
+              3.6
+            ],
+            [
+              "can",
+              3.68,
+              3.76
+            ],
+            [
+              "visit",
+              3.84,
+              4.16
+            ],
+            [
+              "you!",
+              4.32,
+              4.88
+            ]
+          ],
+          "at": "2026-12-19T21:35:24.422Z"
+        }
+      ],
+      "text": "Fennimore! I drank a shrinking potion. Now I can visit you!",
+      "say": "Fennimore! I drank a shrinking potion. Now I can visit you!",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716124106.7668
+    },
+    "fennimore_pond_again": {
+      "fingerprint": "f5c82a89838be692",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "fennimore_pond_again\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Shall we ring the blue bells again?",
+          "duration": 1.873,
+          "words": [
+            [
+              "Shall",
+              0,
+              0.24
+            ],
+            [
+              "we",
+              0.32,
+              0.4
+            ],
+            [
+              "ring",
+              0.48,
+              0.72
+            ],
+            [
+              "the",
+              0.76,
+              0.8
+            ],
+            [
+              "bluebells",
+              0.88,
+              1.36
+            ],
+            [
+              "again?",
+              1.56,
+              2.08
+            ]
+          ],
+          "at": "2026-12-19T21:35:25.656Z"
+        }
+      ],
+      "text": "Shall we ring the bluebells again?",
+      "say": "Shall we ring the bluebells again?",
+      "speaker": "fennimore",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716125336.0898
+    },
+    "fennimore_pond_hi_02": {
+      "fingerprint": "cb180a9b2c09e4ed",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "fennimore_pond_hi_02\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "My bluebells ring for words that sound alike. Shall we play?",
+          "duration": 4.015,
+          "words": [
+            [
+              "My",
+              0,
+              0.219
+            ],
+            [
+              "bluebells",
+              0.339,
+              0.779
+            ],
+            [
+              "ring",
+              0.859,
+              1.099
+            ],
+            [
+              "for",
+              1.179,
+              1.339
+            ],
+            [
+              "words",
+              1.419,
+              1.739
+            ],
+            [
+              "that",
+              1.819,
+              1.979
+            ],
+            [
+              "sound",
+              2.059,
+              2.299
+            ],
+            [
+              "alike.",
+              2.379,
+              3.179
+            ],
+            [
+              "Shall",
+              3.259,
+              3.419
+            ],
+            [
+              "we",
+              3.499,
+              3.579
+            ],
+            [
+              "play?",
+              3.659,
+              4.219
+            ]
+          ],
+          "at": "2026-12-19T21:35:26.052Z"
+        }
+      ],
+      "text": "My bluebells ring for words that sound alike. Shall we play?",
+      "say": "My bluebells ring for words that sound alike. Shall we play?",
+      "speaker": "fennimore",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716125726.077
+    },
+    "biscuit_skater": {
+      "fingerprint": "5c1cf4aeb2fb4132",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "biscuit_skater\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "That bug is skating on the water",
+          "duration": 2.512,
+          "words": [
+            [
+              "That",
+              0,
+              0.298
+            ],
+            [
+              "bug",
+              0.458,
+              0.778
+            ],
+            [
+              "is",
+              0.858,
+              1.018
+            ],
+            [
+              "skating",
+              1.098,
+              1.498
+            ],
+            [
+              "on",
+              1.578,
+              1.658
+            ],
+            [
+              "the",
+              1.698,
+              1.738
+            ],
+            [
+              "water!",
+              1.818,
+              2.698
+            ]
+          ],
+          "at": "2026-12-19T21:35:27.316Z"
+        }
+      ],
+      "text": "That bug is skating on the water!",
+      "say": "That bug is skating on the water!",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716127030.9602
+    },
+    "biscuit_dewdrop": {
+      "fingerprint": "a1e7cb64e2950a29",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "biscuit_dewdrop\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "A dewdrop as big as a beach ball. I can see myself in it",
+          "duration": 4.774,
+          "words": [
+            [
+              "A",
+              0,
+              0.16
+            ],
+            [
+              "dewdrop",
+              0.24,
+              0.8
+            ],
+            [
+              "as",
+              0.88,
+              1.04
+            ],
+            [
+              "big",
+              1.28,
+              1.52
+            ],
+            [
+              "as",
+              1.6,
+              1.68
+            ],
+            [
+              "a",
+              1.72,
+              1.76
+            ],
+            [
+              "beach",
+              1.92,
+              2.24
+            ],
+            [
+              "ball!",
+              2.32,
+              2.72
+            ],
+            [
+              "I",
+              3.2,
+              3.28
+            ],
+            [
+              "can",
+              3.36,
+              3.44
+            ],
+            [
+              "see",
+              3.6,
+              3.76
+            ],
+            [
+              "myself",
+              3.84,
+              4.24
+            ],
+            [
+              "in",
+              4.32,
+              4.4
+            ],
+            [
+              "it.",
+              4.48,
+              4.96
+            ]
+          ],
+          "at": "2026-12-19T21:35:27.670Z"
+        }
+      ],
+      "text": "A dewdrop as big as a beach ball! I can see myself in it.",
+      "say": "A dewdrop as big as a beach ball! I can see myself in it.",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716127315.8718
+    },
+    "ld_q_count": {
+      "fingerprint": "42206c9aac928150",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "ld_q_count\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "How many spots are on both wings?",
+          "duration": 2.431,
+          "words": [
+            [
+              "How",
+              0,
+              0.24
+            ],
+            [
+              "many",
+              0.32,
+              0.48
+            ],
+            [
+              "spots",
+              0.56,
+              1.04
+            ],
+            [
+              "are",
+              1.12,
+              1.2
+            ],
+            [
+              "on",
+              1.28,
+              1.44
+            ],
+            [
+              "both",
+              1.52,
+              1.76
+            ],
+            [
+              "wings?",
+              1.84,
+              2.64
+            ]
+          ],
+          "at": "2026-12-19T21:35:28.566Z"
+        }
+      ],
+      "text": "How many spots are on both wings?",
+      "say": "How many spots are on both wings?",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716128263.4788
+    },
+    "ld_q_one_wing": {
+      "fingerprint": "cb904675912d8234",
+      "status": "approved",
+      "chosen": 2,
+      "takes": [
+        {
+          "n": 1,
+          "file": "ld_q_one_wing\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "This ladybug has",
+          "duration": 1.265,
+          "words": [
+            [
+              "This",
+              0,
+              0.305
+            ],
+            [
+              "ladybug",
+              0.385,
+              0.945
+            ],
+            [
+              "has",
+              1.025,
+              1.265
+            ]
+          ],
+          "at": "2026-12-19T21:35:28.657Z"
+        },
+        {
+          "n": 2,
+          "file": "ld_q_one_wing\\take-2.mp3",
+          "seed": 4256,
+          "failures": [],
+          "transcript": "This ladybug has",
+          "duration": 1.701,
+          "words": [
+            [
+              "This",
+              0,
+              0.32
+            ],
+            [
+              "ladybug",
+              0.4,
+              0.96
+            ],
+            [
+              "has...",
+              1.04,
+              1.84
+            ]
+          ],
+          "at": "2026-12-21T09:18:18.731Z"
+        }
+      ],
+      "text": "This ladybug has",
+      "say": "This ladybug has...",
+      "speaker": "biscuit",
+      "kind": "phrase",
+      "area": "fairy",
+      "mtime": 1797844698423.3484
+    },
+    "ld_q_in_all": {
+      "fingerprint": "571ca5c756b06c63",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "ld_q_in_all\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "How many spots in all?",
+          "duration": 1.636,
+          "words": [
+            [
+              "How",
+              0,
+              0.222
+            ],
+            [
+              "many",
+              0.302,
+              0.462
+            ],
+            [
+              "spots",
+              0.622,
+              1.022
+            ],
+            [
+              "in",
+              1.102,
+              1.182
+            ],
+            [
+              "all?",
+              1.382,
+              1.902
+            ]
+          ],
+          "at": "2026-12-19T21:35:29.784Z"
+        }
+      ],
+      "text": "How many spots in all?",
+      "say": "How many spots in all?",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716129551.46
+    },
+    "ld_q_each_wing": {
+      "fingerprint": "20d85215969a1b6f",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "ld_q_each_wing\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Spots on one wing. Its wings match. How many spots in all?",
+          "duration": 5.145,
+          "words": [
+            [
+              "spots",
+              0,
+              0.56
+            ],
+            [
+              "on",
+              0.64,
+              0.8
+            ],
+            [
+              "one",
+              0.88,
+              1.04
+            ],
+            [
+              "wing.",
+              1.12,
+              1.92
+            ],
+            [
+              "Its",
+              2.04,
+              2.16
+            ],
+            [
+              "wings",
+              2.24,
+              2.56
+            ],
+            [
+              "match!",
+              2.64,
+              3.4
+            ],
+            [
+              "How",
+              3.6,
+              3.76
+            ],
+            [
+              "many",
+              3.84,
+              4
+            ],
+            [
+              "spots",
+              4.08,
+              4.48
+            ],
+            [
+              "in",
+              4.56,
+              4.64
+            ],
+            [
+              "all?",
+              4.72,
+              5.2
+            ]
+          ],
+          "at": "2026-12-19T21:35:30.486Z"
+        }
+      ],
+      "text": "spots on one wing. Its wings match! How many spots in all?",
+      "say": "spots on one wing. Its wings match! How many spots in all?",
+      "speaker": "biscuit",
+      "kind": "phrase",
+      "area": "fairy",
+      "mtime": 1797716130162.6482
+    },
+    "ld_q_even": {
+      "fingerprint": "e18409c47a0b192b",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "ld_q_even\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Is the number of spots even or odd?",
+          "duration": 2.906,
+          "words": [
+            [
+              "Is",
+              0,
+              0.138
+            ],
+            [
+              "the",
+              0.218,
+              0.298
+            ],
+            [
+              "number",
+              0.378,
+              0.618
+            ],
+            [
+              "of",
+              0.698,
+              0.778
+            ],
+            [
+              "spots",
+              0.858,
+              1.258
+            ],
+            [
+              "even,",
+              1.418,
+              2.138
+            ],
+            [
+              "or",
+              2.218,
+              2.298
+            ],
+            [
+              "odd?",
+              2.458,
+              3.178
+            ]
+          ],
+          "at": "2026-12-19T21:35:31.214Z"
+        }
+      ],
+      "text": "Is the number of spots even, or odd?",
+      "say": "Is the number of spots even, or odd?",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716130914.1658
+    },
+    "ld_hint_count": {
+      "fingerprint": "a820521be655bbe4",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "ld_hint_count\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Let us count them all together",
+          "duration": 1.96,
+          "words": [
+            [
+              "Let",
+              0,
+              0.218
+            ],
+            [
+              "us",
+              0.298,
+              0.378
+            ],
+            [
+              "count",
+              0.458,
+              0.698
+            ],
+            [
+              "them",
+              0.818,
+              0.938
+            ],
+            [
+              "all",
+              1.018,
+              1.178
+            ],
+            [
+              "together.",
+              1.258,
+              2.058
+            ]
+          ],
+          "at": "2026-12-19T21:35:31.635Z"
+        }
+      ],
+      "text": "Let us count them all together.",
+      "say": "Let us count them all together.",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716131353.3928
+    },
+    "ld_hint_near": {
+      "fingerprint": "b555501db89a2467",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "ld_hint_near\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Use a double to help",
+          "duration": 1.75,
+          "words": [
+            [
+              "Use",
+              0,
+              0.32
+            ],
+            [
+              "a",
+              0.4,
+              0.48
+            ],
+            [
+              "double",
+              0.64,
+              0.96
+            ],
+            [
+              "to",
+              1.04,
+              1.2
+            ],
+            [
+              "help!",
+              1.44,
+              2
+            ]
+          ],
+          "at": "2026-12-19T21:35:32.768Z"
+        }
+      ],
+      "text": "Use a double to help!",
+      "say": "Use a double to help!",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716132480.9644
+    },
+    "ld_hint_double": {
+      "fingerprint": "d44df75add3c72fe",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "ld_hint_double\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Both wings match. Count one wing, then count it again",
+          "duration": 4.253,
+          "words": [
+            [
+              "Both",
+              0,
+              0.32
+            ],
+            [
+              "wings",
+              0.4,
+              0.72
+            ],
+            [
+              "match.",
+              0.8,
+              1.48
+            ],
+            [
+              "Count",
+              1.68,
+              2
+            ],
+            [
+              "one",
+              2.08,
+              2.32
+            ],
+            [
+              "wing,",
+              2.4,
+              2.96
+            ],
+            [
+              "then",
+              3.04,
+              3.2
+            ],
+            [
+              "count",
+              3.28,
+              3.52
+            ],
+            [
+              "it",
+              3.56,
+              3.6
+            ],
+            [
+              "again!",
+              3.68,
+              4.48
+            ]
+          ],
+          "at": "2026-12-19T21:35:32.904Z"
+        }
+      ],
+      "text": "Both wings match. Count one wing, then count it again!",
+      "say": "Both wings match. Count one wing, then count it again!",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716132458.9648
+    },
+    "ld_one_more": {
+      "fingerprint": "9306b82627ea5d70",
+      "status": "approved",
+      "chosen": 2,
+      "takes": [
+        {
+          "n": 1,
+          "file": "ld_one_more\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "And one more makes",
+          "duration": 1.342,
+          "words": [
+            [
+              "and",
+              0,
+              0.222
+            ],
+            [
+              "one",
+              0.302,
+              0.462
+            ],
+            [
+              "more",
+              0.622,
+              0.942
+            ],
+            [
+              "makes",
+              1.022,
+              1.342
+            ]
+          ],
+          "at": "2026-12-19T21:35:33.794Z"
+        },
+        {
+          "n": 2,
+          "file": "ld_one_more\\take-2.mp3",
+          "seed": 4256,
+          "failures": [],
+          "transcript": "And one more makes?",
+          "duration": 1.813,
+          "words": [
+            [
+              "and",
+              0,
+              0.215
+            ],
+            [
+              "one",
+              0.375,
+              0.535
+            ],
+            [
+              "more",
+              0.615,
+              0.935
+            ],
+            [
+              "makes...",
+              1.015,
+              1.895
+            ]
+          ],
+          "at": "2026-12-21T09:19:04.194Z"
+        }
+      ],
+      "text": "and one more makes",
+      "say": "and one more makes...",
+      "speaker": "biscuit",
+      "kind": "phrase",
+      "area": "fairy",
+      "mtime": 1797844743856.1956
+    },
+    "ld_even": {
+      "fingerprint": "fd4c81223362b9b4",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "ld_even\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Every spot has a partner, even",
+          "duration": 2.753,
+          "words": [
+            [
+              "Every",
+              0,
+              0.349
+            ],
+            [
+              "spot",
+              0.429,
+              0.749
+            ],
+            [
+              "has",
+              0.829,
+              0.989
+            ],
+            [
+              "a",
+              1.029,
+              1.069
+            ],
+            [
+              "partner.",
+              1.149,
+              1.869
+            ],
+            [
+              "Even!",
+              2.109,
+              2.989
+            ]
+          ],
+          "at": "2026-12-19T21:35:35.193Z"
+        }
+      ],
+      "text": "Every spot has a partner. Even!",
+      "say": "Every spot has a partner. Even!",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716134886.1506
+    },
+    "ld_hint_pairs": {
+      "fingerprint": "fe4f437b1dc2da1a",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "ld_hint_pairs\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Pair up the spots. If every spot has a partner, it is even. If one is left over, it is odd",
+          "duration": 7.422,
+          "words": [
+            [
+              "Pair",
+              0,
+              0.274
+            ],
+            [
+              "up",
+              0.354,
+              0.514
+            ],
+            [
+              "the",
+              0.594,
+              0.674
+            ],
+            [
+              "spots.",
+              0.954,
+              1.314
+            ],
+            [
+              "If",
+              1.794,
+              1.954
+            ],
+            [
+              "every",
+              2.114,
+              2.274
+            ],
+            [
+              "spot",
+              2.434,
+              2.674
+            ],
+            [
+              "has",
+              2.754,
+              2.834
+            ],
+            [
+              "a",
+              2.914,
+              2.994
+            ],
+            [
+              "partner,",
+              3.074,
+              3.714
+            ],
+            [
+              "it",
+              3.754,
+              3.794
+            ],
+            [
+              "is",
+              3.874,
+              4.034
+            ],
+            [
+              "even.",
+              4.114,
+              4.754
+            ],
+            [
+              "If",
+              4.994,
+              5.154
+            ],
+            [
+              "one",
+              5.234,
+              5.394
+            ],
+            [
+              "is",
+              5.474,
+              5.554
+            ],
+            [
+              "left",
+              5.674,
+              5.794
+            ],
+            [
+              "over,",
+              5.874,
+              6.594
+            ],
+            [
+              "it",
+              6.634,
+              6.674
+            ],
+            [
+              "is",
+              6.754,
+              6.914
+            ],
+            [
+              "odd.",
+              6.994,
+              7.634
+            ]
+          ],
+          "at": "2026-12-19T21:35:35.341Z"
+        }
+      ],
+      "text": "Pair up the spots. If every spot has a partner, it is even. If one is left over, it is odd.",
+      "say": "Pair up the spots. If every spot has a partner, it is even. If one is left over, it is odd.",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716134970.1487
+    },
+    "ld_odd": {
+      "fingerprint": "9f8d7b93153499fd",
+      "status": "approved",
+      "chosen": 3,
+      "takes": [
+        {
+          "n": 1,
+          "file": "ld_odd\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "One spot is left over. Odd",
+          "duration": 2.885,
+          "words": [
+            [
+              "One",
+              0,
+              0.32
+            ],
+            [
+              "spot",
+              0.4,
+              0.72
+            ],
+            [
+              "is",
+              0.8,
+              0.88
+            ],
+            [
+              "left",
+              0.96,
+              1.2
+            ],
+            [
+              "over.",
+              1.44,
+              1.76
+            ],
+            [
+              "Odd!",
+              2.32,
+              3.12
+            ]
+          ],
+          "at": "2026-12-19T21:35:36.932Z"
+        },
+        {
+          "n": 2,
+          "file": "ld_odd\\take-2.mp3",
+          "seed": 4256,
+          "failures": [],
+          "transcript": "One spot is left over. Odd",
+          "duration": 2.893,
+          "words": [
+            [
+              "One",
+              0,
+              0.32
+            ],
+            [
+              "spot",
+              0.4,
+              0.72
+            ],
+            [
+              "is",
+              0.8,
+              0.88
+            ],
+            [
+              "left",
+              0.96,
+              1.2
+            ],
+            [
+              "over.",
+              1.28,
+              1.76
+            ],
+            [
+              "Odd!",
+              2.32,
+              2.88
+            ]
+          ],
+          "at": "2026-12-21T09:19:45.955Z"
+        },
+        {
+          "n": 3,
+          "file": "ld_odd\\take-3.mp3",
+          "seed": 4263,
+          "failures": [],
+          "transcript": "One spot is left over. Odd",
+          "duration": 2.764,
+          "words": [
+            [
+              "One",
+              0,
+              0.32
+            ],
+            [
+              "spot",
+              0.4,
+              0.72
+            ],
+            [
+              "is",
+              0.8,
+              0.88
+            ],
+            [
+              "left",
+              0.96,
+              1.2
+            ],
+            [
+              "over.",
+              1.44,
+              1.776
+            ],
+            [
+              "[statement]Odd!",
+              1.872,
+              3.04
+            ]
+          ],
+          "at": "2026-12-21T09:19:59.458Z"
+        }
+      ],
+      "text": "One spot is left over. Odd!",
+      "say": "One spot is left over. [statement]Odd!",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797844799156.273
+    },
+    "bb_intro": {
+      "fingerprint": "e8e53833fbe46718",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "bb_intro\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "When words sound alike at the end, my blue bells ring",
+          "duration": 3.762,
+          "words": [
+            [
+              "When",
+              0,
+              0.217
+            ],
+            [
+              "words",
+              0.297,
+              0.617
+            ],
+            [
+              "sound",
+              0.737,
+              0.857
+            ],
+            [
+              "alike",
+              0.937,
+              1.257
+            ],
+            [
+              "at",
+              1.337,
+              1.417
+            ],
+            [
+              "the",
+              1.457,
+              1.497
+            ],
+            [
+              "end,",
+              1.657,
+              2.377
+            ],
+            [
+              "my",
+              2.457,
+              2.617
+            ],
+            [
+              "bluebells",
+              2.697,
+              3.257
+            ],
+            [
+              "ring.",
+              3.337,
+              3.977
+            ]
+          ],
+          "at": "2026-12-19T21:35:37.065Z"
+        }
+      ],
+      "text": "When words sound alike at the end, my bluebells ring.",
+      "say": "When words sound alike at the end, my bluebells ring.",
+      "speaker": "fennimore",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716136625.735
+    },
+    "bb_q_rhyme": {
+      "fingerprint": "0516868372b66a95",
+      "status": "approved",
+      "chosen": 2,
+      "takes": [
+        {
+          "n": 1,
+          "file": "bb_q_rhyme\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Ring every bell that rhymes with",
+          "duration": 2.063,
+          "words": [
+            [
+              "Ring",
+              0,
+              0.303
+            ],
+            [
+              "every",
+              0.463,
+              0.703
+            ],
+            [
+              "bell",
+              0.863,
+              1.103
+            ],
+            [
+              "that",
+              1.183,
+              1.343
+            ],
+            [
+              "rhymes",
+              1.423,
+              1.823
+            ],
+            [
+              "with",
+              1.903,
+              2.063
+            ]
+          ],
+          "at": "2026-12-19T21:35:38.070Z"
+        },
+        {
+          "n": 2,
+          "file": "bb_q_rhyme\\take-2.mp3",
+          "seed": 4256,
+          "failures": [],
+          "transcript": "Ring every bell that rhymes with",
+          "duration": 2.568,
+          "words": [
+            [
+              "Ring",
+              0,
+              0.32
+            ],
+            [
+              "every",
+              0.48,
+              0.8
+            ],
+            [
+              "bell",
+              0.88,
+              1.2
+            ],
+            [
+              "that",
+              1.28,
+              1.44
+            ],
+            [
+              "rhymes",
+              1.52,
+              1.92
+            ],
+            [
+              "with...",
+              2,
+              2.64
+            ]
+          ],
+          "at": "2026-12-21T09:20:19.684Z"
+        }
+      ],
+      "text": "Ring every bell that rhymes with",
+      "say": "Ring every bell that rhymes with...",
+      "speaker": "biscuit",
+      "kind": "phrase",
+      "area": "fairy",
+      "mtime": 1797844818984.3416
+    },
+    "bb_q_family": {
+      "fingerprint": "b9fd4bbf84492526",
+      "status": "approved",
+      "chosen": 2,
+      "takes": [
+        {
+          "n": 1,
+          "file": "bb_q_family\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Ring every bell in the same word family as",
+          "duration": 2.88,
+          "words": [
+            [
+              "Ring",
+              0,
+              0.32
+            ],
+            [
+              "every",
+              0.48,
+              0.72
+            ],
+            [
+              "bell",
+              0.8,
+              1.12
+            ],
+            [
+              "in",
+              1.2,
+              1.28
+            ],
+            [
+              "the",
+              1.36,
+              1.44
+            ],
+            [
+              "same",
+              1.52,
+              1.76
+            ],
+            [
+              "word",
+              1.84,
+              2.08
+            ],
+            [
+              "family",
+              2.16,
+              2.64
+            ],
+            [
+              "as",
+              2.72,
+              2.88
+            ]
+          ],
+          "at": "2026-12-19T21:35:38.341Z"
+        },
+        {
+          "n": 2,
+          "file": "bb_q_family\\take-2.mp3",
+          "seed": 4256,
+          "failures": [],
+          "transcript": "Ring every bell in the same word family as",
+          "duration": 3.296,
+          "words": [
+            [
+              "Ring",
+              0,
+              0.32
+            ],
+            [
+              "every",
+              0.48,
+              0.72
+            ],
+            [
+              "bell",
+              0.88,
+              1.12
+            ],
+            [
+              "in",
+              1.2,
+              1.28
+            ],
+            [
+              "the",
+              1.36,
+              1.44
+            ],
+            [
+              "same",
+              1.52,
+              1.76
+            ],
+            [
+              "word",
+              1.84,
+              2.08
+            ],
+            [
+              "family",
+              2.16,
+              2.64
+            ],
+            [
+              "as...",
+              2.72,
+              3.44
+            ]
+          ],
+          "at": "2026-12-21T09:20:31.164Z"
+        }
+      ],
+      "text": "Ring every bell in the same word family as",
+      "say": "Ring every bell in the same word family as...",
+      "speaker": "biscuit",
+      "kind": "phrase",
+      "area": "fairy",
+      "mtime": 1797844830864.645
+    },
+    "bb_look_end": {
+      "fingerprint": "2444aaf9c8677d39",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "bb_look_end\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Look at the end of each word. A family ends the same way",
+          "duration": 4.374,
+          "words": [
+            [
+              "Look",
+              0,
+              0.229
+            ],
+            [
+              "at",
+              0.309,
+              0.389
+            ],
+            [
+              "the",
+              0.429,
+              0.469
+            ],
+            [
+              "end",
+              0.629,
+              0.789
+            ],
+            [
+              "of",
+              0.869,
+              0.949
+            ],
+            [
+              "each",
+              1.109,
+              1.269
+            ],
+            [
+              "word.",
+              1.429,
+              2.029
+            ],
+            [
+              "A",
+              2.229,
+              2.309
+            ],
+            [
+              "family",
+              2.469,
+              2.869
+            ],
+            [
+              "ends",
+              3.029,
+              3.349
+            ],
+            [
+              "the",
+              3.389,
+              3.429
+            ],
+            [
+              "same",
+              3.589,
+              3.829
+            ],
+            [
+              "way.",
+              3.909,
+              4.549
+            ]
+          ],
+          "at": "2026-12-19T21:35:39.917Z"
+        }
+      ],
+      "text": "Look at the end of each word. A family ends the same way.",
+      "say": "Look at the end of each word. A family ends the same way.",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716139602.2493
+    },
+    "bb_listen": {
+      "fingerprint": "737edd7a116ddaad",
+      "status": "approved",
+      "chosen": 2,
+      "takes": [
+        {
+          "n": 1,
+          "file": "bb_listen\\take-1.mp3",
+          "seed": 4242,
+          "failures": [
+            "rushed: 4.0 words a second"
+          ],
+          "transcript": "Listen to the end of the word",
+          "duration": 1.842,
+          "words": [
+            [
+              "Listen",
+              0,
+              0.387
+            ],
+            [
+              "to",
+              0.467,
+              0.547
+            ],
+            [
+              "the",
+              0.627,
+              0.747
+            ],
+            [
+              "end",
+              0.867,
+              1.027
+            ],
+            [
+              "of",
+              1.107,
+              1.187
+            ],
+            [
+              "the",
+              1.267,
+              1.307
+            ],
+            [
+              "word.",
+              1.347,
+              2.067
+            ]
+          ],
+          "at": "2026-12-19T21:35:39.288Z"
+        },
+        {
+          "n": 2,
+          "file": "bb_listen\\take-2.mp3",
+          "seed": 5242,
+          "failures": [],
+          "transcript": "Listen to the end of the word",
+          "duration": 1.853,
+          "words": [
+            [
+              "Listen",
+              0,
+              0.4
+            ],
+            [
+              "to",
+              0.48,
+              0.56
+            ],
+            [
+              "the",
+              0.6,
+              0.64
+            ],
+            [
+              "end",
+              0.8,
+              1.04
+            ],
+            [
+              "of",
+              1.12,
+              1.2
+            ],
+            [
+              "the",
+              1.24,
+              1.28
+            ],
+            [
+              "word.",
+              1.36,
+              2.08
+            ]
+          ],
+          "at": "2026-12-19T21:35:40.351Z"
+        }
+      ],
+      "text": "Listen to the end of the word.",
+      "say": "Listen to the end of the word.",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716140070.4663
+    },
+    "bb_rhymes": {
+      "fingerprint": "6cc5e7bf041c5b08",
+      "status": "approved",
+      "chosen": 2,
+      "takes": [
+        {
+          "n": 1,
+          "file": "bb_rhymes\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Rhymes with",
+          "duration": 0.72,
+          "words": [
+            [
+              "rhymes",
+              0,
+              0.48
+            ],
+            [
+              "with",
+              0.56,
+              0.72
+            ]
+          ],
+          "at": "2026-12-19T21:35:40.799Z"
+        },
+        {
+          "n": 2,
+          "file": "bb_rhymes\\take-2.mp3",
+          "seed": 4256,
+          "failures": [],
+          "transcript": "Rhymes with",
+          "duration": 1.296,
+          "words": [
+            [
+              "rhymes",
+              0,
+              0.56
+            ],
+            [
+              "with...",
+              0.64,
+              1.52
+            ]
+          ],
+          "at": "2026-12-21T09:20:53.620Z"
+        }
+      ],
+      "text": "rhymes with",
+      "say": "rhymes with...",
+      "speaker": "biscuit",
+      "kind": "phrase",
+      "area": "fairy",
+      "mtime": 1797844853018.8018
+    },
+    "bb_more": {
+      "fingerprint": "e2ff39174ce4157c",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "bb_more\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Ding! Find another one",
+          "duration": 2.125,
+          "words": [
+            [
+              "Ding!",
+              0,
+              0.558
+            ],
+            [
+              "Find",
+              1.038,
+              1.278
+            ],
+            [
+              "another",
+              1.358,
+              1.678
+            ],
+            [
+              "one.",
+              1.758,
+              2.318
+            ]
+          ],
+          "at": "2026-12-19T21:35:41.497Z"
+        }
+      ],
+      "text": "Ding! Find another one.",
+      "say": "Ding! Find another one.",
+      "speaker": "biscuit",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716141210.0022
+    },
+    "bb_last": {
+      "fingerprint": "9bb1a977f3babca7",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "bb_last\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Ring the glowing bell",
+          "duration": 1.544,
+          "words": [
+            [
+              "Ring",
+              0,
+              0.32
+            ],
+            [
+              "the",
+              0.4,
+              0.48
+            ],
+            [
+              "glowing",
+              0.56,
+              0.96
+            ],
+            [
+              "bell.",
+              1.04,
+              1.76
+            ]
+          ],
+          "at": "2026-12-19T21:35:41.829Z"
+        }
+      ],
+      "text": "Ring the glowing bell.",
+      "say": "Ring the glowing bell.",
+      "speaker": "fennimore",
+      "kind": "line",
+      "area": "fairy",
+      "mtime": 1797716141547.0125
+    },
+    "word_bake": {
+      "fingerprint": "1f710c8ebf5fe900",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "word_bake\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Bake",
+          "duration": 0.671,
+          "words": [
+            [
+              "bake.",
+              0,
+              0.96
+            ]
+          ],
+          "at": "2026-12-19T21:35:42.398Z"
+        }
+      ],
+      "text": "bake",
+      "say": "bake.",
+      "speaker": "biscuit",
+      "kind": "word",
+      "area": "shared",
+      "mtime": 1797716142107.3682
+    },
+    "word_bright": {
+      "fingerprint": "b7bacabe46d7600a",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "word_bright\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Bright",
+          "duration": 0.69,
+          "words": [
+            [
+              "bright.",
+              0,
+              0.927
+            ]
+          ],
+          "at": "2026-12-19T21:35:42.716Z"
+        }
+      ],
+      "text": "bright",
+      "say": "bright.",
+      "speaker": "biscuit",
+      "kind": "word",
+      "area": "shared",
+      "mtime": 1797716142437.2422
+    },
+    "word_jig": {
+      "fingerprint": "c7807b4f42c45e98",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "word_jig\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Jig",
+          "duration": 0.624,
+          "words": [
+            [
+              "jig.",
+              0,
+              0.88
+            ]
+          ],
+          "at": "2026-12-19T21:35:43.267Z"
+        }
+      ],
+      "text": "jig",
+      "say": "jig.",
+      "speaker": "biscuit",
+      "kind": "word",
+      "area": "shared",
+      "mtime": 1797716143007.214
+    },
+    "word_king": {
+      "fingerprint": "6b8f2ced77c3215e",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "word_king\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "King",
+          "duration": 0.615,
+          "words": [
+            [
+              "king.",
+              0,
+              0.923
+            ]
+          ],
+          "at": "2026-12-19T21:35:43.618Z"
+        }
+      ],
+      "text": "king",
+      "say": "king.",
+      "speaker": "biscuit",
+      "kind": "word",
+      "area": "shared",
+      "mtime": 1797716143331.8118
+    },
+    "word_lake": {
+      "fingerprint": "ed6ca6fb52ed910f",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "word_lake\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Lake",
+          "duration": 0.718,
+          "words": [
+            [
+              "lake.",
+              0,
+              0.96
+            ]
+          ],
+          "at": "2026-12-19T21:35:44.336Z"
+        }
+      ],
+      "text": "lake",
+      "say": "lake.",
+      "speaker": "biscuit",
+      "kind": "word",
+      "area": "shared",
+      "mtime": 1797716143876.027
+    },
+    "word_make": {
+      "fingerprint": "47b1a71acbd7d07e",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "word_make\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Make",
+          "duration": 0.677,
+          "words": [
+            [
+              "make.",
+              0,
+              0.945
+            ]
+          ],
+          "at": "2026-12-19T21:35:44.524Z"
+        }
+      ],
+      "text": "make",
+      "say": "make.",
+      "speaker": "biscuit",
+      "kind": "word",
+      "area": "shared",
+      "mtime": 1797716144233.336
+    },
+    "word_night": {
+      "fingerprint": "da993d5068f89955",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "word_night\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Night",
+          "duration": 0.723,
+          "words": [
+            [
+              "night.",
+              0,
+              0.911
+            ]
+          ],
+          "at": "2026-12-19T21:35:45.193Z"
+        }
+      ],
+      "text": "night",
+      "say": "night.",
+      "speaker": "biscuit",
+      "kind": "word",
+      "area": "shared",
+      "mtime": 1797716144935.196
+    },
+    "word_rake": {
+      "fingerprint": "418e49205a963b65",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "word_rake\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Rake",
+          "duration": 0.666,
+          "words": [
+            [
+              "rake.",
+              0,
+              0.88
+            ]
+          ],
+          "at": "2026-12-19T21:35:45.404Z"
+        }
+      ],
+      "text": "rake",
+      "say": "rake.",
+      "speaker": "biscuit",
+      "kind": "word",
+      "area": "shared",
+      "mtime": 1797716145084.1895
+    },
+    "word_sight": {
+      "fingerprint": "5ecb9b9a1439c587",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "word_sight\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Sight",
+          "duration": 0.687,
+          "words": [
+            [
+              "sight.",
+              0,
+              0.88
+            ]
+          ],
+          "at": "2026-12-19T21:35:46.287Z"
+        }
+      ],
+      "text": "sight",
+      "say": "sight.",
+      "speaker": "biscuit",
+      "kind": "word",
+      "area": "shared",
+      "mtime": 1797716146002.4492
+    },
+    "word_ring": {
+      "fingerprint": "252feeb7f6bbd196",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "word_ring\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Ring",
+          "duration": 0.658,
+          "words": [
+            [
+              "ring.",
+              0,
+              0.95
+            ]
+          ],
+          "at": "2026-12-19T21:35:46.312Z"
+        }
+      ],
+      "text": "ring",
+      "say": "ring.",
+      "speaker": "biscuit",
+      "kind": "word",
+      "area": "shared",
+      "mtime": 1797716146024.4485
+    },
+    "word_sing": {
+      "fingerprint": "7f8f981de886300a",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "word_sing\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Sing",
+          "duration": 0.7,
+          "words": [
+            [
+              "sing.",
+              0,
+              0.943
+            ]
+          ],
+          "at": "2026-12-19T21:35:47.189Z"
+        }
+      ],
+      "text": "sing",
+      "say": "sing.",
+      "speaker": "biscuit",
+      "kind": "word",
+      "area": "shared",
+      "mtime": 1797716146937.2205
+    },
+    "word_stop": {
+      "fingerprint": "aade43e754af1f86",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "word_stop\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Stop",
+          "duration": 0.818,
+          "words": [
+            [
+              "stop.",
+              0,
+              1.04
+            ]
+          ],
+          "at": "2026-12-19T21:35:47.197Z"
+        }
+      ],
+      "text": "stop",
+      "say": "stop.",
+      "speaker": "biscuit",
+      "kind": "word",
+      "area": "shared",
+      "mtime": 1797716146940.2202
+    },
+    "word_thing": {
+      "fingerprint": "951bbf181d142fbb",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "word_thing\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Thing",
+          "duration": 0.693,
+          "words": [
+            [
+              "thing.",
+              0,
+              0.941
+            ]
+          ],
+          "at": "2026-12-19T21:35:48.106Z"
+        }
+      ],
+      "text": "thing",
+      "say": "thing.",
+      "speaker": "biscuit",
+      "kind": "word",
+      "area": "shared",
+      "mtime": 1797716147848.1565
+    },
+    "word_swing": {
+      "fingerprint": "a67cd64975b80da4",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "word_swing\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Swing",
+          "duration": 0.779,
+          "words": [
+            [
+              "swing.",
+              0,
+              1.04
+            ]
+          ],
+          "at": "2026-12-19T21:35:48.116Z"
+        }
+      ],
+      "text": "swing",
+      "say": "swing.",
+      "speaker": "biscuit",
+      "kind": "word",
+      "area": "shared",
+      "mtime": 1797716147851.156
+    },
+    "word_tight": {
+      "fingerprint": "8e078d42c83771e3",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "word_tight\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Tight",
+          "duration": 0.659,
+          "words": [
+            [
+              "tight.",
+              0,
+              0.919
+            ]
+          ],
+          "at": "2026-12-19T21:35:49.015Z"
+        }
+      ],
+      "text": "tight",
+      "say": "tight.",
+      "speaker": "biscuit",
+      "kind": "word",
+      "area": "shared",
+      "mtime": 1797716148729.4236
+    },
+    "word_wing": {
+      "fingerprint": "7834a5a46b8243f4",
+      "status": "approved",
+      "chosen": 1,
+      "takes": [
+        {
+          "n": 1,
+          "file": "word_wing\\take-1.mp3",
+          "seed": 4242,
+          "failures": [],
+          "transcript": "Wing",
+          "duration": 0.668,
+          "words": [
+            [
+              "wing.",
+              0,
+              0.96
+            ]
+          ],
+          "at": "2026-12-19T21:35:49.054Z"
+        }
+      ],
+      "text": "wing",
+      "say": "wing.",
+      "speaker": "biscuit",
+      "kind": "word",
+      "area": "shared",
+      "mtime": 1797716148756.4233
     }
   },
   "dictionary": {

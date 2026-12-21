@@ -21,12 +21,12 @@ export default {
   rounds: 5,
   skill: 'math',
   intro: 'ls_intro',
-  actors: [{ def: MO, x: 724, y: 330, scale: 0.6 }, { def: JO, x: 834, y: 330, scale: 0.6 }],
+  actors: [{ def: MO, x: 680, y: 330, scale: 0.6 }, { def: JO, x: 790, y: 330, scale: 0.6 }],
 
   background() {
     return `<rect width="1024" height="768" fill="url(#skyDay)"/>
       <path d="M0 330h1024v438H0z" fill="#8fd16f"/>
-      <g transform="translate(-96,0)"><path d="M740 330V120h260v210" fill="#fff6b0" stroke="${O}" stroke-width="5"/>
+      <g transform="translate(-140,0)"><path d="M740 330V120h260v210" fill="#fff6b0" stroke="${O}" stroke-width="5"/>
       <path d="M724 130l26-50h240l26 50z" fill="#ffd54a" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
       <path d="M776 80l-12 50h36l6-50zM856 80v50h36l-4-50zM932 80l14 50h36l-22-50z" fill="#fffaf0"/></g>
       <rect x="250" y="340" width="560" height="200" rx="18" fill="#f6e2c0" stroke="${O}" stroke-width="5"/>

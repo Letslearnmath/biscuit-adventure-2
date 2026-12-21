@@ -85,17 +85,17 @@ export default {
 
   // ---- Tide Pool Count (Sandy) ----
   tp_intro: ['biscuit', "Let's count the tide pool!"],
-  tp_there_are: ['sandy', 'There are'],
-  tp_there_is: ['sandy', 'There is'],
-  tp_wp_have: ['sandy', 'Look! In my tide pool there are'],
+  tp_there_are: ['biscuit', 'There are'],
+  tp_there_is: ['biscuit', 'There is'],
+  tp_wp_have: ['biscuit', 'Look! In the tide pool there are'],
   tp_one_more: ['sandy', 'A wave brings one more! How many are there now?'],
   tp_one_less: ['sandy', 'A wave takes one away! How many are there now?'],
-  tp_wave_brings: ['sandy', 'A wave brings'],
-  tp_more_now: ['sandy', 'more. How many are there now?'],
-  tp_wave_takes: ['sandy', 'A wave takes'],
-  tp_away_left: ['sandy', 'away. How many are left?'],
+  tp_wave_brings: ['biscuit', 'A wave brings'],
+  tp_more_now: ['biscuit', 'more. How many are there now?'],
+  tp_wave_takes: ['biscuit', 'A wave takes'],
+  tp_away_left: ['biscuit', 'away. How many are left?'],
   tp_count_with_me: ['sandy', 'Count them with me.'],
-  tp_start_at: ['sandy', 'Start at'],
+  tp_start_at: ['biscuit', 'Start at'],
   tp_last: ['sandy', 'It is this one. Tap it!'],
 
   // ---- Word Fishing (Clementine) ----

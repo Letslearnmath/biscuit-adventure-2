@@ -5,10 +5,12 @@ adventure for tablets, for children ages 5–8 (K–2 phonics, reading and math)
 CSS and JavaScript modules, no build step, no dependencies, works offline once installed.
 It starts from a copy of game 1's engine.
 
-**Current build: Phase 2e: Maple Hollow, Meadow Hills (the country fair), the Zoo, the
-Lighthouse and Ocean with Biscuit's fish tank, and the Whispering Woods and Witch Hut.**
+**Current build: Phase 2f: Maple Hollow, Meadow Hills (the country fair), the Zoo, the
+Lighthouse and Ocean with Biscuit's fish tank, the Whispering Woods and Witch Hut, and the
+Fairy Garden with Biscuit's flower garden.**
 Zibby's crash-landing opening, six Maple Hollow screens, three fair screens, five Zoo screens,
-five seaside screens, the looping Woods and Hazel's two Witch Hut screens:
+five seaside screens, the looping Woods, Hazel's two Witch Hut screens and three tiny-size
+Fairy Garden screens:
 
 ```
                                                               Ride Hill
@@ -24,6 +26,8 @@ five seaside screens, the looping Woods and Hazel's two Witch Hut screens:
                                 Witch Hut ──┘
                                         │ in
                                     Hut inside
+
+ Garden ── (Shrinking Potion at the oak's tiny door) ── down ── Root Tunnel ── Mushroom Village ── Dewdrop Pond
 ```
 
 What works now:
@@ -105,6 +109,35 @@ What works now:
     sparks at once); tap it again to put it away. Tap the snow globe to pick a place (Home, Town
     Square, Zoo Gate, Lighthouse Dock, Witch Hut; places not visited yet are greyed out) and
     arrive in a swirl of snow.
+- **Biscuit's flower garden and the Fairy Garden:**
+  - **Sprout's Seed Shop** (Clover the Rabbit, Market Lane) sells 10 seeds, 8 to 25 coins:
+    Daisy, Tulip, Sunflower, Bluebell, Glow Mushroom, Bubble Bloom, Lantern Flower, Music
+    Bellflower, Rainbow Rose and Star Lily. Biscuit can carry one seed per empty flower bed.
+  - Tap the flower beds in the garden for **garden watch mode**: drag a seed packet onto a bed
+    (or tap a packet, then a bed), then tap the watering can once. Each plant grows a stage
+    every time Biscuit finishes a puzzle anywhere: sprout, bud, bloom. Plants never wilt.
+    Drag a plant to another bed to move it (onto a planted bed, the two swap).
+  - **Fairies:** one comes out for every 2 blooming flowers, up to 6. They drift between the
+    flowers, dance in circles, play tag, follow your finger, and gather at any flower you tap.
+    Tapped flowers show off: the bellflower plays a note, the bubble bloom blows bubbles, the
+    star lily sparkles, the glow mushroom glows, the rainbow rose plays a scale (its petals
+    change colour all the time), and the lantern flower lights up (also whenever fairies dance
+    near it). Sunflowers turn to follow Biscuit in the garden, and your finger in watch mode.
+    When the garden has grown since the last visit, Biscuit says so.
+  - **The tiny door in the oak:** tap it (or drop the Shrinking Potion on it) and Biscuit takes
+    a sip, shrinks and goes down into the Fairy Garden, where everything is giant:
+    - Root Tunnel: glowing roots, fairy lanterns, a beetle as big as a pony, hidden coins under a
+      pebble. Walk up the tunnel to go home; Biscuit pops back to full size in the garden.
+    - Mushroom Village: **Queen Thistle** and her fairies, mushroom houses (one snores), a
+      snail with a teapot shell, coins under a clover leaf, and **Ladybug Doubles** (count the
+      spots on both wings; doubles to 10 with one wing closed; doubles, near doubles and even
+      or odd to 20). Once 5 flowers bloom in Biscuit's garden, the fairies give Biscuit the
+      **Nose Cone** for the rocket (until then it's their slide).
+    - Dewdrop Pond: **Fennimore** from game 1, a dewdrop as big as a beach ball, a water
+      strider, coins under a petal, and **Bluebell Word Families** (ring every bell that rhymes
+      with a picture word; -at / -ig / -op families; -ake / -ight / -ing families).
+  - The snow globe adds a Fairy Garden globe once Biscuit has been there (six globes show in
+    two rows).
 - **Shops** all work the same way now (the Zoo Gift Shop too): tap an item and the shopkeeper
   says its name and price; a green button buys it. If Biscuit can't afford it yet, a row of
   coins shows how many more she needs. A green tick marks things she already has.
@@ -124,9 +157,8 @@ What works now:
   Biscuit along the pond, plus a swing, kite, dandelions, rolling apples, a lamp and a yarn ball.
 
 Placeholders in this build (Biscuit says a line instead): the wardrobe mirror (scuba gear is
-saved but not worn yet), Journal desk, Toy Chest grid, flower plots, Clover's seed shelves, the
-oak's tiny door (the Fairy Garden comes next; the Shrinking Potion is ready for it), the
-Journal (stickers are saved but not shown yet) and the dive down to the Mermaid Palace.
+saved but not worn yet), Journal desk, Toy Chest grid, the Journal (stickers are saved but not
+shown yet) and the dive down to the Mermaid Palace.
 
 ## Run it on your computer
 

@@ -1,3 +1,4 @@
+// Numbers and words inside prompts are spoken by Biscuit (her clips); Sandy says whole lines.
 // Tide Pool Count (math) — Sandy the Hermit Crab's tide pool on the Beach.
 // Little creatures sit in the pool in two ten-frames (rows of five), so children can see
 // fives and tens. A wave brings some more or takes some away; the child taps the answer.
@@ -42,7 +43,7 @@ export default {
     return `<rect width="1024" height="768" fill="url(#skyDay)"/>
       <path d="M0 150q256-20 512 0t512 0v90H0z" fill="#5fb2e8"/><path d="M0 200q128-14 256 0t256 0 256 0 256 0" fill="none" stroke="#d6f1ff" stroke-width="5"/>
       <path d="M0 230q512-40 1024 0v538H0z" fill="#f1dfb8"/>
-      ${[[90, 300, 70], [960, 300, 60], [120, 520, 50], [930, 470, 40]].map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 0.6}" fill="#a9a39a" stroke="${O}" stroke-width="4"/>`).join('')}
+      ${[[90, 300, 70], [912, 296, 48], [120, 520, 50], [930, 470, 40]].map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 0.6}" fill="#a9a39a" stroke="${O}" stroke-width="4"/>`).join('')}
       <ellipse cx="${POOL.x}" cy="${POOL.y + 8}" rx="${POOL.rx + 20}" ry="${POOL.ry + 18}" fill="#a9a39a" stroke="${O}" stroke-width="5"/>
       <ellipse cx="${POOL.x}" cy="${POOL.y}" rx="${POOL.rx}" ry="${POOL.ry}" fill="#7cc8f2" stroke="#4a9fd0" stroke-width="5"/>
       ${[0, 1].map((f) => `<rect x="${POOL.x - 305 + f * 320}" y="${POOL.y - 72}" width="290" height="144" rx="10" fill="#9fd8f6" fill-opacity=".35" stroke="#d6f1ff" stroke-width="3"/>
@@ -86,12 +87,13 @@ export default {
     const name = (n) => Wd(n === 1 ? one : many, '.');
     const first = [L(ri === 0 && tier === 3 ? 'tp_wp_have' : a === 1 ? 'tp_there_is' : 'tp_there_are'), Nm(a), name(a)];
     return {
-      segs: first,
+      segs: [],
       async after(say) {
         view.reset();
+        if (!(await say(first, 'biscuit'))) return;
         if (tier === 1) { view.wave(); await say([L(op === '+' ? 'tp_one_more' : 'tp_one_less')]); return; }
         const wave = view.wave();
-        if (!(await say(op === '+' ? [L('tp_wave_brings'), Nm(b), L('tp_more_now')] : [L('tp_wave_takes'), Nm(b), L('tp_away_left')]))) return;
+        if (!(await say(op === '+' ? [L('tp_wave_brings'), Nm(b), L('tp_more_now')] : [L('tp_wave_takes'), Nm(b), L('tp_away_left')], 'biscuit'))) return;
         await wave;
       },
     };
@@ -105,17 +107,18 @@ export default {
       // count everything in the pool now, one by one
       return {
         segs: [L('tp_count_with_me')],
-        async after(say) { for (let i = 0; i < answer; i++) { view.pulse(i); if (!(await say([Nm(i + 1, i === answer - 1 ? '!' : ',')]))) return; } },
+        async after(say) { for (let i = 0; i < answer; i++) { view.pulse(i); if (!(await say([Nm(i + 1, i === answer - 1 ? '!' : ',')], 'biscuit'))) return; } },
       };
     }
     // level 1 at tiers 2-3: count on (or back) from the first number
     return {
-      segs: [L('tp_start_at'), Nm(a, '.')],
+      segs: [],
       async after(say) {
+        if (!(await say([L('tp_start_at'), Nm(a, '.')], 'biscuit'))) return;
         for (let i = 1; i <= b; i++) {
           const n = op === '+' ? a + i : a - i;
           view.pulse(op === '+' ? n - 1 : n, op === '-');
-          if (!(await say([Nm(n, i === b ? '.' : ',')]))) return;
+          if (!(await say([Nm(n, i === b ? '.' : ',')], 'biscuit'))) return;
         }
       },
     };
