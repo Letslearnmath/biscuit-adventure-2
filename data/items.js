@@ -88,6 +88,28 @@ export const ITEMS = {
     art: `<g stroke="${O}" stroke-width="3.500" stroke-linejoin="round"><path d="M40 14v60l-28 18V52z" fill="#e2473b"/><path d="M60 14v60l28 18V52z" fill="#e2473b"/>
       <rect x="38" y="10" width="24" height="70" rx="6" fill="#cfd4dc"/><path d="M18 60l22-12M82 60L60 48" stroke="#ffd54a" stroke-width="5"/><circle cx="50" cy="30" r="6" fill="#bfe6ff"/></g>`,
   },
+  rocketEngine: {
+    name: 'Rocket Engine', line: 'item_rocketengine',
+    art: `<g stroke="${O}" stroke-width="3.500" stroke-linejoin="round"><path d="M26 14h48l10 54H16z" fill="#5a6478"/><path d="M26 30h48M22 48h56" stroke="#9aa1ad" stroke-width="4"/>
+      <rect x="30" y="4" width="40" height="12" rx="4" fill="#cfd4dc"/><path d="M22 68q28 34 56 0z" fill="#ffa04a"/><path d="M36 68q14 18 28 0z" fill="#ffd54a" stroke-width="2"/></g>`,
+  },
+  shipKey: {
+    name: 'Ship Key', line: 'item_shipkey',
+    art: `<g stroke="${O}" stroke-width="3.500" stroke-linejoin="round"><circle cx="30" cy="50" r="18" fill="#ffd54a"/><circle cx="30" cy="50" r="7" fill="#fff3d6"/>
+      <path d="M48 46h40v8H48z" fill="#ffd54a"/><path d="M74 54v14h8V54M62 54v10h8V54" fill="#ffd54a"/></g>`,
+  },
+  pearlCrown: {
+    name: "Queen Pearla's Crown", line: 'item_pearlcrown',
+    art: `<g stroke="${O}" stroke-width="3.500" stroke-linejoin="round"><path d="M16 74l-4-44 18 18 20-30 20 30 18-18-4 44q-34 10-68 0z" fill="#ffd54a"/>
+      <circle cx="50" cy="56" r="8" fill="#f27a8a"/><circle cx="28" cy="62" r="5" fill="#5fd0c4"/><circle cx="72" cy="62" r="5" fill="#5fd0c4"/>
+      ${[[12, 28], [50, 16], [88, 28]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="6" fill="#fffaf0"/>`).join('')}</g>`,
+  },
+  porthole: {
+    name: 'Porthole Window', line: 'item_porthole',
+    art: `<g stroke="${O}" stroke-width="3.500"><circle cx="50" cy="50" r="38" fill="#cfd4dc"/><circle cx="50" cy="50" r="28" fill="#bfe6ff"/>
+      ${[0, 1, 2, 3, 4, 5, 6, 7].map((k) => `<circle cx="${50 + 33 * Math.cos(k * Math.PI / 4)}" cy="${50 + 33 * Math.sin(k * Math.PI / 4)}" r="3" fill="#9aa1ad" stroke-width="1.500"/>`).join('')}
+      <path d="M36 38q8-8 18-6" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>`,
+  },
   noseCone: {
     name: 'Nose Cone', line: 'item_nosecone',
     art: `<g stroke="${O}" stroke-width="3.500" stroke-linejoin="round"><path d="M50 6q30 30 30 84H20q0-54 30-84z" fill="#e2473b"/><path d="M34 40q16-6 32 0" fill="none" stroke="#fffaf0" stroke-width="6"/>

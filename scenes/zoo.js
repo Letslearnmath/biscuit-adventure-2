@@ -23,6 +23,9 @@ import { ITEMS } from '../data/items.js';
 import { HATTIE, GIGI, LEO, TOBIAS, WENDELL, SUNNY, MOMO, MAGS, ELLIE, FIFI } from '../characters/zoo.js';
 import { O, st, cloud, tuft, bush, coinPile, sign } from './parts.js';
 import { openShop } from './shop.js';
+import { wearShopItem, boughtWear } from './wardrobe.js';
+import { WEAR } from '../data/wardrobe.js';
+import { ownsWear } from '../engine/wardrobe.js';
 
 const quip = (game, id, chance = 0.4) => { if (!game.busy && Math.random() < chance) game.run(() => game.say(id)); };
 const GROUND = 650, SCALE = 0.78;
@@ -186,7 +189,9 @@ const gateArt = () => `
   ${sun(560, 70)}${cloud(80, 0.8, 110, 30)}${cloud(150, 0.55, 140, 80)}
   <path d="M-10 460q200-60 420-30t620-20v120H-10z" fill="#b5e09a"/>
   <!-- the Jungle House: a glasshouse full of jungle plants, at the top of the path -->
+  <defs><clipPath id="jhGlass"><path d="M60 410V320q110-120 220 0v90z"/></clipPath></defs>
   <g>
+    <g clip-path="url(#jhGlass)">
     <path d="M164 404q-6-56 6-102" fill="none" stroke="#8a5a34" stroke-width="10" stroke-linecap="round"/>
     ${[[-70, -20], [-30, -50], [20, -48], [60, -14], [0, -70]].map(([dx, dy]) => `<path d="M170 304q${dx * 0.35} ${dy * 0.7 - 7} ${dx * 0.7} ${dy * 0.7 + 21}q${-dx * 0.14} ${-dy * 0.28 - 4} ${-dx * 0.7} ${-dy * 0.7 - 21}z" fill="#3f9d4a" stroke="${O}" stroke-width="3" stroke-linejoin="round"/>`).join('')}
     <path d="M60 410V320q110-120 220 0v90z" fill="#bfe6ff" fill-opacity=".75" ${st}/>
@@ -194,7 +199,8 @@ const gateArt = () => `
     <circle cx="118" cy="372" r="7" fill="#ff7a9a" stroke="${O}" stroke-width="2"/><circle cx="232" cy="362" r="7" fill="#ffd54a" stroke="${O}" stroke-width="2"/>
     <path d="M60 410V320q110-120 220 0v90z" fill="#fff" fill-opacity=".18" ${st}/>
     <path d="M170 228v182M60 350h220M94 278q76-34 152 0M110 254v156M230 254v156" fill="none" stroke="${O}" stroke-width="2.500" opacity=".7"/>
-    <path d="M80 300q8-22 22-34" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <path d="M86 318q8-22 22-34" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/></g>
+    <path d="M60 410V320q110-120 220 0v90z" fill="none" ${st}/>
     <rect x="52" y="406" width="236" height="30" rx="4" fill="#c8553d" ${st}/><path d="M52 421h236M90 406v15M130 421v15M170 406v15M210 421v15M250 406v15" stroke="#a8432f" stroke-width="2.500"/>
     <path d="M150 436v-46q20-24 40 0v46z" fill="#2f6b3c" ${st} stroke-width="3"/><circle cx="182" cy="414" r="3" fill="#ffd54a"/>
   </g>
@@ -248,16 +254,21 @@ async function visitHattie(game) {
   await game.say('hattie_again');
 }
 
-/** The Gift Shop (the shared shop window in shop.js). */
+/** The Gift Shop (the shared shop window in shop.js): the two animal things, then hats, glasses
+ *  and other clothes for Biscuit's wardrobe (coins; data/wardrobe.js shop 'hattie'). */
+const HATTIE_WEAR = Object.keys(WEAR).filter((id) => WEAR[id].shop === 'hattie');
 const SHOP = [['floaties', 15, 'hattie_floaties'], ['sweater', 25, 'hattie_sweater']];
 async function giftShop(game) {
   const h = game.actors.hattie;
   if (h) h.react('wave');
   await openShop({
     title: 'GIFT SHOP', color: '#ffd54a', keeper: HATTIE, hello: 'hattie_shop',
-    items: SHOP.map(([id, price, line]) => ({ id, art: ITEMS[id].art, price, line })),
-    status: (id) => (gotItem(id) ? 'hattie_have_it' : null),
-    async buy(id, at) { setFlag(`got_${id}`); await addItem(id, at); },
+    items: [...SHOP.map(([id, price, line]) => ({ id, art: ITEMS[id].art, price, line })), ...HATTIE_WEAR.map((id) => wearShopItem(id, 'hattie'))],
+    status: (id) => (WEAR[id] ? (ownsWear(id) ? 'hattie_have_it' : null) : gotItem(id) ? 'hattie_have_it' : null),
+    async buy(id, at) {
+      if (WEAR[id]) { await boughtWear(id); return; }
+      setFlag(`got_${id}`); await addItem(id, at);
+    },
     lines: { sold: 'hattie_sold', need: 'hattie_need_more', have: 'hattie_have_it' },
   });
 }
@@ -344,9 +355,9 @@ const savannaArt = () => `
     ${zebra(404, 618, 0.9, 1)}
   </g>
   <!-- the rock (with a brush behind it) and Leo's puddle -->
-  ${itemAt('maneBrush', 604, 540, 0.5)}
+  ${itemAt('maneBrush', 594, 562, 0.5)}
   <path d="M520 620q-6-60 40-66q50-4 56 30q4 30-20 36z" fill="#a9a39a" ${st}/><path d="M540 580q16-10 36-6" fill="none" stroke="#c9c3ba" stroke-width="5" stroke-linecap="round"/>
-  <ellipse cx="700" cy="650" rx="70" ry="14" fill="#7cc8f2" stroke="#4a9fd0" stroke-width="4"/>
+  <ellipse cx="716" cy="622" rx="66" ry="12" fill="#7cc8f2" stroke="#4a9fd0" stroke-width="4"/>
   <g id="slot-leo"></g>
   <path d="M850 360q-14 10-30 4M870 380q-14 10-30 4" fill="none" stroke="#7cc8f2" stroke-width="4" stroke-linecap="round" class="twinkle"/>
   <g id="slot-gigi"></g>
@@ -552,9 +563,9 @@ const pondArt = () => `
   <path d="M-10 450q200-60 420-30t620-20v120H-10z" fill="#b5e09a"/>
   ${Array.from({ length: 6 }, (_, i) => `<path d="M${40 + i * 180} 470q-10-60 6-110" stroke="#4f9d52" stroke-width="5" fill="none"/><ellipse cx="${46 + i * 180}" cy="356" rx="7" ry="20" fill="#8a5a34" stroke="${O}" stroke-width="2"/>`).join('')}
   <path d="M0 500q512-40 1024 0v268H0z" fill="#8fd16f"/>
-  <ellipse cx="560" cy="568" rx="410" ry="58" fill="#7cc8f2" stroke="#4a9fd0" stroke-width="6"/>
-  <path d="M250 556q20-6 40 0M720 590q20-6 40 0M470 600q20-6 40 0" stroke="#d6f1ff" stroke-width="4" fill="none" stroke-linecap="round"/>
-  ${[[420, 561], [540, 580], [610, 555], [680, 585], [340, 588]].map(([x, y]) => `<path d="M${x} ${y}m-34 0a34 12 0 1 0 68 0a34 12 0 1 0-68 0" fill="#62b865" stroke="${O}" stroke-width="3"/><path d="M${x} ${y}l30-6" stroke="#8fd16f" stroke-width="4"/>`).join('')}
+  <ellipse cx="610" cy="552" rx="350" ry="50" fill="#7cc8f2" stroke="#4a9fd0" stroke-width="6"/>
+  <path d="M300 556q20-6 40 0M720 580q20-6 40 0M470 588q20-6 40 0" stroke="#d6f1ff" stroke-width="4" fill="none" stroke-linecap="round"/>
+  ${[[420, 561], [540, 580], [610, 555], [680, 578], [380, 576]].map(([x, y]) => `<path d="M${x} ${y}m-34 0a34 12 0 1 0 68 0a34 12 0 1 0-68 0" fill="#62b865" stroke="${O}" stroke-width="3"/><path d="M${x} ${y}l30-6" stroke="#8fd16f" stroke-width="4"/>`).join('')}
   ${[[460, 552], [650, 574]].map(([x, y]) => `<g transform="translate(${x},${y})"><circle r="8" fill="#ffb3d1" stroke="${O}" stroke-width="2"/><circle r="3" fill="#ffd54a"/></g>`).join('')}
   <g class="bob" style="animation-duration:2.4s">${itemAt('stripedBall', 520, 556, 0.5)}</g>
   <g id="slot-ellie"></g>
@@ -567,7 +578,7 @@ const lilyPond = {
   area: 'zoo', ground: GROUND + 20, scale: SCALE,
   art: pondArt,
   actors: [
-    { def: ELLIE, x: 210, y: 600, scale: 0.6, slot: '#slot-ellie', dir: 1 },
+    { def: ELLIE, x: 180, y: 600, scale: 0.6, slot: '#slot-ellie', dir: 1 },
     { def: FIFI, x: 800, y: 610, scale: 0.7, slot: '#slot-fifi', dir: -1 },
   ],
   update(root) { showPile(root, 'pondCoins'); showItem(root, 'stripedBall'); },
@@ -575,7 +586,7 @@ const lilyPond = {
   hotspots: [
     coinSpot('pondCoins', [30, 518, 70, 46], 64, 536),
     itemSpot('stripedBall', [480, 516, 80, 80], 'biscuit_found_ball', 420),
-    animalSpot('ellie', [140, 420, 200, 190], 360),
+    animalSpot('ellie', [110, 420, 200, 190], 330),
     animalSpot('fifi', [740, 380, 140, 240], 700),
   ],
   next() {

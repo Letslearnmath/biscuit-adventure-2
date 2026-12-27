@@ -364,8 +364,8 @@ const dockArt = () => `
     <path d="M770 600v-50" stroke="${O}" stroke-width="6"/><path d="M770 566l100-130" stroke="${O}" stroke-width="6" stroke-linecap="round"/><path d="M770 566l100-130" stroke="#c98f2c" stroke-width="3" stroke-linecap="round"/>
     <path d="M870 436q14 80 6 160" fill="none" stroke="#3a3f4b" stroke-width="2"/><circle cx="874" cy="560" r="6" fill="#e2473b" stroke="${O}" stroke-width="2"/></g>
   <!-- the dive point: ladder rails over the end of the dock, a ring buoy and the diver-down flag -->
-  <g id="dive"><path d="M890 600v-56q0-24 24-24t24 24v80M922 600v-56q0-8 8-8" fill="none" stroke="${O}" stroke-width="9" stroke-linecap="round"/>
-    <path d="M890 600v-56q0-24 24-24t24 24v80" fill="none" stroke="#cfd4dc" stroke-width="4" stroke-linecap="round"/>
+  <g id="dive"><path d="M880 602h68v44h-68z" fill="#2f78b8" ${st} stroke-width="4"/><path d="M890 616h48M890 634h48" stroke="#cfd4dc" stroke-width="4"/><path d="M890 646v-102q0-24 24-24t24 24v102M922 600v-56q0-8 8-8" fill="none" stroke="${O}" stroke-width="9" stroke-linecap="round"/>
+    <path d="M890 646v-102q0-24 24-24t24 24v102" fill="none" stroke="#cfd4dc" stroke-width="4" stroke-linecap="round"/>
     <path d="M1000 600V400" stroke="${O}" stroke-width="8" stroke-linecap="round"/><path d="M1000 404h-70v50h70z" fill="#e2473b" ${st} stroke-width="3"/><path d="M932 406l66 46" stroke="#fffaf0" stroke-width="10"/>
     <g transform="translate(974,548)"><circle r="24" fill="none" stroke="${O}" stroke-width="15"/><circle r="24" fill="none" stroke="#fffaf0" stroke-width="9"/><circle r="24" fill="none" stroke="#e2473b" stroke-width="9" stroke-dasharray="18.850 18.850"/></g></g>
   <g id="jumper" style="display:none"><g transform="scale(.9)">${AQUA.goldfish.art}</g></g>
@@ -411,7 +411,7 @@ const dock = {
   update(root) { showPile(root, 'dockCoins'); },
   exits: [
     { dir: 'left', to: 'beach' },
-    { dir: 'down', to: 'mermaid', rect: [890, 390, 134, 220], walkX: 880, blocked: () => (hasAllGear() ? 'biscuit_dive_soon' : 'biscuit_need_gear') },
+    { dir: 'down', to: 'reefGate', rect: [890, 390, 134, 220], walkX: 880, blocked: () => (hasAllGear() ? null : 'biscuit_need_gear') },
   ],
   hotspots: [
     { id: 'jump', rect: [470, 330, 300, 190], surprise: fishJump },

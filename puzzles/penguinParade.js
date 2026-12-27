@@ -1,7 +1,9 @@
 // Penguin Parade (math, number order) — Wendell's friends at Penguin Cove line up.
 //   Tier 1: tap the penguins in order, 1 to 5 / 7 / 10; each one waddles into the parade.
-//   Tier 2: a line of five numbers within 20 with one missing (also "what comes after / before").
-//   Tier 3: order four numbers to 100, or choose <, > or = between two penguins.
+//   Tier 2 (1st grade): a line of five numbers with one missing (also "what comes after /
+//           before"): within 20, then to 100, then counting by tens to 120.
+//   Tier 3 (2nd grade): order four numbers or choose <, > or = between two penguins: to 100,
+//           then three-digit numbers to 1000; then skip counting by 5s, 10s and 100s.
 import { el, S, O, pick, randInt, shuffle, flash, anim, sparkles, tween } from '../engine/svg.js';
 import { L, Nm } from '../engine/dialogue.js';
 import { sfx } from '../engine/sfx.js';
@@ -43,18 +45,35 @@ export default {
         const n = [5, 7, 10][step - 1];
         r = { tier, kind: 'line', nums: Array.from({ length: n }, (_, i) => i + 1) };
         r.order = r.nums.slice();
-      } else if (tier === 2) {
-        const start = randInt(step === 1 ? 1 : 0, step === 1 ? 6 : 16), gap = randInt(0, 4);
-        const nums = Array.from({ length: 5 }, (_, i) => start + i), ans = nums[gap];
+      } else if (tier === 2 || (tier === 3 && step === 3 && Math.random() < 0.6)) {
+        // a line of five with one missing: by ones to 20 / to 100, by tens to 120, or (tier 3) by 5s, 10s, 100s
+        let d = 1, start;
+        if (tier === 2) {
+          if (step === 1) start = randInt(1, 15);
+          else if (step === 2) start = randInt(20, 95);
+          else { d = 10; start = randInt(1, 79); }
+        } else {
+          d = pick([5, 10, 100]);
+          start = d === 5 ? 5 * randInt(1, 30) : d === 10 ? randInt(12, 590) : randInt(1, 5) * 100 + randInt(0, 9) * 10;
+        }
+        const gap = randInt(0, 4);
+        const nums = Array.from({ length: 5 }, (_, i) => start + i * d), ans = nums[gap];
         const opts = new Set([ans]);
-        for (const v of shuffle([ans + 1, ans - 1, ans + 2, ans + 10, ans - 2])) if (opts.size < 3 && v >= 0 && v <= 20 && !nums.includes(v)) opts.add(v);
+        const lures = d === 1 ? [ans + 1, ans - 1, ans + 2, ans + 10, ans - 2] : [ans + 1, ans - 1, ans + d, ans - d, ans + (d === 100 ? 10 : d === 10 ? 1 : 10)];
+        for (const v of shuffle(lures)) if (opts.size < 3 && v >= 0 && !nums.includes(v)) opts.add(v);
         for (const v of [ans + 3, ans - 3, ans + 4]) if (opts.size < 3 && v >= 0) opts.add(v);
-        r = { tier, kind: 'missing', nums, gap, ans, opts: [...opts].sort((a, b) => a - b) };
+        r = { tier, kind: 'missing', d, nums, gap, ans, opts: [...opts].sort((a, b) => a - b) };
       } else if (step > 1 && Math.random() < 0.5) {
+        const lo = step === 1 ? 10 : 100, hi = step === 1 ? 99 : 999;
         const set = new Set();
-        while (set.size < 4) set.add(randInt(10, 99));
+        const h = randInt(1, 8) * 100;
+        while (set.size < 4) set.add(step === 1 || Math.random() < 0.5 ? randInt(lo, hi) : h + randInt(0, 99));   // some share their hundreds
         r = { tier, kind: 'order', nums: shuffle([...set]) };
         r.order = [...set].sort((a, b) => a - b);
+      } else if (step > 1) {
+        const a = randInt(100, 999), k = Math.random();
+        const b = k < 0.12 ? a : k < 0.4 ? (a % 100) + 100 * randInt(1, 9) : k < 0.7 ? a - (a % 100) + randInt(0, 99) : a - (a % 10) + randInt(0, 9);
+        r = { tier, kind: 'compare', a, b, ans: a > b ? '>' : a < b ? '<' : '=' };
       } else {
         const a = randInt(10, 99);
         const b = Math.random() < 0.15 ? a : Math.random() < 0.5 ? 10 * randInt(1, 9) + (a % 10) : (Math.floor(a / 10) * 10 + randInt(0, 9)) || 11;
@@ -84,6 +103,7 @@ export default {
     if (r.kind === 'line') return [L(i === 0 ? 'pp_q_line' : 'pp_q_line_short'), Nm(r.order.length, '.')];
     if (r.kind === 'order') return [L('pp_q_order')];
     if (r.kind === 'compare') return [L('pp_q_compare')];
+    if (r.d > 1) return [L(`pp_q_by${r.d}`)];
     if (r.gap === 4) return [L('pp_q_after'), Nm(r.nums[3], '?')];
     if (r.gap === 0) return [L('pp_q_before'), Nm(r.nums[1], '?')];
     return [L('pp_q_missing')];
@@ -93,12 +113,15 @@ export default {
     const r = round;
     if (level >= 3) return { segs: [L('pp_last')] };
     if (r.kind === 'line') return { segs: level === 1 ? [L('pp_next')] : [L('pp_next'), Nm(r.order[r.next], '!')] };
-    if (r.kind === 'order') return { segs: level === 1 ? [L('pp_tens_first')] : [L('pp_smallest')] };
+    const big = Math.max(...(r.nums || [r.a, r.b])) > 99;
+    if (r.kind === 'order') return { segs: level === 1 ? [L(big ? 'pp_hundreds_first' : 'pp_tens_first')] : [L('pp_smallest')] };
     if (r.kind === 'compare') {
-      if (level === 1) return { segs: [L('pp_tens_first'), L('pp_mouth')] };
+      if (level === 1) return { segs: [L(big ? 'pp_hundreds_first' : 'pp_tens_first'), L('pp_mouth')] };
+      if (big) return { segs: [L(r.a === r.b ? 'pp_same' : r.a > r.b ? 'pp_left_bigger' : 'pp_right_bigger')] };
       if (r.a === r.b) return { segs: [L('pp_same')] };
       return { segs: [Nm(r.a), L(r.a > r.b ? 'pp_bigger' : 'pp_smaller'), Nm(r.b, '.')] };
     }
+    if (r.d > 1) return { segs: [L(`pp_by${r.d}`)] };
     if (level === 1) return { segs: [L('pp_count_up')] };
     if (r.gap === 0) return { segs: [L('pp_before_is'), Nm(r.nums[1]), L('pp_is'), Nm(r.ans, '.')] };
     return { segs: [L('pp_after_is'), Nm(r.nums[r.gap - 1]), L('pp_is'), Nm(r.ans, '.')] };
@@ -110,14 +133,16 @@ export default {
     if (r.kind === 'compare') return mountCompare(layer, api);
     // line / order: scattered penguins that waddle into the parade line
     const n = r.nums.length;
-    const slotX = (i) => 512 + (i - (r.order.length - 1) / 2) * Math.min(88, 760 / r.order.length);
-    const spots = shuffle(Array.from({ length: 10 }, (_, i) => [150 + (i % 5) * 150 + (Math.floor(i / 5) % 2) * 50, 480 + Math.floor(i / 5) * 140]));
+    // ordering a few big numbers: bigger penguins in one row, so the numbers are easy to read
+    const big = r.kind === 'order' && n <= 5, k = big ? 1.4 : 1;
+    const slotX = (i) => 512 + (i - (r.order.length - 1) / 2) * (big ? 150 : Math.min(88, 760 / r.order.length));
+    const spots = big ? shuffle(Array.from({ length: n }, (_, i) => [512 + (i - (n - 1) / 2) * 180, 560]))
+      : shuffle(Array.from({ length: 10 }, (_, i) => [150 + (i % 5) * 150 + (Math.floor(i / 5) % 2) * 50, 480 + Math.floor(i / 5) * 140]));
     let off = {}, allowOnly = null, lastTap = null, busy = false;
     const pens = r.nums.map((v, i) => {
-      const g = S(penguin(v), { class: 'hot' }, layer);
+      const g = S(`<g transform="scale(${k})">${penguin(v)}<rect x="-40" y="-100" width="80" height="110" fill="transparent" pointer-events="all"/></g>`, { class: 'hot' }, layer);
       g.at = spots[i]; g.v = v;
       g.setAttribute('transform', `translate(${g.at[0]},${g.at[1]})`);
-      S('<rect x="-40" y="-100" width="80" height="110" fill="transparent" pointer-events="all"/>', {}, g);
       g.addEventListener('pointerdown', (e) => {
         e.preventDefault();
         if (off[v] || busy || (allowOnly !== null && allowOnly !== v)) return;

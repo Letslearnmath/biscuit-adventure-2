@@ -1,7 +1,7 @@
 // Popcorn Cart (math, money) — Pepper the Porcupine's cart on Meadow Lane.
 //   Tier 1: which pile of pennies is worth more?
-//   Tier 2: count a handful of mixed coins (to 50¢).
-//   Tier 3: equal groups: 3 bags at 5¢ each.
+//   Tier 2: count a handful of mixed coins (to 50¢, 75¢, then 99¢ with a quarter).
+//   Tier 3: equal groups: 3 bags at 5¢ each; then 3¢ and 4¢ bags; then dimes and quarters to $1.
 import { S, O, pick, randInt, shuffle } from '../engine/svg.js';
 import { L, Nm } from '../engine/dialogue.js';
 import { pic } from '../data/pictures.js';
@@ -23,7 +23,7 @@ export default {
   rounds: 5,
   skill: 'math',
   intro: 'pc_intro',
-  actors: [{ def: PEPPER, x: 900, y: 420, scale: 0.7 }],
+  actors: [{ def: PEPPER, x: 904, y: 486, scale: 0.7 }],
 
   background() {
     return `<rect width="1024" height="768" fill="url(#skyDay)"/>
@@ -42,16 +42,18 @@ export default {
         if (a === b) continue;
         r = { tier, piles: [a, b], right: a > b ? 0 : 1, key: `${a}-${b}` };
       } else if (tier === 2) {
-        const kinds = [[10, 1], [5, 1, 10], [10, 5, 1]][step - 1];
+        const kinds = [[10, 5, 1], [10, 5, 1], [25, 10, 5, 1]][step - 1];
         const coins = [];
-        const n = randInt(3, step + 4);
+        const n = randInt(4, step + 5);
         for (let i = 0; i < n; i++) coins.push(pick(kinds));
+        if (step === 3 && !coins.includes(25)) coins[0] = 25;
         coins.sort((x, y) => y - x);
         const total = coins.reduce((x, y) => x + y, 0);
-        if (total > 50) continue;
+        if (total > [50, 75, 99][step - 1] || total < 15) continue;
         r = { tier, coins, total, opts: near(total, 5), key: coins.join() };
       } else {
-        const each = [[2, 5], [5, 10], [2, 5, 10]][step - 1], m = pick(each), n = randInt(2, step === 1 ? 3 : 5);
+        // equal bags: skip counting by 5s and 10s, then 3s and 4s, then quarters (4 bags at 25¢ is $1)
+        const each = [[5, 10], [3, 4, 5], [10, 25]][step - 1], m = pick(each), n = randInt(m === 25 ? 2 : 3, m === 25 ? 4 : 5);
         r = { tier, m, n, total: m * n, opts: near(m * n, m), key: `${m}x${n}` };
       }
       if (r.key !== last) break;
@@ -95,10 +97,10 @@ export default {
     if (tier === 2) {
       const { coins } = round;
       const w = Math.min(90, 600 / coins.length);
-      S(coins.map((c, i) => `<g transform="translate(${460 - ((coins.length - 1) * w) / 2 + i * w},330) scale(1.3)">${coinArt(c)}</g>`).join(''), { 'pointer-events': 'none' }, layer);
+      S(coins.map((c, i) => `<g transform="translate(${500 - ((coins.length - 1) * w) / 2 + i * w},330) scale(1.3)">${coinArt(c)}</g>`).join(''), { 'pointer-events': 'none' }, layer);
     } else {
       const { n, m } = round;
-      const w = 130, x0 = 460 - ((n - 1) * w) / 2;
+      const w = 130, x0 = 500 - ((n - 1) * w) / 2;
       S(Array.from({ length: n }, (_, i) => `${pic('popcorn', x0 + i * w - 50, 220, 100)}${priceTag(x0 + i * w + 6, 380, m, 0.6)}`).join(''), { 'pointer-events': 'none' }, layer);
     }
     return choices(layer, api, round.opts.map((v) => ({ value: v, art: (cx, cy) => word(cx, cy, `${v}¢`, 52) })), round.opts.indexOf(round.total), { y: 645, w: 170, h: 110 });

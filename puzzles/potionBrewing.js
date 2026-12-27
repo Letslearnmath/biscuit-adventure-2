@@ -1,7 +1,8 @@
 // Potion Brewing (math: measurement) — Hazel's potion bench in the Witch Hut.
 //   Tier 1: count scoops. The recipe card shows a number and that many scoops; the child taps
 //           the jar once per scoop (Biscuit counts aloud), then taps Hazel's spoon to stir.
-//   Tier 2: add two ingredients (how many scoops in all?), and heavier / lighter on a scale.
+//   Tier 2: add two ingredients (how many scoops in all? to 10, 15, then 20; counting on from
+//           the first number), and heavier / lighter on a scale.
 //   Tier 3: measure with units (how many spoons long?), and fill a jar to a half, a quarter,
 //           three quarters or the top, then stir.
 // Every number and word in a prompt is spoken by Biscuit, so the word clips are only needed
@@ -83,8 +84,12 @@ export default {
         r.key = `s${r.target}`;
       } else if (tier === 2) {
         if (turn % 2) {
-          const top = [5, 8, 10][step - 1];
-          const a = randInt(1, top - 1), b = randInt(1, top - a);
+          // to 10, then to 15, then to 20 (both numbers 5 or more, so counting all is slow and
+          // counting on from the bigger number pays off)
+          let a, b;
+          if (step === 1) { a = randInt(2, 8); b = randInt(2, 10 - a); }
+          else if (step === 2) { a = randInt(6, 9); b = randInt(11 - a, 15 - a); }
+          else { a = randInt(5, 10); b = randInt(Math.max(5, 11 - a), Math.min(10, 20 - a)); }
           r = { kind: 'add', a, b, answer: a + b, stuff: pick(POTION_STUFF), stuff2: pick(POTION_STUFF) };
           r.key = `a${a}${b}`;
         } else {
@@ -107,7 +112,7 @@ export default {
     recent = [r.key, ...recent].slice(0, 3);
     r.tier = tier; r.step = step; r.count = 0; r.miss = null;
     if (r.kind === 'add' || r.kind === 'measure') {
-      const max = r.kind === 'add' ? 10 : 10, n = step === 1 ? 3 : 4;
+      const max = r.kind === 'add' ? 20 : 10, n = step === 1 ? 3 : 4;
       const ds = shuffle([1, -1, 2, -2, 3].map((d) => r.answer + d).filter((v) => v >= 1 && v <= max));
       r.choices = shuffle([r.answer, ...ds.slice(0, n - 1)]).sort((x, y) => x - y);
     }
@@ -166,6 +171,16 @@ export default {
     }
     if (level >= 3) return { segs: [L('hazel_last')] };
     if (r.kind === 'weigh') return { segs: [L('pb_heavy_hint')] };
+    if (r.kind === 'add' && level === 1 && r.answer > 10) {
+      // count on from the first number
+      return {
+        segs: [],
+        async after(say) {
+          if (!(await say([L('tp_start_at'), Nm(r.a, '.')], 'biscuit'))) return;
+          for (let i = 0; i < r.b; i++) { v.pulse(r.a + i); if (!(await say([Nm(r.a + i + 1, i === r.b - 1 ? '!' : ',')], 'biscuit'))) return; }
+        },
+      };
+    }
     if (r.kind === 'add') {
       return {
         segs: [L('pb_count_all')],

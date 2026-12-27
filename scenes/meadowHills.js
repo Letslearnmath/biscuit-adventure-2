@@ -380,7 +380,7 @@ const rideArt = () => `
   </g>
   <!-- roller coaster -->
   <g id="coaster">
-    ${[[700, 470], [760, 300], [800, 260], [840, 390], [880, 450], [950, 330], [990, 340]].map(([x, y]) => `<path d="M${x} ${y}V600" stroke="#a8713f" stroke-width="7"/>`).join('')}
+    ${[[740, 339], [790, 258], [830, 289], [870, 433], [910, 444], [950, 362], [990, 328]].map(([x, y]) => `<path d="M${x} ${y}V600" stroke="#a8713f" stroke-width="7"/>`).join('')}
     <path d="${TRACK}" fill="none" stroke="${O}" stroke-width="16" stroke-linejoin="round"/>
     <path id="track" d="${TRACK}" fill="none" stroke="#3f8fd6" stroke-width="9" stroke-linejoin="round"/>
     <path d="${TRACK}" fill="none" stroke="#fffaf0" stroke-width="2" stroke-dasharray="4 14"/>

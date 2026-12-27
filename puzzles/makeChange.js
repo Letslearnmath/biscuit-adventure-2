@@ -1,6 +1,6 @@
 // Make Change (math, money) — Rosie's cash box.
 //   Tier 1: count pennies to 10.
-//   Tier 2: pennies, nickels and dimes.
+//   Tier 2: pennies, nickels and dimes to 50¢, then quarters too, to 99¢.
 //   Tier 3: quarters, and making change under one dollar.
 // Tap coins in the tray to put them on the mat, tap a coin on the mat to
 // take it back, then ring the bell to check. Any mix of coins that adds up
@@ -52,7 +52,7 @@ export default {
     let r;
     for (let tries = 0; tries < 12; tries++) {
       if (tier === 1) r = { kinds: [1], price: randInt([1, 3, 5][step - 1], [5, 8, 10][step - 1]) };
-      else if (tier === 2) r = { kinds: [1, 5, 10], price: randInt([5, 10, 15][step - 1], [15, 30, 50][step - 1]) };
+      else if (tier === 2) r = { kinds: step === 3 ? [1, 5, 10, 25] : [1, 5, 10], price: randInt([12, 20, 30][step - 1], [30, 50, 99][step - 1]) };
       else if (step === 1) r = { kinds: [1, 5, 10, 25], price: randInt(26, 90) };
       else {
         const paid = step === 2 ? 50 : 100, price = step === 2 ? randInt(26, 49) : randInt(6, 18) * 5;
@@ -171,3 +171,6 @@ export default {
     };
   },
 };
+
+/** For tests: the current round. */
+export const peek = () => round;

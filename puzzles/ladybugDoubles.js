@@ -1,8 +1,9 @@
 // Ladybug Doubles (math: facts) — Queen Thistle's ladybugs in Mushroom Village.
 //   Tier 1: count the spots on both wings (up to 5, 8, then 10 in all).
-//   Tier 2: doubles to 10. One wing shows its spots and the other is closed; the wings always
-//           match, so 4 spots on one wing means 4 + 4.
-//   Tier 3: doubles and near doubles to 20 (6 + 6, 6 + 7), and even or odd: pair up the spots.
+//   Tier 2 (1st grade): doubles to 20. One wing shows its spots and the other is closed; the
+//           wings always match, so 7 spots on one wing means 7 + 7. Then near doubles (6 + 7).
+//   Tier 3 (2nd grade): near doubles both ways (8 + 7, 9 + 10), even or odd (pair up the
+//           spots), and halves: 16 spots shared the same on both wings, how many on one?
 // Every number in a prompt or hint is spoken by Biscuit, so the number clips are only needed
 // in her voice; Queen Thistle says only whole lines.
 import { el, S, O, randInt, shuffle, pick, anim, tween, sparkles, wait } from '../engine/svg.js';
@@ -49,15 +50,21 @@ export default {
         const max = [5, 8, 10][step - 1];
         const a = randInt(1, Math.min(5, max - 1)), b = randInt(1, Math.min(5, max - a));
         r = { kind: 'count', a, b, ans: a + b };
-      } else if (tier === 2) {
-        const n = step === 1 ? randInt(1, 3) : randInt(2, 5);
+      } else if (tier === 2 && step < 3) {
+        const n = step === 1 ? randInt(2, 6) : randInt(5, 10);
         r = { kind: 'double', a: n, b: n, ans: 2 * n };
+      } else if (tier === 2) {
+        const a = randInt(3, 7);
+        r = { kind: 'near', a, b: a + 1, ans: 2 * a + 1 };
       } else if (step >= 2 && turn % 3 === 0) {
-        const n = randInt(4, 20), a = Math.min(10, Math.ceil(n / 2) + randInt(-1, 1));
+        const n = randInt(9, 20), a = Math.min(10, Math.ceil(n / 2) + randInt(-1, 1));
         r = { kind: 'evenodd', a, b: n - a, ans: n % 2 ? 'odd' : 'even' };
+      } else if (step >= 2 && turn % 3 === 1) {
+        const a = randInt(4, 10);
+        r = { kind: 'half', a, b: a, total: 2 * a, ans: a };
       } else {
-        const a = randInt(step === 1 ? 4 : 3, 9), near = step > 1 && Math.random() < 0.65;
-        r = { kind: 'near', a, b: near ? a + 1 : a, ans: near ? 2 * a + 1 : 2 * a };
+        const a = randInt(5, 9), near = Math.random() < 0.7, flip = near && Math.random() < 0.5;
+        r = near ? { kind: 'near', a: flip ? a + 1 : a, b: flip ? a : a + 1, ans: 2 * a + 1 } : { kind: 'near', a, b: a, ans: 2 * a };
       }
       r.key = `${r.kind}${r.a},${r.b}`;
       if (r.key !== lastKey) break;
@@ -65,7 +72,8 @@ export default {
     lastKey = r.key;
     if (typeof r.ans === 'number') {
       const opts = new Set([r.ans]);
-      for (const d of shuffle([1, -1, 2, -2])) if (opts.size < 3 && r.ans + d >= 1 && r.ans + d <= 20) opts.add(r.ans + d);
+      const ds = r.kind === 'half' ? [1, -1, r.a] : [1, -1, 2, -2];   // a half's tempting wrong answer is the double
+      for (const d of shuffle(ds)) if (opts.size < 3 && r.ans + d >= 1 && r.ans + d <= 20) opts.add(r.ans + d);
       r.opts = [...opts].sort((m, n) => m - n);
     } else r.opts = ['even', 'odd'];
     round = r;
@@ -79,7 +87,8 @@ export default {
     const segs = r.kind === 'count' ? [L('ld_q_count')]
       : r.kind === 'double' ? [L('ld_q_one_wing'), Nm(r.a), L('ld_q_each_wing')]
         : r.kind === 'near' ? [Nm(r.a), L('ls_plus'), Nm(r.b, '.'), L('ld_q_in_all')]
-          : [L('ld_q_even')];
+          : r.kind === 'half' ? [L('ld_q_one_wing'), Nm(r.total), L('ld_q_half')]
+            : [L('ld_q_even')];
     return { segs: [], after: (say) => say(segs, 'biscuit') };
   },
 
@@ -89,6 +98,10 @@ export default {
     if (r.kind === 'count') {
       if (level === 1) return { segs: [], after: async (say) => { if (!(await say([L('ld_hint_count')], 'biscuit'))) return; await r.view.countAloud(say); } };
       return { segs: [], after: (say) => say([Nm(r.a), L('ls_plus'), Nm(r.b), L('dp_makes'), Nm(r.ans, '.')], 'biscuit') };
+    }
+    if (r.kind === 'half') {
+      if (level === 1) return { segs: [], after: (say) => say([L('ld_hint_half')], 'biscuit') };
+      return { segs: [], after: (say) => say([Nm(r.a), L('ls_plus'), Nm(r.a), L('dp_makes'), Nm(r.total, '.')], 'biscuit') };
     }
     if (r.kind === 'evenodd') {
       if (level === 2) r.view.pairUp();
@@ -118,17 +131,18 @@ export default {
     const closed = el('g', {}, bug);   // Tier 2: the other wing is closed with a question mark
     const spotsL = el('g', {}, bug);
     const spot = (side, k, cls = '') => { const [x, y] = spotAt(side, k); const c = el('circle', { cx: x, cy: y, r: 17, fill: '#2a1a1a', stroke: O, 'stroke-width': 3, class: cls }, spotsL); c.style.transformBox = 'fill-box'; c.style.transformOrigin = '50% 50%'; return c; };
-    const left = Array.from({ length: r.a }, (_, k) => spot(-1, k));
-    let right = [];
-    if (r.kind === 'double') {
-      S(`<path d="M${BUG.x} ${BUG.y - BUG.ry}a${BUG.rx} ${BUG.ry} 0 0 1 0 ${BUG.ry * 2}z" fill="#c23a30"/>
-        <text x="${BUG.x + 90}" y="${BUG.y + 30}" text-anchor="middle" font-size="96" fill="#fff3d6" style="font-family:${READ_FONT}">?</text>`, {}, closed);
-    } else right = Array.from({ length: r.b }, (_, k) => spot(1, k));
+    const closeWing = (side) => S(`<path d="M${BUG.x} ${BUG.y - BUG.ry}a${BUG.rx} ${BUG.ry} 0 0 ${side > 0 ? 1 : 0} 0 ${BUG.ry * 2}z" fill="#c23a30"/>
+        <text x="${BUG.x + side * 90}" y="${BUG.y + 30}" text-anchor="middle" font-size="96" fill="#fff3d6" style="font-family:${READ_FONT}">?</text>`, {}, closed);
+    let left = [], right = [];
+    if (r.kind === 'half') { closeWing(-1); closeWing(1); }
+    else left = Array.from({ length: r.a }, (_, k) => spot(-1, k));
+    if (r.kind === 'double') closeWing(1);
+    else if (r.kind !== 'half') right = Array.from({ length: r.b }, (_, k) => spot(1, k));
     // ---- the number sentence under the ladybug ----
     let eq = null;
-    if (r.kind === 'double' || r.kind === 'near') {
+    if (r.kind === 'double' || r.kind === 'near' || r.kind === 'half') {
       eq = el('text', { x: 512, y: 568, 'text-anchor': 'middle', 'font-size': 54, fill: '#3a2412', style: `font-family:${READ_FONT}` }, layer);
-      eq.textContent = `${r.a} + ${r.b} = ?`;
+      eq.textContent = r.kind === 'half' ? `? + ? = ${r.total}` : `${r.a} + ${r.b} = ?`;
     }
     const pairs = el('g', { 'pointer-events': 'none' }, layer);
     const art = (v) => (cx, cy) => `<text x="${cx}" y="${cy + (typeof v === 'number' ? 20 : 16)}" text-anchor="middle" font-size="${typeof v === 'number' ? 58 : 46}" fill="#3a2412" style="font-family:${READ_FONT}">${v}</text>`;
@@ -152,11 +166,14 @@ export default {
     };
     const done = view.celebrate;
     view.celebrate = async () => {
-      if (r.kind === 'double') {
+      if (r.kind === 'double' || r.kind === 'half') {
         closed.textContent = '';
-        for (let k = 0; k < r.b; k++) { const c = spot(1, k); pop(c); sfx('note', k); await wait(120); }
+        for (let k = 0; k < r.b; k++) {
+          if (r.kind === 'half') pop(spot(-1, k));
+          pop(spot(1, k)); sfx('note', k); await wait(r.kind === 'half' ? 90 : 120);
+        }
       }
-      if (eq) eq.textContent = `${r.a} + ${r.b} = ${r.ans}`;
+      if (eq) eq.textContent = `${r.a} + ${r.b} = ${r.a + r.b}`;
       if (r.kind === 'evenodd') view.pairUp();
       sfx('whoosh');
       await Promise.all([done(), anim(bug, [{ transform: 'translateY(0)' }, { transform: 'translateY(-30px)' }, { transform: 'translateY(0)' }], { duration: 600 })]);

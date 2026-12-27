@@ -5,6 +5,7 @@ import { saveState, freshState } from './save.js';
 import { speechSettings, stopSpeech } from './speech.js';
 import { setSfxVolume, sfx } from './sfx.js';
 import { JUMPS } from '../data/areas.js';
+import { enterFullscreen, exitFullscreen, isHomeScreenApp, canFullscreen } from './lockdown.js';
 
 const TIERS = [[1, 'Kindergarten'], [2, '1st grade'], [3, '2nd grade']];
 
@@ -34,6 +35,14 @@ export function openParentMenu() {
         <div><h2>Recorded voices</h2>
           <div class="row"><button data-trim="1" class="${st.settings.trim !== false ? 'sel' : ''}">Skip silence</button><button data-trim="0" class="${st.settings.trim !== false ? '' : 'sel'}">Play in full</button></div></div>
       </div>
+      <h2>Keep full screen</h2>
+      <div class="row"><button data-fs="1" class="${st.settings.fullscreen !== false ? 'sel' : ''}">On</button><button data-fs="0" class="${st.settings.fullscreen !== false ? '' : 'sel'}">Off</button></div>
+      <small>${isHomeScreenApp() ? 'The game is running from the Home Screen, so there are no browser bars to tap by mistake.' : canFullscreen() ? 'When this is on, the game fills the screen and any tap brings full screen back. Turn it off to leave the game.' : 'This browser cannot go full screen. Add the game to the Home Screen instead (see Tablet tips).'}</small>
+      <details class="tips"><summary>Tablet tips: keep a child in the game</summary>
+        <p><b>Any tablet:</b> add the game to the Home Screen and open it from there. It then runs like an app, with no address bar, tabs or pull-to-refresh, and it works offline.</p>
+        <p><b>iPad / iPhone (Safari):</b> tap Share, then Add to Home Screen. Lock rotation in Control Center (Safari cannot lock it for the game). To stop the child leaving the app, turn on Guided Access: Settings &gt; Accessibility &gt; Guided Access, then triple-click the side or Home button while the game is open.</p>
+        <p><b>Android (Chrome):</b> tap the ⋮ menu, then Install app or Add to Home screen. Full screen also locks the game sideways. To stop the child leaving the app, turn on App pinning (Settings &gt; Security, sometimes under Other security settings), then pin the game from the Recent apps screen.</p>
+      </details>
       <h2>Volume</h2>
       <div class="row"><input type="range" min="0" max="1" step="0.05" value="${st.settings.volume}" data-vol></div>
       <h2>Jump to a place</h2>
@@ -54,16 +63,17 @@ export function openParentMenu() {
     else if (b.dataset.a === 'coins') { st.wallet.coins += 50; }
     else if (b.dataset.cap) { st.settings.captions = b.dataset.cap === '1'; }
     else if (b.dataset.trim) { st.settings.trim = b.dataset.trim === '1'; }
+    else if (b.dataset.fs) { st.settings.fullscreen = b.dataset.fs === '1'; if (st.settings.fullscreen) enterFullscreen(); else exitFullscreen(); }
     else if (b.dataset.area) {
       const a = JUMPS[+b.dataset.area];
       st.scene = a.scene; Object.assign(st.flags, a.flags || {});
       (a.inv || []).forEach((id) => { if (!st.inv.includes(id)) st.inv.push(id); });
-      saveState(st); location.reload(); return;
+      game.leaving = true; saveState(st); location.reload(); return;
     } else if (b.dataset.a === 'reset') {
       if (b.dataset.sure) {
         const f = freshState(); f.tiers = st.tiers; f.settings = st.settings;
         game.state = f; game.flags = f.flags;   // so the autosave on page-hide keeps the fresh state
-        saveState(f); location.reload(); return;
+        game.leaving = true; saveState(f); location.reload(); return;
       }
       b.dataset.sure = '1'; b.textContent = 'Tap again to erase all progress'; return;
     } else if (b.dataset.a === 'close') { box.hidden = true; box.innerHTML = ''; saveState(st); return; }

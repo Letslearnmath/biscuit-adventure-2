@@ -1,6 +1,7 @@
 // Scene manager and screen graph. A scene (one screen of the world) is data:
 //   { art(game) -> SVG markup, ui:'scene'|'title', ground, scale,
 //     area:'hollow', currency?:'coins'      // which area this screen belongs to
+//     underwater?:true                      // Biscuit wears her scuba mask and air tank here
 //     exits:[ ... ]                         // the screen graph, see below
 //     entries?:{ <fromSceneId>:[x,dir] }    // optional override of where Biscuit appears
 //     actors:[{ def, x, y, scale, slot, when?(game) }], hotspots:[...],
@@ -36,6 +37,7 @@ import { sfx } from './sfx.js';
 import { wiggleWagon } from './inventory.js';
 import { showWallet } from './wallet.js';
 import { BISCUIT, ROLLY } from '../characters/biscuit.js';
+import { applyOutfit, wardrobe } from './wardrobe.js';
 
 const defs = {};
 let cur = null, puppets = [];
@@ -102,6 +104,7 @@ function build(id, def, from, parent) {
     const s = def.scale || 0.8;
     const rolly = S(ROLLY, { class: 'rolly' }, slot);
     const b = createPuppet(BISCUIT, slot).setPos(x, def.ground, s).face(dir);
+    applyOutfit(b.node, wardrobe().worn, wardrobe().dyes, !!def.underwater);
     let rx = x - dir * 86 * s, nudge = 0, hopY = 0;
     const placeRolly = (d) => rolly.setAttribute('transform', `translate(${(rx + nudge).toFixed(1)},${(def.ground + hopY).toFixed(1)}) scale(${s * d},${s})`);
     placeRolly(dir);
@@ -146,6 +149,7 @@ export async function gotoScene(id, from = cur ? cur.id : null, how = null) {
   if (def.area) {
     game.currentArea = def.area;
     game.currency = def.currency || 'coins';
+    game.underwater = !!def.underwater;
     game.flags[`visited_${def.area}`] = true;
   }
   game.flags[`seen_${id}`] = true;

@@ -24,7 +24,11 @@ import zooLines from '../data/dialogue/zoo.js';
 import coastLines from '../data/dialogue/coast.js';
 import woodsLines from '../data/dialogue/woods.js';
 import fairyLines from '../data/dialogue/fairy.js';
+import harderLines from '../data/dialogue/harder.js';
+import skyLines from '../data/dialogue/sky.js';
+import wardrobeLines from '../data/dialogue/wardrobe.js';
 import { title } from '../scenes/title.js';
+import { initLockdown } from './lockdown.js';
 import { intro } from '../scenes/intro.js';
 import hollowScenes from '../scenes/hollow.js';
 import meadowScenes from '../scenes/meadowHills.js';
@@ -32,6 +36,9 @@ import zooScenes from '../scenes/zoo.js';
 import coastScenes from '../scenes/coast.js';
 import woodsScenes from '../scenes/woods.js';
 import fairyScenes from '../scenes/fairy.js';
+import skyScenes from '../scenes/sky.js';
+import mermaidScenes from '../scenes/mermaid.js';
+import mermaidLines from '../data/dialogue/mermaid.js';
 import mailSort from '../puzzles/mailSort.js';
 import recipeCards from '../puzzles/recipeCards.js';
 import makeChange from '../puzzles/makeChange.js';
@@ -52,6 +59,12 @@ import potionBrewing from '../puzzles/potionBrewing.js';
 import spellCasting from '../puzzles/spellCasting.js';
 import ladybugDoubles from '../puzzles/ladybugDoubles.js';
 import bluebellFamilies from '../puzzles/bluebellFamilies.js';
+import sandbagBalance from '../puzzles/sandbagBalance.js';
+import seahorseRace from '../puzzles/seahorseRace.js';
+import sunkenLibrary from '../puzzles/sunkenLibrary.js';
+import pearlPatterns from '../puzzles/pearlPatterns.js';
+import cloudMap from '../puzzles/cloudMap.js';
+import shapeBuilder from '../puzzles/shapeBuilder.js';
 
 registerLines(commonLines);
 registerLines(puzzleLines);
@@ -61,11 +74,16 @@ registerLines(zooLines);
 registerLines(coastLines);
 registerLines(woodsLines);
 registerLines(fairyLines);
-registerScenes({ title, intro, ...hollowScenes, ...meadowScenes, ...zooScenes, ...coastScenes, ...woodsScenes, ...fairyScenes });
+registerLines(harderLines);
+registerLines(skyLines);
+registerLines(wardrobeLines);
+registerLines(mermaidLines);
+registerScenes({ title, intro, ...hollowScenes, ...meadowScenes, ...zooScenes, ...coastScenes, ...woodsScenes, ...fairyScenes, ...skyScenes, ...mermaidScenes });
 registerPuzzles([mailSort, recipeCards, makeChange, beeCount, signalLight,
   lemonadeStand, popcornCart, ringToss, duckPond, carouselSentences, rollerCoasterHops,
   feedingTime, penguinParade, animalSoundMatch, tidePoolCount, wordFishing, potionBrewing, spellCasting,
-  ladybugDoubles, bluebellFamilies]);
+  ladybugDoubles, bluebellFamilies, sandbagBalance, cloudMap, shapeBuilder,
+  seahorseRace, sunkenLibrary, pearlPatterns]);
 
 // ---- game context ----
 game.state = loadState();
@@ -91,6 +109,7 @@ if (!game.state.wardrobe.owned.includes('lanternHat') && finishedGame1()) {
 }
 
 initStage();
+initLockdown();
 initInventory();
 initWallet();
 initUI();

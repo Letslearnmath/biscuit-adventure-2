@@ -11,7 +11,11 @@ import zoo from './dialogue/zoo.js';
 import coast from './dialogue/coast.js';
 import woods from './dialogue/woods.js';
 import fairy from './dialogue/fairy.js';
-import { WORDS, RHYMES, PHONEMES, SPOKEN_WORDS } from './words.js';
+import harder from './dialogue/harder.js';
+import sky from './dialogue/sky.js';
+import wardrobe from './dialogue/wardrobe.js';
+import mermaid from './dialogue/mermaid.js';
+import { WORDS, RHYMES, PHONEMES, SPOKEN_WORDS, CONTRACTIONS } from './words.js';
 import { FOODS } from './foods.js';
 
 export function voiceFiles() {
@@ -19,8 +23,8 @@ export function voiceFiles() {
   const add = (file, who, kind, text, notes = '', area = 'shared') => rows.push({ file, who, kind, text, notes, area });
 
   // 1. Whole lines and carrier phrases
-  const areas = { common, puzzles, hollow, meadowHills, zoo, coast, woods, fairy };
-  const sceneArea = { puzzles: 'shared', meadowHills: 'meadow' };   // the area name the screens use (scenes/*.js)
+  const areas = { common, puzzles, hollow, meadowHills, zoo, coast, woods, fairy, harder, sky, wardrobe, mermaid };
+  const sceneArea = { puzzles: 'shared', meadowHills: 'meadow', harder: 'shared', wardrobe: 'shared' };   // the area name the screens use (scenes/*.js)
   for (const [area, lines] of Object.entries(areas)) {
     for (const [id, [who, text, note]] of Object.entries(lines)) {
       const fragment = !/[.!?]$/.test(text) || /^[a-z]/.test(text);
@@ -41,12 +45,16 @@ export function voiceFiles() {
   const clemWords = new Set([...RHYMES.flatMap((f) => [...f.pics, ...f.say]), ...WORDS.filter((w) => !w.tags.includes('silent-e')).map((w) => w.w)]);
   [...words].sort().forEach((w) => add(`word_${w}.mp3`, 'biscuit', 'word', w, clemWords.has(w) ? 'also used by Clementine' : ''));
 
-  // 3. Numbers
-  for (let n = 0; n <= 100; n++) add(`num_${n}.mp3`, 'biscuit', 'number', String(n));
+  // Contractions: the file name leaves out the apostrophe (word_dont.mp3 says "don't")
+  CONTRACTIONS.forEach(([, , c]) => add(`word_${c.replace("'", '')}.mp3`, 'biscuit', 'word', c, 'Duck Pond, 2nd grade'));
+
+  // 3. Numbers: 0-120, then every ten up to 1000 (the harder number lines)
+  for (let n = 0; n <= 120; n++) add(`num_${n}.mp3`, 'biscuit', 'number', String(n));
+  for (let n = 130; n <= 1000; n += 10) add(`num_${n}.mp3`, 'biscuit', 'number', String(n));
 
   // 4. Letter sounds
   const hint = { a: 'short a, as in cat', e: 'short e, as in hen', i: 'short i, as in pig', o: 'short o, as in dog', u: 'short u, as in sun',
-    A: 'say the letter name "ay", as in cake', E: 'say the letter name "ee" (not used by any word yet)', I: 'say the letter name "eye", as in bike', O: 'say the letter name "oh", as in rope', U: 'say the letter name "you", as in cube',
+    A: 'say the letter name "ay", as in cake', E: 'say the letter name "ee", as in tree', I: 'say the letter name "eye", as in bike', O: 'say the letter name "oh", as in rope', U: 'say the letter name "you", as in cube',
     sh: 'as in ship', ch: 'as in chip', th: 'as in moth', ll: 'as in shell', ck: 'as in chick', ar: 'as in star', c: 'hard c, as in cat', x: 'ks, as in fox' };
   const phFile = (p) => (/^[AEIOU]$/.test(p) ? `ph_long_${p.toLowerCase()}` : `ph_${p}`);   // same rule as engine/dialogue.js
   for (const p of Object.keys(PHONEMES)) add(`${phFile(p)}.mp3`, 'biscuit', 'letter sound', /^[AEIOU]$/.test(p) ? `long ${p.toLowerCase()}` : `/${p}/`, /^[AEIOU]$/.test(p) ? `${hint[p]}; used in Station Signs, 2nd grade` : `just the sound, no "uh": ${hint[p] || `as in the start of a word with ${p}`}; also used by Clementine`);

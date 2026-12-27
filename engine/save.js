@@ -25,7 +25,7 @@ export function freshState() {
     garden: { ticks: 0 },                  // one growth tick per finished puzzle round
     stickers: [],                          // Journal stickers (one per Zoo animal helped, ...)
     wardrobe: { owned: ['explorerHat'], worn: { head: 'explorerHat' } },
-    settings: { captions: true, volume: 0.8, trim: true },
+    settings: { captions: true, volume: 0.8, trim: true, fullscreen: true },
   };
 }
 

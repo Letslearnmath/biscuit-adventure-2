@@ -2,8 +2,10 @@
 // The coaster car sits on a stop of a number-line track. Biscuit says how far it goes,
 // and the child taps the stop where it will land. Then the car hops there, stop by stop.
 //   Tier 1: 0–10, count on 1–3 hops.
-//   Tier 2: 0–20, forward or back up to 5.
-//   Tier 3: 0–100 by tens, forward or back 1–4 tens.
+//   Tier 2 (1st grade): 0–20 forward or back 2–5, then 4–9 (crossing ten); then ten more /
+//           ten less on a line that counts by tens from any number (7, 17, 27 ... 107).
+//   Tier 3 (2nd grade): jumps of 1–6 tens from 0, then from any number (23 + 40); then jumps
+//           of hundreds (200 + 500).
 import { el, S, O, pick, randInt, flash, anim, sparkles, tween, wait } from '../engine/svg.js';
 import { L, Nm } from '../engine/dialogue.js';
 import { sfx } from '../engine/sfx.js';
@@ -16,16 +18,22 @@ let round = null, lastKey = '';
 function make(tier, step) {
   if (tier === 1) {
     const n = randInt(1, step === 1 ? 2 : 3), start = randInt(0, 10 - n);
-    return { tier, start, n, dir: 1, end: start + n, max: 10, by: 1 };
+    return { tier, start, n, dir: 1, end: start + n, lo: 0, max: 10, by: 1 };
   }
-  if (tier === 2) {
-    const n = randInt(1, step === 1 ? 3 : 5), dir = step === 1 ? 1 : pick([1, -1]);
-    const start = dir > 0 ? randInt(0, 20 - n) : randInt(n, 20);
-    return { tier, start, n, dir, end: start + dir * n, max: 20, by: 1 };
+  const dir = tier === 2 && step === 1 && Math.random() < 0.4 ? 1 : pick([1, -1]);
+  if (tier === 2 && step < 3) {
+    const n = step === 1 ? randInt(2, 5) : randInt(4, 9);
+    const start = dir > 0 ? randInt(step === 1 ? 0 : 3, 20 - n) : randInt(n, 20);
+    return { tier, start, n, dir, end: start + dir * n, lo: 0, max: 20, by: 1 };
   }
-  const n = randInt(1, step === 1 ? 2 : 4), dir = step === 1 ? 1 : pick([1, -1]);
-  const start = 10 * (dir > 0 ? randInt(0, 10 - n) : randInt(n, 10));
-  return { tier, start, n, dir, end: start + dir * n * 10, max: 100, by: 10 };
+  // jumps of ten or a hundred along a line that need not start at 0 (7, 17, 27 ... 107)
+  const by = tier === 3 && step === 3 ? 100 : 10;
+  const lo = by === 10 ? (tier === 3 && step === 1 ? 0 : randInt(1, 9)) : pick([0, 0, 20, 50]);
+  const gaps = by === 10 ? 10 : 9;
+  const n = randInt(tier === 2 || step === 1 ? 1 : 2, tier === 2 ? 4 : 6);
+  const k0 = dir > 0 ? randInt(0, gaps - n) : randInt(n, gaps);
+  const start = lo + k0 * by;
+  return { tier, start, n, dir, end: start + dir * n * by, lo, max: gaps * by, by };
 }
 
 // The scenery track behind the number line (the same curve as the path in background()):
@@ -69,33 +77,33 @@ export default {
   check(a) { return a === round.end; },
 
   prompt() {
-    const { tier, start, n, dir } = round;
+    const { tier, start, n, dir, by } = round;
     if (tier === 1) return [L('rh_on'), Nm(start, '.'), L('rh_hops'), Nm(n), L('rh_more')];
-    if (tier === 2) return [L('rh_on'), Nm(start, '.'), L(dir > 0 ? 'rh_forward' : 'rh_back'), Nm(n, '.'), L('rh_where')];
-    return [L('rh_on'), Nm(start, '.'), L(dir > 0 ? 'rh_tens_fwd' : 'rh_tens_back'), Nm(n), L('rh_tens')];
+    if (by === 1) return [L('rh_on'), Nm(start, '.'), L(dir > 0 ? 'rh_forward' : 'rh_back'), Nm(n, '.'), L('rh_where')];
+    return [L('rh_on'), Nm(start, '.'), L(dir > 0 ? 'rh_tens_fwd' : 'rh_tens_back'), Nm(n), L(by === 100 ? (n === 1 ? 'rh_one_hundred' : 'rh_hundreds') : (n === 1 ? 'rh_one_ten' : 'rh_tens'))];
   },
 
   hint(level) {
     const { tier, start, n, dir, by } = round;
     if (level >= 3) return { segs: [L('rh_last')] };
-    const first = L(tier === 3 ? 'rh_count_tens' : dir < 0 ? 'rh_count_back' : 'rh_count_hops');
+    const first = L(by === 10 ? 'rh_count_tens' : by === 100 ? 'rh_count_hundreds' : dir < 0 ? 'rh_count_back' : 'rh_count_hops');
     if (level === 1) return { segs: [first] };
     // count the hops aloud, ending on the answer
     return { segs: [Nm(start, '.'), ...Array.from({ length: n }, (_, i) => Nm(start + dir * by * (i + 1), i === n - 1 ? '!' : ','))] };
   },
 
   mount(layer, api) {
-    const { start, end, max, by, n, dir } = round;
+    const { start, end, lo, max, by, n, dir } = round;
     const count = max / by;                       // number of gaps
     const gap = (X1 - X0) / count;
-    const xOf = (v) => X0 + (v / by) * gap;
+    const xOf = (v) => X0 + ((v - lo) / by) * gap;
     const tapW = Math.min(80, gap);
     const off = {};
     let lastTap = null;
     const stops = {};
-    for (let v = 0; v <= max; v += by) {
-      const x = xOf(v), big = by === 10 || v % 5 === 0;
-      const fs = max === 20 ? 26 : 34;
+    for (let v = lo; v <= lo + max; v += by) {
+      const x = xOf(v), big = by > 1 || v % 5 === 0;
+      const fs = max === 20 ? 26 : v > 99 ? 27 : 34;
       const g = S(`<circle cx="${x}" cy="${LINE_Y}" r="${big ? 13 : 10}" fill="#fffaf0" stroke="${O}" stroke-width="4"/>
         <rect x="${x - tapW / 2 + 3}" y="${LINE_Y + 26}" width="${tapW - 6}" height="${fs + 20}" rx="10" fill="#fffaf0" stroke="${O}" stroke-width="3"/>
         <text x="${x}" y="${LINE_Y + 36 + fs * 0.8}" text-anchor="middle" font-size="${fs}" fill="#3a2412" style="font-family:${READ_FONT}">${v}</text>

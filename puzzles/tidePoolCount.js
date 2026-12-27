@@ -3,8 +3,10 @@
 // Little creatures sit in the pool in two ten-frames (rows of five), so children can see
 // fives and tens. A wave brings some more or takes some away; the child taps the answer.
 //   Tier 1: one more / one less, to 10.
-//   Tier 2: add and subtract within 10, with the number sentence on a sign (3 + 4 = ?).
-//   Tier 3: spoken word problems within 20, no sign.
+//   Tier 2 (1st grade): add and subtract with the number sentence on a sign: within 10, then
+//           to 20 crossing ten (8 + 6), then a missing part (8 + ? = 15).
+//   Tier 3 (2nd grade): spoken word problems, no sign: to 20 crossing ten, then "how many came /
+//           went?" (a missing part), then two steps (more come, then some leave).
 import { el, S, O, pick, randInt, shuffle, anim, tween, sparkles, wait } from '../engine/svg.js';
 import { L, Wd, Nm } from '../engine/dialogue.js';
 import { sfx } from '../engine/sfx.js';
@@ -55,26 +57,33 @@ export default {
     for (let k = 0; k < 12; k++) {
       const [one, many] = pick(CRITTERS);
       const op = pick(['+', '-']);
-      let a, b;
+      let a, b, kind = 'one', c = 0;
       if (tier === 1) {
         b = 1;
         const top = step === 1 ? 5 : 10;
         a = op === '+' ? randInt(2, top - 1) : randInt(2, top);
-      } else if (tier === 2) {
-        const top = step === 1 ? 6 : 10;
-        if (op === '+') { a = randInt(1, top - 1); b = randInt(1, top - a); } else { a = randInt(2, top); b = randInt(1, a - 1); }
-      } else {
-        const top = step === 1 ? 12 : step === 2 ? 16 : 20;
-        if (op === '+') { a = randInt(3, top - 2); b = randInt(2, Math.min(9, top - a)); } else { a = randInt(6, top); b = randInt(2, Math.min(9, a - 2)); }
+      } else if (tier === 2 && step === 1) {
+        if (op === '+') { a = randInt(2, 8); b = randInt(2, 10 - a); } else { a = randInt(5, 10); b = randInt(2, a - 2); }
+      } else if ((tier === 2 && step === 2) || (tier === 3 && step === 1)) {   // to 20, crossing ten
+        if (op === '+') { a = randInt(5, 9); b = randInt(11 - a, Math.min(9, 20 - a)); } else { a = randInt(11, 18); b = randInt(a - 9, 9); }
+      } else if (tier === 2 || step === 2) {                                   // how many came (or went)?
+        kind = 'missing';
+        if (op === '+') { a = randInt(4, 11); b = randInt(3, Math.min(9, 20 - a)); } else { a = randInt(11, 20); b = randInt(3, 9); }
+      } else {                                                                  // two steps: more come, then some leave
+        kind = 'two';
+        a = randInt(4, 10); b = randInt(3, Math.min(8, 20 - a)); c = randInt(2, Math.min(8, a + b - 2));
       }
-      const answer = op === '+' ? a + b : a - b;
-      r = { tier, op, a, b, answer, one, many, key: `${op}${a}${b}` };
+      const answer = kind === 'two' ? a + b - c : kind === 'missing' ? b : op === '+' ? a + b : a - b;
+      r = { tier, op: kind === 'two' ? '+' : op, a, b, c, kind, answer, one, many, key: `${kind}${op}${a}${b}${c}` };
+      r.end = kind === 'two' ? a + b - c : r.op === '+' ? a + b : a - b;   // how many are in the pool at the end
       if (r.key !== lastKey) break;
     }
     lastKey = r.key;
-    const n = step === 1 ? 3 : 4, max = tier === 3 ? 20 : 10;
+    const n = step === 1 ? 3 : 4, max = tier === 1 ? 10 : 20;
     const ds = shuffle([1, -1, 2, -2, 3, r.b === 1 ? 0 : -3].map((d) => r.answer + d).filter((v) => v >= 0 && v <= max && v !== r.answer));
-    if (tier > 1 && !ds.includes(r.a) && r.a !== r.answer) ds.unshift(r.a);   // the "forgot to change it" answer
+    // the tempting wrong answers: forgot to change it / added instead of finding the part / did only one step
+    const lure = r.kind === 'missing' ? r.end : r.kind === 'two' ? r.a + r.b : r.a;
+    if (tier > 1 && !ds.includes(lure) && lure !== r.answer && lure <= max) ds.unshift(lure);
     r.choices = shuffle([r.answer, ...[...new Set(ds)].slice(0, n - 1)]).sort((x, y) => x - y);
     round = r;
     return r;
@@ -83,7 +92,7 @@ export default {
   check(a) { return a === round.answer; },
 
   prompt(ri) {
-    const { tier, op, a, b, many, one, view } = round;
+    const { tier, op, a, b, c, kind, end, many, one, view } = round;
     const name = (n) => Wd(n === 1 ? one : many, '.');
     const first = [L(ri === 0 && tier === 3 ? 'tp_wp_have' : a === 1 ? 'tp_there_is' : 'tp_there_are'), Nm(a), name(a)];
     return {
@@ -91,8 +100,23 @@ export default {
       async after(say) {
         view.reset();
         if (!(await say(first, 'biscuit'))) return;
-        if (tier === 1) { view.wave(); await say([L(op === '+' ? 'tp_one_more' : 'tp_one_less')]); return; }
-        const wave = view.wave();
+        if (tier === 1) { view.wave(0); await say([L(op === '+' ? 'tp_one_more' : 'tp_one_less')]); return; }
+        if (kind === 'missing') {
+          const wave = view.wave(0);
+          if (!(await say([L(op === '+' ? 'tp_some_more' : 'tp_some_away'), Nm(end, '.'), L(op === '+' ? 'tp_how_many_came' : 'tp_how_many_went')], 'biscuit'))) return;
+          await wave;
+          return;
+        }
+        if (kind === 'two') {
+          let wave = view.wave(0);
+          if (!(await say([L('tp_wave_brings'), Nm(b), L('tp_more')], 'biscuit'))) return;
+          await wave;
+          wave = view.wave(1);
+          if (!(await say([L('tp_then_takes'), Nm(c), L('tp_away'), L('tp_how_many_now')], 'biscuit'))) return;
+          await wave;
+          return;
+        }
+        const wave = view.wave(0);
         if (!(await say(op === '+' ? [L('tp_wave_brings'), Nm(b), L('tp_more_now')] : [L('tp_wave_takes'), Nm(b), L('tp_away_left')], 'biscuit'))) return;
         await wave;
       },
@@ -100,16 +124,34 @@ export default {
   },
 
   hint(level) {
-    const { tier, op, a, b, answer, view } = round;
+    const { tier, op, a, b, c, kind, end, answer, view } = round;
     if (level >= 3) return { segs: [L('tp_last')] };
     view.settle();
+    if (kind === 'missing') {
+      // count the ones that came (or went), from a up (or down) to the end
+      if (level === 2) {
+        return { segs: [], after: (say) => say(op === '+' ? [Nm(a), L('ls_plus'), Nm(b), L('dp_makes'), Nm(end, '.')] : [Nm(a), L('tp_minus'), Nm(b), L('dp_makes'), Nm(end, '.')], 'biscuit') };
+      }
+      return {
+        segs: [],
+        async after(say) {
+          if (!(await say([L('tp_start_at'), Nm(a, '.')], 'biscuit'))) return;
+          for (let i = 1; i <= b; i++) {
+            const n = op === '+' ? a + i : a - i;
+            view.pulse(op === '+' ? n - 1 : n, op === '-');
+            if (!(await say([Nm(n, i === b ? '.' : ',')], 'biscuit'))) return;
+          }
+        },
+      };
+    }
     if (level === 2 || tier === 1) {
       // count everything in the pool now, one by one
       return {
         segs: [L('tp_count_with_me')],
-        async after(say) { for (let i = 0; i < answer; i++) { view.pulse(i); if (!(await say([Nm(i + 1, i === answer - 1 ? '!' : ',')], 'biscuit'))) return; } },
+        async after(say) { for (let i = 0; i < end; i++) { view.pulse(i); if (!(await say([Nm(i + 1, i === end - 1 ? '!' : ',')], 'biscuit'))) return; } },
       };
     }
+    if (kind === 'two') return { segs: [], after: (say) => say([Nm(a), L('ls_plus'), Nm(b), L('dp_makes'), Nm(a + b, '.'), L('tp_then_minus'), Nm(c, '.')], 'biscuit') };
     // level 1 at tiers 2-3: count on (or back) from the first number
     return {
       segs: [],
@@ -125,48 +167,47 @@ export default {
   },
 
   mount(layer, api) {
-    const { tier, op, a, b, answer } = round;
-    const kind = round.one;
-    const total = op === '+' ? a + b : a;
+    const { tier, op, a, b, kind, answer } = round;
+    const crit = round.one;
+    // the waves in order: [op, how many]; the pool holds `cur` after each one
+    const ops = kind === 'two' ? [['+', b], ['-', round.c]] : [[op, b]];
+    const counts = [a]; ops.forEach(([o, n]) => counts.push(counts[counts.length - 1] + (o === '+' ? n : -n)));
+    const total = Math.max(...counts);
     const crowd = el('g', {}, layer);
     const nodes = Array.from({ length: total }, (_, i) => {
       const g = el('g', {}, crowd);
-      S(ART[kind], { transform: 'scale(1.3)' }, g);
+      S(ART[crit], { transform: 'scale(1.3)' }, g);
       g.home = spot(i);
       return g;
     });
-    const movers = op === '+' ? nodes.slice(a) : nodes.slice(a - b);
+    const moversOf = (k) => { const [o, n] = ops[k], cur = counts[k]; return o === '+' ? nodes.slice(cur, cur + n) : nodes.slice(cur - n, cur); };
     const put = (g, x, y, o = 1) => { g.setAttribute('transform', `translate(${x.toFixed(1)},${y.toFixed(1)})`); g.style.opacity = o; };
     const OUT = [1100, 220];      // off to the sea, top right
     let token = 0;
-    const reset = () => {
-      token++;
-      nodes.forEach((g) => put(g, ...g.home));
-      if (op === '+') movers.forEach((g, i) => put(g, OUT[0] + i * 40, OUT[1], 0));
-    };
-    const settle = () => {
-      token++;
-      nodes.forEach((g) => put(g, ...g.home));
-      if (op === '-') movers.forEach((g) => put(g, ...g.home, 0));
-    };
-    /** The wave: the movers ride in from (or out to) the sea. */
-    const wave = async () => {
+    const showCount = (n) => nodes.forEach((g, i) => (i < n ? put(g, ...g.home) : put(g, OUT[0] + (i - n) * 40, OUT[1], 0)));
+    const reset = () => { token++; showCount(a); };
+    const settle = () => { token++; showCount(counts[counts.length - 1]); if (ops.some(([o]) => o === '-')) nodes.forEach((g, i) => { if (i >= counts[counts.length - 1]) put(g, ...g.home, 0); }); };
+    /** Wave k: its movers ride in from (or out to) the sea. */
+    const wave = async (k = 0) => {
       const my = ++token;
+      const [o] = ops[k], movers = moversOf(k);
+      showCount(counts[k]);
       sfx('splash');
       const foam = S(`<path d="M-40 0q60-40 120 0t120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0v-40h-1080z" fill="#d6f1ff" opacity=".85"/>`, { 'pointer-events': 'none' }, layer);
       tween(1400, (t) => foam.setAttribute('transform', `translate(0,${150 + Math.sin(Math.PI * t) * 80})`)).then(() => foam.remove());
       await Promise.all(movers.map((g, i) => wait(i * 120).then(() => my === token && tween(800, (t) => {
         if (my !== token) return;
         const [hx, hy] = g.home;
-        if (op === '+') put(g, OUT[0] + (hx - OUT[0]) * t, OUT[1] + (hy - OUT[1]) * t - Math.sin(Math.PI * t) * 60, Math.min(1, t * 3));
+        if (o === '+') put(g, OUT[0] + (hx - OUT[0]) * t, OUT[1] + (hy - OUT[1]) * t - Math.sin(Math.PI * t) * 60, Math.min(1, t * 3));
         else put(g, hx + (OUT[0] - hx) * t, hy + (OUT[1] - hy) * t - Math.sin(Math.PI * t) * 60, 1 - t);
       }))));
-      if (my === token) settle();
+      if (my === token) { token++; showCount(counts[k + 1]); }
     };
     // the number sentence (tier 2)
     if (tier === 2) {
-      S(`<rect x="352" y="112" width="320" height="86" rx="18" fill="#fffaf0" stroke="${O}" stroke-width="5"/>
-        <text x="512" y="174" text-anchor="middle" font-size="58" fill="#3a2412" style="font-family:${READ_FONT}">${a} ${op === '+' ? '+' : '−'} ${b} = ?</text>`, { 'pointer-events': 'none' }, layer);
+      const sum = kind === 'missing' ? `${a} ${op === '+' ? '+' : '−'} ? = ${round.end}` : `${a} ${op === '+' ? '+' : '−'} ${b} = ?`;
+      S(`<rect x="342" y="112" width="340" height="86" rx="18" fill="#fffaf0" stroke="${O}" stroke-width="5"/>
+        <text x="512" y="174" text-anchor="middle" font-size="58" fill="#3a2412" style="font-family:${READ_FONT}">${sum}</text>`, { 'pointer-events': 'none' }, layer);
     }
     reset();
     const pulse = (i, gone) => {

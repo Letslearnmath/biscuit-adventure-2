@@ -1,0 +1,117 @@
+// The Sky Islands: Ollie's balloon ride, the Balloon Landing, the Cloud Bridges (Nimbus the
+// cloud lamb) and the Sky Workshop (Professor Quill the owl inventor, the launch pad), plus
+// three puzzles (Sandbag Balance, Cloud Map, Shape Builder).
+// Format: id: [speaker, text, optional note for the voice actor].
+// Lines that end without punctuation are phrases joined to a word or number clip.
+export default {
+  // ---- the Hilltop: Ollie gets his compass back ----
+  ollie_compass_fly: ['ollie', 'Now we can fly! Tap the balloon, and up we go!'],
+  ollie_balloon_ready: ['ollie', 'Hop in the basket! The Sky Islands are waiting.'],
+  biscuit_balloon_wait: ['biscuit', "That's Ollie's balloon. I can't fly it by myself."],
+
+  // ---- Balloon Landing ----
+  biscuit_sky_arrive: ['biscuit', 'Wow! We are above the clouds! Maple Hollow looks so tiny down there.'],
+  ollie_sky_01: ['ollie', 'Welcome to the Sky Islands! Mind the edges, and keep your ears warm.'],
+  ollie_sky_02: ['ollie', 'My balloon needs the same weight on both sides to fly straight. Can you help me balance my sandbags?'],
+  ollie_sky_again: ['ollie', 'Want to fly home? Just tap the balloon!'],
+  ollie_sky_scale: ['ollie', 'A balanced basket is a happy basket!'],
+  biscuit_windsock: ['biscuit', 'Whoosh! The wind is strong up here.'],
+  item_rocketengine: ['biscuit', 'The rocket engine! It goes at the bottom of the rocket.'],
+  item_porthole: ['biscuit', 'A round porthole window, for looking out at the stars.'],
+
+  // ---- Cloud Bridges ----
+  nimbus_hi_01: ['nimbus', "Baa! Hello! I'm Nimbus. I keep the cloud bridges fluffy and tidy."],
+  nimbus_hi_02: ['nimbus', 'Can you read my cloud map? And I am building kites out of shapes. Want to help?'],
+  nimbus_again: ['nimbus', 'Baa! Want to read the map, or build with shapes?'],
+  nimbus_fact: ['nimbus', 'Did you know clouds are made of teeny tiny water drops? Baa!'],
+  biscuit_rainbow: ['biscuit', 'A rainbow bridge! Red, orange, yellow, green, blue and purple.'],
+
+  // ---- Sky Workshop ----
+  biscuit_workshop_arrive: ['biscuit', "A workshop in the sky! And look, that's a launch pad for a rocket!"],
+  quill_hi_01: ['quill', 'Hoo! A visitor! I am Professor Quill, inventor of flying things.'],
+  quill_hi_02: ['quill', 'You want to take Zibby home to the Moon? Then we need a rocket! Five parts: a nose cone, fins, a fuel tank, an engine and a porthole window.'],
+  quill_hi_03: ['quill', 'Bring each part and set it on the launch pad. I sell the engine right here, too.'],
+  quill_need_parts: ['quill', 'Bring rocket parts to the launch pad, and we will build it together. Hoo!'],
+  quill_drop_part: ['quill', 'Is that a rocket part? Put it on the launch pad!'],
+  quill_parts_1: ['quill', 'One part on! Four more to go.'],
+  quill_parts_2: ['quill', 'Two parts on! Three more to go.'],
+  quill_parts_3: ['quill', 'Three parts on! Just two more.'],
+  quill_parts_4: ['quill', 'Four parts on! Only one more part!'],
+  quill_rocket_done: ['quill', 'All five parts! The rocket is ready! Hoo hoo!'],
+  quill_not_ready: ['quill', 'Not yet! The rocket needs all five parts before it can fly.'],
+  quill_moon_soon: ['quill', 'Zibby\'s rocket is ready. The trip to the Moon is coming soon!'],
+  quill_shop: ['quill', 'Hoo! Every rocket needs a good engine.'],
+  quill_engine: ['quill', 'A rocket engine. It costs 150 coins.'],
+  quill_sold: ['quill', 'Here you go! Put it on the launch pad.'],
+  quill_need_more: ['quill', 'You need a few more coins. Try the puzzles on the islands!'],
+  quill_have_it: ['quill', 'You already have the engine.'],
+  biscuit_gears: ['biscuit', 'Clickety-clack! The gears are spinning.'],
+  biscuit_pad: ['biscuit', 'I can drag rocket parts from Rolly onto the launch pad.'],
+
+  // ---- Zibby's hints at home ----
+  zibby_hint_sky: ['zibby', 'Zibby wants to fly up to the clouds! Ollie has a balloon!'],
+  zibby_hint_rocket: ['zibby', 'Rocket parts go on the launch pad in the sky! Zibby is so excited!'],
+
+  // ---- Sandbag Balance (Ollie) ----
+  sb_ollie_intro: ['ollie', 'Both sides need the same weight. Pick the right sandbag!'],
+  sb_q: ['biscuit', 'Make both sides weigh the same. Which sandbag goes in the empty spot?'],
+  sb_q_short: ['biscuit', 'Which sandbag balances the scale?'],
+  sb_left_has: ['biscuit', 'This side has'],
+  sb_right_has: ['biscuit', 'That side has'],
+  sb_how_many_more: ['biscuit', 'How many more does it need?'],
+  sb_last_bag: ['biscuit', 'Tap the glowing sandbag!'],
+
+  // ---- Cloud Map (Nimbus) ----
+  cm_sky_intro: ['nimbus', 'Baa! Read the map, and help me find my way across the clouds.'],
+  cm_q_tap: ['biscuit', 'Tap the'],
+  cm_pos_above: ['biscuit', 'that is above the cloud.'],
+  cm_pos_under: ['biscuit', 'that is under the cloud.'],
+  cm_pos_next: ['biscuit', 'that is next to the cloud.'],
+  cm_pos_left: ['biscuit', 'that is on the left of the cloud.'],
+  cm_pos_right: ['biscuit', 'that is on the right of the cloud.'],
+  cm_hint_above: ['biscuit', 'Above means higher up, over the top of the cloud.'],
+  cm_hint_under: ['biscuit', 'Under means down below the cloud.'],
+  cm_hint_next: ['biscuit', 'Next to means right beside the cloud.'],
+  cm_hint_left: ['biscuit', 'Your left hand makes an L shape. Which side is your left hand on?'],
+  cm_hint_right: ['biscuit', 'Your left hand makes an L shape. Right is the other side.'],
+  cm_q_map: ['biscuit', 'Read the note. Where will Nimbus land? Tap that cloud.'],
+  cm_q_map_short: ['biscuit', 'Read the note. Where will Nimbus land?'],
+  cm_go_up: ['biscuit', 'Go up'],
+  cm_go_down: ['biscuit', 'Go down'],
+  cm_go_left: ['biscuit', 'Go left'],
+  cm_go_right: ['biscuit', 'Go right'],
+  cm_then_up: ['biscuit', 'then up'],
+  cm_then_down: ['biscuit', 'then down'],
+  cm_then_left: ['biscuit', 'then left'],
+  cm_then_right: ['biscuit', 'then right'],
+  cm_hint_path: ['biscuit', "Let's follow the note one cloud at a time."],
+  cm_last_cloud: ['biscuit', 'Tap the glowing cloud!'],
+
+  // ---- Shape Builder (Nimbus) ----
+  sh_intro: ['nimbus', 'I make kites out of shapes. Help me find the right ones!'],
+  sh_q_tap: ['biscuit', 'Tap the'],
+  sh_q_build: ['biscuit', "Let's build a"],
+  sh_q_build_short: ['biscuit', 'Build a'],
+  sh_q_with: ['biscuit', 'out of'],
+  sh_q_same: ['biscuit', 'shapes that are all the same. Which shape do we need?'],
+  sh_q_frac: ['biscuit', 'Tap the shape that is cut into'],
+  sh_hint_build: ['biscuit', 'Look at the corners and the straight sides. Imagine cutting the big shape into same-size pieces.'],
+  sh_hint_cuts: ['biscuit', 'Look at the cut lines. What shape is each piece?'],
+  sh_hint_equal: ['biscuit', 'Count the parts. They must all be the same size!'],
+  sh_last: ['biscuit', 'Tap the glowing one!'],
+  sh_about_circle: ['biscuit', 'A circle is perfectly round. It has no corners at all.'],
+  sh_about_square: ['biscuit', 'A square has 4 sides that are all the same length, and 4 square corners.'],
+  sh_about_triangle: ['biscuit', 'A triangle has 3 sides and 3 corners.'],
+  sh_about_rectangle: ['biscuit', 'A rectangle has 4 sides and 4 square corners. Two sides are long and two are short.'],
+  sh_about_hexagon: ['biscuit', 'A hexagon has 6 sides and 6 corners, like a honeycomb.'],
+  sh_about_rhombus: ['biscuit', 'A rhombus has 4 sides that are all the same length. It looks like a diamond.'],
+  sh_about_trapezoid: ['biscuit', 'A trapezoid has 4 sides. Only the top and bottom are straight across from each other.'],
+  sh_about_cube: ['biscuit', 'A cube is like a box or a block. All of its faces are squares.'],
+  sh_about_sphere: ['biscuit', 'A sphere is round like a ball.'],
+  sh_about_cone: ['biscuit', 'A cone has a round bottom and a point on top, like an ice cream cone.'],
+  sh_about_cylinder: ['biscuit', 'A cylinder is like a can. It has a circle on the top and the bottom.'],
+  sh_about_pyramid: ['biscuit', 'A pyramid has a flat bottom and triangle sides that meet at a point.'],
+  sh_about_halves: ['biscuit', 'Halves means 2 equal parts.'],
+  sh_about_thirds: ['biscuit', 'Thirds means 3 equal parts.'],
+  sh_about_fourths: ['biscuit', 'Fourths means 4 equal parts.'],
+};

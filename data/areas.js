@@ -28,5 +28,12 @@ export const JUMPS = [
   { name: 'Witch Hut: Inside', scene: 'hutInside', flags: { ...OPENED, woodsIntro: true, woodsSolved: true, metHazel: true, hutInsideHi: true } },
   { name: 'Fairy Garden: Root Tunnel', scene: 'rootTunnel', flags: { ...OPENED, tunnelHi: true } },
   { name: 'Fairy Garden: Mushroom Village', scene: 'mushroomVillage', flags: { ...OPENED, tunnelHi: true, metThistle: true } },
+  { name: 'Sky Islands: Balloon Landing', scene: 'balloonLanding', flags: { ...OPENED, magsTraded: true, ollieFlies: true, skyArrived: true } },
+  { name: 'Sky Islands: Cloud Bridges', scene: 'cloudBridges', flags: { ...OPENED, magsTraded: true, ollieFlies: true, skyArrived: true, metNimbus: true } },
+  { name: 'Sky Islands: Sky Workshop', scene: 'skyWorkshop', flags: { ...OPENED, magsTraded: true, ollieFlies: true, skyArrived: true, seenWorkshop: true, metQuill: true } },
+  { name: 'Mermaid Palace: Reef Gate', scene: 'reefGate', flags: { ...OPENED, coastArrived: true, mermaidArrived: true, metBubbles: true } },
+  { name: 'Mermaid Palace: Throne Room', scene: 'throneRoom', flags: { ...OPENED, coastArrived: true, mermaidArrived: true, metBubbles: true, gateOpen: true, seenThrone: true } },
+  { name: 'Mermaid Palace: Royal Arcade', scene: 'royalArcade', flags: { ...OPENED, coastArrived: true, mermaidArrived: true, metBubbles: true, gateOpen: true, seenThrone: true, seenArcade: true } },
+  { name: 'Mermaid Palace: Sunken Ship', scene: 'sunkenShip', flags: { ...OPENED, coastArrived: true, mermaidArrived: true, metBubbles: true, gateOpen: true, seenThrone: true, seenShip: true } },
   { name: 'Fairy Garden: Dewdrop Pond', scene: 'dewdropPond', flags: { ...OPENED, tunnelHi: true, metThistle: true, metFennimorePond: true } },
 ];

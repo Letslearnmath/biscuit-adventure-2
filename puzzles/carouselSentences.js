@@ -3,6 +3,8 @@
 //   Tier 1: put 3 picture-words in order ("The cat naps.").
 //   Tier 2: build a 4–6 word sentence that starts with a capital letter and ends with a period.
 //   Tier 3: fix a mixed-up sentence, and choose its end mark: asking (?) or telling (.).
+//           Steps 2-3: longer sentences with bigger words; step 3 adds one extra word card
+//           that does not belong (a look-alike such as "they" for "the").
 // Tap a card on a horse to send it back. Every sentence is also a line id (cs_s_..), so it can be voiced.
 import { el, S, O, pick, shuffle, flash, anim, sparkles, tween } from '../engine/svg.js';
 import { L } from '../engine/dialogue.js';
@@ -19,6 +21,11 @@ const BANK = {
     ['cs_s_15', 'The sun is hot.'], ['cs_s_16', 'Pip has a big bag.'], ['cs_s_17', 'Zibby can see the moon.'], ['cs_s_18', 'The fish is in the pond.']],
   3: [['cs_s_21', 'Where is my hat?'], ['cs_s_22', 'Can you see the moon?'], ['cs_s_23', 'Is the pie hot?'], ['cs_s_24', 'Do you like the fair?'],
     ['cs_s_25', 'The moon is very big.'], ['cs_s_26', 'Zibby likes to hop.'], ['cs_s_27', 'We rode the big wheel.'], ['cs_s_28', 'Who ate my popcorn?']],
+  // [id, sentence, the extra word that does not belong (step 3)]
+  '3b': [['cs_s_31', 'The penguin dove into the cold water.', 'they'], ['cs_s_32', 'Can we ride the big wheel again?', 'when'],
+    ['cs_s_33', 'Hazel stirred the green potion slowly.', 'stir'], ['cs_s_34', 'Why did the seal splash Biscuit?', 'who'],
+    ['cs_s_35', 'The fairies danced around the flowers.', 'dance'], ['cs_s_36', 'Walter climbed up the tall tower.', 'climb'],
+    ['cs_s_37', 'Where did the little ladybug go?', 'went'], ['cs_s_38', 'We planted seeds in the sunny garden.', 'plant']],
 };
 const SLOT_Y = 270, TRAY_Y = 560;
 let round = null, lastId = '';
@@ -47,13 +54,15 @@ export default {
       <rect x="130" y="436" width="764" height="20" rx="8" fill="#a8713f" stroke="${O}" stroke-width="4"/>`;
   },
 
-  generate(tier) {
+  generate(tier, step = 1) {
     let pickd;
-    for (let k = 0; k < 8; k++) { pickd = pick(BANK[tier]); if (pickd[0] !== lastId) break; }
+    const bank = tier === 3 && step > 1 ? BANK['3b'] : BANK[tier];
+    for (let k = 0; k < 8; k++) { pickd = pick(bank); if (pickd[0] !== lastId) break; }
     lastId = pickd[0];
     const answer = cards(pickd[1], tier);
     let tray = shuffle(answer.map((t, i) => ({ t, i })));
     if (tier === 3) tray.push({ t: answer[answer.length - 1] === '?' ? '.' : '?', i: -1 });   // the other end mark
+    if (tier === 3 && step === 3 && pickd[2]) tray.push({ t: pickd[2], i: -2 });             // a word that does not belong
     if (tier === 3) tray = shuffle(tray);
     else if (tray.every((c, i) => c.i === i)) tray.reverse();
     round = { tier, id: pickd[0], text: pickd[1], answer, tray, placed: [] };
@@ -80,7 +89,7 @@ export default {
   mount(layer, api) {
     const { tier, answer, tray } = round;
     const n = answer.length;
-    const slotW = Math.min(150, 760 / n), x0 = 512 - ((n - 1) * slotW) / 2;
+    const slotW = Math.min(150, (n > 7 ? 860 : 760) / n), x0 = 512 - ((n - 1) * slotW) / 2;
     const slotX = (i) => x0 + i * slotW;
     // horses (one per word) bobbing on poles
     for (let i = 0; i < n; i++) {
@@ -88,7 +97,9 @@ export default {
         <g class="bob" style="animation-delay:-${i * 0.5}s;animation-duration:1.8s"><path d="M${slotX(i) - 40} 350q0-26 30-26h30q16-20 30-8l-6 10q-8 30-30 34h-50z" fill="${['#fffaf0', '#ff9ec4', '#9be7ff', '#ffd54a'][i % 4]}" stroke="${O}" stroke-width="3.500" stroke-linejoin="round"/></g>`, { 'pointer-events': 'none' }, layer);
       el('rect', { x: slotX(i) - slotW / 2 + 6, y: SLOT_Y - 40, width: slotW - 12, height: 80, rx: 14, fill: 'rgba(255,250,240,.6)', stroke: O, 'stroke-width': 3, 'stroke-dasharray': '8 6', 'pointer-events': 'none' }, layer);
     }
-    const trayW = Math.min(150, 900 / tray.length), tx0 = 512 - ((tray.length - 1) * trayW) / 2;
+    // a long tray goes in two rows so the cards stay big enough to read
+    const rows = tray.length > 7 ? 2 : 1, perRow = Math.ceil(tray.length / rows);
+    const trayW = Math.min(150, 900 / perRow);
     const placed = [];         // card objects in slot order
     let locked = false, allowOnly = null;
     const draw = (c) => {
@@ -96,10 +107,14 @@ export default {
       const w = (c.slot !== undefined ? slotW : trayW) - 16;
       c.g.innerHTML = `<rect x="${-w / 2}" y="-38" width="${w}" height="76" rx="14" fill="#fffaf0" stroke="${O}" stroke-width="4"/>
         ${isPic ? pic(c.t.replace(/[.?]$/, '').toLowerCase(), -24, -76, 48) : ''}
-        <text y="${c.t.length > 6 ? 10 : 13}" text-anchor="middle" font-size="${c.t.length > 6 ? 26 : c.t.length > 4 ? 30 : 36}" fill="#3a2412" style="font-family:${READ_FONT}">${c.t}</text>
+        <text y="${c.t.length > 6 ? 10 : 13}" text-anchor="middle" font-size="${Math.min(c.t.length > 6 ? 26 : c.t.length > 4 ? 30 : 36, Math.floor((w - 10) / (c.t.length * 0.56)))}" fill="#3a2412" style="font-family:${READ_FONT}">${c.t}</text>
         <rect x="${-w / 2}" y="-40" width="${w}" height="80" fill="transparent" pointer-events="all"/>`;
     };
-    const home = (c) => [tx0 + c.k * trayW, TRAY_Y];
+    const home = (c) => {
+      const row = Math.floor(c.k / perRow), inRow = rows === 2 && row === 1 ? tray.length - perRow : perRow;
+      const x0 = 512 - ((inRow - 1) * trayW) / 2;
+      return [x0 + (c.k % perRow) * trayW, rows === 2 ? TRAY_Y - 44 + row * 92 : TRAY_Y];
+    };
     const move = (c, [x, y], ms = 260) => { const [fx, fy] = c.at || [x, y]; c.at = [x, y]; return tween(ms, (t) => c.g.setAttribute('transform', `translate(${fx + (x - fx) * t},${fy + (y - fy) * t - Math.sin(Math.PI * t) * 40})`)); };
     const relayout = () => placed.forEach((c, i) => { c.slot = i; draw(c); move(c, [slotX(i), SLOT_Y]); });
     const cardsAll = tray.map((c, k) => {

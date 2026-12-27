@@ -19,6 +19,7 @@ export const WORDS = [
   // silent-e words: the vowel "says its name" (capital letter = long vowel sound)
   w('cake', 'c A k', 'silent-e'), w('gate', 'g A t', 'silent-e'), w('bike', 'b I k', 'silent-e'), w('kite', 'k I t', 'silent-e'),
   w('rope', 'r O p', 'silent-e'), w('cone', 'c O n', 'silent-e'), w('bone', 'b O n', 'silent-e'), w('cube', 'c U b', 'silent-e'),
+  w('cape', 'c A p', 'silent-e'), w('pine', 'p I n', 'silent-e'), w('tube', 't U b', 'silent-e'), w('cane', 'c A n', 'silent-e'),
 ];
 
 const tagged = (t) => WORDS.filter((x) => x.tags.includes(t));
@@ -88,6 +89,8 @@ export const COMPOUNDS = [
   ['star', 'light'], ['cup', 'board'], ['fish', 'bowl'], ['moon', 'light'],
 ];
 export const SPOKEN_WORDS = [
+  'red', 'orange', 'yellow', 'green', 'blue', 'purple', 'pink', 'brown', 'black', 'white',   // Inky's ink pots
+  'shell', 'star', 'even', 'odd',   // Pearl Patterns
   ...SIGHT.flat(), ...Object.values(BOSSY_R).flat(),
   ...new Set(COMPOUNDS.flat()), ...COMPOUNDS.map(([a, b]) => a + b),
   'lemonade', 'cookie', 'apple', 'popcorn', 'pie', 'cents',
@@ -106,6 +109,16 @@ export const SYLLABLES = {
 export const VOWEL_WORDS = {
   long: [['cake', 'a'], ['gate', 'a'], ['bike', 'i'], ['kite', 'i'], ['rope', 'o'], ['cone', 'o'], ['bone', 'o'], ['cube', 'u']],
   short: [['cat', 'a'], ['hat', 'a'], ['pig', 'i'], ['fish', 'i'], ['pot', 'o'], ['log', 'o'], ['sun', 'u'], ['cup', 'u'], ['bug', 'u'], ['web', 'e'], ['bed', 'e'], ['net', 'e']],
+};
+/** Harder levels: written words with no pictures. */
+export const SYLLABLES_HARD = {
+  2: ['picnic', 'rocket', 'kitten', 'basket', 'pumpkin', 'sandwich'],
+  3: ['dinosaur', 'umbrella', 'tomato', 'octopus', 'kangaroo', 'computer'],
+  4: ['caterpillar', 'watermelon', 'alligator', 'helicopter', 'macaroni', 'avocado'],
+};
+export const VOWEL_WORDS_HARD = {
+  long: [['rain', 'a'], ['plane', 'a'], ['boat', 'o'], ['note', 'o'], ['tree', 'e'], ['seed', 'e'], ['night', 'i'], ['slide', 'i'], ['smile', 'i'], ['goat', 'o'], ['snail', 'a'], ['mule', 'u']],
+  short: [['frog', 'o'], ['chop', 'o'], ['stamp', 'a'], ['clap', 'a'], ['drum', 'u'], ['plum', 'u'], ['nest', 'e'], ['sled', 'e'], ['crib', 'i'], ['twig', 'i'], ['sock', 'o'], ['fish', 'i']],
 };
 SPOKEN_WORDS.push(...ZOO_ANIMALS, ...Object.keys(ZOO_FOOD), ...Object.values(ZOO_FOOD), 'the', 'eats', 'berry', 'leaf',
   ...Object.values(SYLLABLES).flat(), ...VOWEL_WORDS.long.map(([w]) => w), ...VOWEL_WORDS.short.map(([w]) => w));
@@ -134,6 +147,9 @@ export const SPELL_CHANGES = [['pig', 'pin'], ['pin', 'pen'], ['pen', 'hen'], ['
   ['bug', 'bus'], ['bug', 'mug'], ['mug', 'jug'], ['dog', 'log'], ['can', 'pan'], ['pan', 'pin'], ['van', 'can'], ['map', 'cap'], ['sun', 'bun'], ['bun', 'bus'], ['pig', 'wig']];
 export const MAGIC_E = [['cap', 'cape', 'cup'], ['kit', 'kite', 'cat'], ['cub', 'cube', 'cup'], ['pin', 'pine', 'pen'], ['tub', 'tube', 'bus'], ['can', 'cane', 'cone']];
 /** Potion Brewing: scoop ingredients (singular, plural); weighing pairs [heavy, light]; things to measure. */
+/** Spell Casting tier 3, steps 2-3: magic e words with no pictures: [short, long, look-alike]. */
+export const MAGIC_E_WORDS = [['hop', 'hope', 'hip'], ['plan', 'plane', 'plant'], ['slid', 'slide', 'sled'], ['not', 'note', 'net'],
+  ['tap', 'tape', 'top'], ['rob', 'robe', 'rub'], ['cut', 'cute', 'cat'], ['bit', 'bite', 'bat'], ['spin', 'spine', 'span'], ['mad', 'made', 'mud']];
 export const POTION_STUFF = ['stardust', 'berries', 'acorns', 'petals', 'bubbles'];
 export const WEIGH_PAIRS = [['pumpkin', 'feather'], ['rock', 'leaf'], ['teapot', 'acorn'], ['pumpkin', 'acorn'], ['rock', 'feather'], ['apple', 'feather'], ['teapot', 'leaf'], ['pumpkin', 'leaf']];
 export const MEASURE_THINGS = ['wand', 'broom', 'snake'];
@@ -152,7 +168,27 @@ SPOKEN_WORDS.push(...SPELL_RHYMES.flat(), ...SPELL_CHANGES.flat(), ...MAGIC_E.fl
 /** Bluebell Word Families: Tier 2 short families, Tier 3 longer families, and look-alike extras. */
 export const BELL_FAMILIES = {
   2: { at: ['cat', 'hat', 'bat', 'rat', 'mat', 'sat'], ig: ['pig', 'wig', 'dig', 'big', 'jig'], op: ['mop', 'top', 'hop', 'pop', 'stop'] },
+  '2b': { ack: ['back', 'sack', 'black', 'snack', 'track'], ill: ['hill', 'pill', 'spill', 'grill', 'still'], ump: ['jump', 'bump', 'lump', 'stump', 'plump'] },
+  '3b': { ain: ['rain', 'train', 'brain', 'chain', 'plain'], eet: ['feet', 'meet', 'sweet', 'street', 'sheet'], oat: ['boat', 'goat', 'coat', 'float', 'throat'] },
   3: { ake: ['cake', 'lake', 'make', 'bake', 'rake', 'snake'], ight: ['light', 'night', 'right', 'bright', 'tight', 'sight'], ing: ['king', 'ring', 'sing', 'wing', 'swing', 'thing'] },
 };
-export const BELL_EXTRAS = { 2: ['pin', 'hut', 'pet', 'bag', 'tip', 'cup', 'hen', 'bug'], 3: ['bike', 'kite', 'like', 'sink', 'wink', 'cape', 'late', 'fig'] };
+export const BELL_EXTRAS = { '2b': ['bat', 'sick', 'block', 'hall', 'spell', 'jam', 'stamp', 'trick'], '3b': ['ran', 'plan', 'fat', 'set', 'bat', 'cot', 'trap', 'sweat'], 2: ['pin', 'hut', 'pet', 'bag', 'tip', 'cup', 'hen', 'bug'], 3: ['bike', 'kite', 'like', 'sink', 'wink', 'cape', 'late', 'fig'] };
 SPOKEN_WORDS.push(...Object.values(BELL_FAMILIES).flatMap((t) => Object.values(t).flat()));
+
+// ---- harder levels (12/21): longer pictured words for 2nd grade reading ----
+/** Two- and three-syllable words that have pictures (Mail Sort and Signal Light at level 3). */
+export const LONG_WORDS = ['monkey', 'penguin', 'rabbit', 'elephant', 'butterfly', 'flamingo', 'sunflower', 'popcorn', 'cookie', 'carrot', 'banana', 'lemonade'];
+/** A magic-e word's short-vowel twin, which has a picture too (cap / cape). */
+/** Ring Toss tier 3: vowel-team words (written on the sign). */
+export const VOWEL_TEAMS = { ai: ['rain', 'tail', 'snail', 'paint', 'train'], ee: ['tree', 'feet', 'sheep', 'bee', 'seed'], oa: ['boat', 'goat', 'coat', 'toad', 'soap'], igh: ['night', 'light', 'high', 'right'] };
+/** Duck Pond tier 3, steps 2-3: contractions [first, second, short way]. */
+export const CONTRACTIONS = [['do', 'not', "don't"], ['did', 'not', "didn't"], ['can', 'not', "can't"], ['is', 'not', "isn't"], ['was', 'not', "wasn't"],
+  ['I', 'am', "I'm"], ['it', 'is', "it's"], ['we', 'will', "we'll"], ['you', 'are', "you're"], ['they', 'are', "they're"], ['let', 'us', "let's"], ['I', 'will', "I'll"], ['we', 'are', "we're"], ['she', 'is', "she's"]];
+export const MAGIC_TWIN = { cape: 'cap', kite: 'kit', cube: 'cub', pine: 'pin', tube: 'tub', cane: 'can' };
+SPOKEN_WORDS.push(...LONG_WORDS, ...Object.values(VOWEL_TEAMS).flat(), ...MAGIC_E_WORDS.flat(), ...Object.values(BELL_EXTRAS).flat(),
+  ...CONTRACTIONS.flatMap(([a, b]) => [a, b]), ...Object.values(SYLLABLES_HARD).flat(), ...VOWEL_WORDS_HARD.long.map(([w]) => w), ...VOWEL_WORDS_HARD.short.map(([w]) => w),
+  'ship', 'shell', 'shed', 'chip', 'chick', 'fish', 'moth', 'bath');
+
+// ---- game 2: the Sky Islands (Cloud Map and Shape Builder say these on their own) ----
+SPOKEN_WORDS.push('kite', 'star', 'bird', 'sun', 'circle', 'square', 'triangle', 'rectangle', 'hexagon', 'rhombus', 'trapezoid',
+  'cube', 'sphere', 'cone', 'cylinder', 'pyramid', 'halves', 'thirds', 'fourths');

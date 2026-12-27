@@ -1,13 +1,14 @@
 // Signal Light (phonics) — the lighthouse lamp room. Captain Clementine
 // flashes a signal and the child taps the matching picture.
 //   Tier 1: rhyming ("Which picture rhymes with mat?").
-//   Tier 2: blend CVC sounds (/s/ /u/ /n/ -> sun).
-//   Tier 3: blend words with digraphs and blends (/sh/ /i/ /p/ -> ship).
+//   Tier 2 (1st grade): blend words with digraphs and blends (/sh/ /i/ /p/ -> ship).
+//   Tier 3 (2nd grade): blend magic-e words, where the vowel says its name (/k/ /ay/ /t/ -> kite),
+//           with the short-vowel twin as a lure (kit).
 import { el, S, O, pick, shuffle, flash, anim, sparkles, wait } from '../engine/svg.js';
 import { L, Wd, Ph } from '../engine/dialogue.js';
 import { sfx } from '../engine/sfx.js';
 import { stage } from '../engine/stage.js';
-import { CVC, TRICKY, RHYMES, wordInfo } from '../data/words.js';
+import { TRICKY, SILENT_E, MAGIC_TWIN, RHYMES, wordInfo } from '../data/words.js';
 import { pic } from '../data/pictures.js';
 import { CLEMENTINE } from '../characters/clementine.js';
 
@@ -55,14 +56,18 @@ export default {
       const ds = order.slice(0, n - 1).map((f) => pick(f.pics));
       round = { tier, mode: 'rhyme', target, answer, choices: shuffle([answer, ...ds]) };
     } else {
-      const pool = tier === 2 ? CVC : TRICKY;
+      // Tier 2: digraphs and blends (/sh/ /i/ /p/). Tier 3: magic e, the vowel says its name
+      // (/k/ /ay/ /t/ -> kite); from step 2 its short-vowel twin can be a choice (kit / kite).
+      const pool = tier === 2 ? TRICKY : SILENT_E;
       const ok = pool.filter((x) => !recent.includes(x.w));
       const word = pick(ok.length ? ok : pool);
       remember(word.w);
       const rest = shuffle(pool.filter((x) => x.w !== word.w));
       const same = rest.filter((x) => x.ph[0] === word.ph[0]), diff = rest.filter((x) => x.ph[0] !== word.ph[0]);
       const order = step === 1 ? diff : [...same.slice(0, step === 3 ? 2 : 1), ...diff];
-      round = { tier, mode: 'blend', word, answer: word.w, choices: shuffle([word.w, ...order.slice(0, n - 1).map((x) => x.w)]) };
+      let ds = order.slice(0, n - 1).map((x) => x.w);
+      if (tier === 3 && step > 1 && MAGIC_TWIN[word.w]) ds = [MAGIC_TWIN[word.w], ...ds].slice(0, n - 1);
+      round = { tier, mode: 'blend', word, answer: word.w, choices: shuffle([word.w, ...ds]) };
     }
     return round;
   },
@@ -162,3 +167,6 @@ export default {
     };
   },
 };
+
+/** For tests: the current round. */
+export const peek = () => round;

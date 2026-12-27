@@ -5,9 +5,10 @@ adventure for tablets, for children ages 5–8 (K–2 phonics, reading and math)
 CSS and JavaScript modules, no build step, no dependencies, works offline once installed.
 It starts from a copy of game 1's engine.
 
-**Current build: Phase 2f: Maple Hollow, Meadow Hills (the country fair), the Zoo, the
-Lighthouse and Ocean with Biscuit's fish tank, the Whispering Woods and Witch Hut, and the
-Fairy Garden with Biscuit's flower garden.**
+**Current build: Phase 2h: Maple Hollow, Meadow Hills (the country fair), the Zoo, the
+Lighthouse and Ocean with Biscuit's fish tank, the Whispering Woods and Witch Hut, the
+Fairy Garden with Biscuit's flower garden, the Sky Islands with the rocket launch pad, the
+Mermaid Palace, and Biscuit's wardrobe.**
 Zibby's crash-landing opening, six Maple Hollow screens, three fair screens, five Zoo screens,
 five seaside screens, the looping Woods, Hazel's two Witch Hut screens and three tiny-size
 Fairy Garden screens:
@@ -20,17 +21,77 @@ Fairy Garden screens:
                                                                                        Lighthouse
                                                                                            │ up
  Penguin Cove ── Savanna ── Zoo Gate ── Park ── Garden ── Town Square ── Market Lane ── Coast Path ── Beach ── Dock
-     │ up                     │ up       │ up      │ in                                                      │ down
- Lily Pond             Jungle House   Woods ┐    Home                                            (Mermaid Palace)
+     │ up                     │ up       │ up      │ in                                                      │ down (scuba set)
+ Lily Pond             Jungle House   Woods ┐    Home                                                  Reef Gate ── Throne Room ── Royal Arcade
+                                                                                                                       │ down
+                                                                                                                  Sunken Ship
                                         │ 5 │ mossy gate (once solved)
                                 Witch Hut ──┘
                                         │ in
                                     Hut inside
 
  Garden ── (Shrinking Potion at the oak's tiny door) ── down ── Root Tunnel ── Mushroom Village ── Dewdrop Pond
+
+ Hilltop ── (Ollie's balloon, once he has his compass) ── up ── Balloon Landing ── Cloud Bridges ── Sky Workshop
+                                                                                                   │ up (the Moon, later)
 ```
 
 What works now:
+
+- **Biscuit's wardrobe (Phase 2h).** Everything Biscuit wears is drawn onto her puppet in six
+  slots (head, face, neck, body, back, feet) and moves with her: scarves flutter, capes sway,
+  wings flap. The wardrobe mirror at home dresses her: tap a slot, tap a thing to put it on,
+  the X takes it off. Three frames save favourite outfits (tap an empty frame to save, a full
+  one to wear it, its heart to save over it) and the camera takes a snapshot for the Explorer
+  Journal later. 24 things to wear: her explorer hat, the scuba set (bought at the Dock, now
+  wearable), the Festival Lantern Hat bonus, nine coin things in Hattie's Zoo Gift Shop
+  (beanie, flower crown, heart sunglasses, round glasses, bow tie, paw print T-shirt, super
+  cape, butterfly wings, sneakers) and ten shell things in Shelby's Boutique under the sea.
+  Anything bought is put on right away. Underwater Biscuit always wears her scuba mask and air
+  tank on top. Items and drawings: data/wardrobe.js; dressing: engine/wardrobe.js; the mirror,
+  the Boutique and the Dye Shop: scenes/wardrobe.js.
+- **The Mermaid Palace (Phase 2h).** With the whole scuba set, tap the ladder at the end of the
+  Dock to dive. Puzzles down here pay shells (4 / 5 / 6, +1 for a perfect visit), and three
+  piles of hidden shells can be found once. Reef Gate: Sir Bubbles the pufferfish guards the
+  coral gate and lets Biscuit in once she gives him Sunny's conch shell; Seahorse Race (add
+  within 5; facts within 10 and pairs that make 10; facts within 20 and missing addends; it is
+  never a race to lose). Throne Room: Queen Pearla the mer-seal and the Sunken Library
+  (picture stories; read 2-3 sentences and answer; read a paragraph and put events in order).
+  Royal Arcade: Shelby's Boutique, Inky's Dye Shop (solid colours 8 shells, stripes or polka
+  dots 15, rainbow 25, wash it out free; colour words written on every ink pot and read by
+  Biscuit) and Pearl Patterns (AB; AAB, ABC and growing; skip counting and even / odd).
+  Sunken Ship: Queen Pearla's lost crown is in the captain's locked chest and the key is in
+  the galley's cooking pot. The crown earns the Porthole Window for the rocket. New speakers
+  sirBubbles, shelby and inky are in cast.json (pearla was already there). The snow globe adds
+  the Mermaid Palace once Biscuit has been there.
+
+- **Harder 1st and 2nd grade levels (12/21).** Level 2 is 1st grade and level 3 is 2nd grade,
+  and the three steps inside each level now climb much further:
+  - Math: Bee Count does tens and ones (full boxes of ten), skip counting and equal groups;
+    Tide Pool adds within 20 across ten, missing parts (4 + ? = 7) and two-step stories;
+    Penguin Parade has missing numbers to 100, counting by 5s, 10s and 100s, and ordering and
+    comparing 3-digit numbers; Roller Coaster jumps ten more / ten less from any number and
+    by hundreds; Ladybug Doubles has near doubles, even / odd and halves; Potion Brewing adds
+    to 20; the money games use dimes and quarters up to 99¢.
+  - Reading: Mail Sort and Signal Light move past 3-letter words (blends and digraphs, then
+    magic e and 2- to 3-syllable words with look-alike lures); Ring Toss does sh / ch / th / ck,
+    then vowel teams (ai, ee, oa, igh) on written words; Bluebells add blend families (-ack,
+    -ill, -ump) and vowel-team families (-ain, -eet, -oat); Spell Casting adds magic e with
+    blends (plan, plane); Duck Pond adds contractions (do + not = don't); Animal Sound Match
+    claps up to 4 syllables and reads long and short vowels with no picture; Carousel builds
+    7-word sentences and step 3 hides an extra word that does not belong.
+  - New lines are in data/dialogue/harder.js (all Biscuit's). Number clips now go to 120 and
+    every ten up to 1000; contraction clips are named without the apostrophe (word_dont.mp3).
+- **The Sky Islands (Phase 2g).** Give Ollie his compass at the Hilltop (tap him or drag it to
+  him) and his balloon flies up to the Balloon Landing (Sandbag Balance with Ollie). The
+  Cloud Bridges have Nimbus the cloud lamb with Cloud Map (position words, then written
+  directions "Go right 3, then up 1") and Shape Builder (2D shapes, building shapes from
+  shapes, 3D shapes and halves / thirds / fourths). The Sky Workshop has Professor Quill, who
+  sells the Rocket Engine (150 coins), and the launch pad: drag each rocket part from Rolly
+  onto it and it snaps into place (Nose Cone, Fuel Tank, Rocket Fins, Engine; the Porthole
+  Window comes from the Mermaid Palace later). With all five on, the way up says the Moon is
+  coming soon. Hidden coins on the Balloon Landing and the Cloud Bridges. The snow globe adds
+  the Sky Islands once Biscuit has been there.
 
 - **Walking screen to screen.** Tap an edge to walk off it; the next screen slides in from
   that side. Paths up (the Hilltop path) slide up and down; doors use game 1's circle wipe.
@@ -265,5 +326,20 @@ is worked out from the exit that leads back.
   them, turn the light off. Fill the tank to 12 fish to see Walter's "full" line.
 - On the Beach play Tide Pool Count, tap the bottle for the Bottle Map, and climb the path up
   the rock to the Lighthouse and the Lamp Room (Signal Light, the telescope). On the Dock play
-  Word Fishing, buy the scuba set, and tap the ladder at the end of the dock.
+  Word Fishing, buy the scuba set, and tap the ladder at the end of the dock to dive.
+- Mermaid Palace: give Sir Bubbles the conch shell, play the three puzzles at each level, find
+  the crown in the Sunken Ship, give it to Queen Pearla and take the Porthole Window to the
+  launch pad. Buy something at the Boutique and dye it at Inky's.
+- Wardrobe: buy something in the Zoo Gift Shop, then dress Biscuit at the mirror at home, save
+  an outfit, and check that everything moves with her as she walks and in the puzzles.
 - Install to the home screen, turn on airplane mode, and play again.
+
+## Keeping a child in the game on a tablet (12/22)
+
+`engine/lockdown.js`, switched by **Keep full screen** in the grown-ups' menu (on by default):
+
+- Any tap goes full screen (or back to full screen if the child swiped out). Skipped when the game runs from the Home Screen, and while the grown-ups' menu is open. Turn the setting off to leave.
+- After going full screen it asks to lock landscape. Android Chrome allows this; Safari on iPad does not.
+- A spare history entry keeps an edge "back" swipe inside the game.
+- Browsers that support it ask "Leave site?" before a refresh or closing the tab (Safari on iPad does not). Progress is saved all the time anyway.
+- The grown-ups' menu has "Tablet tips": Add to Home Screen (all tablets), Guided Access (iPad), App pinning (Android).

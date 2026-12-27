@@ -1,6 +1,6 @@
 // Lemonade Stand (math, money) — Mo and Jo's stand on Meadow Lane.
 //   Tier 1: pay an exact price in pennies (to 10¢).
-//   Tier 2: pay with nickels and dimes (and pennies) using the fewest coins.
+//   Tier 2: pay with the fewest coins: nickels and pennies, then dimes, then quarters (to 99¢).
 //   Tier 3: add up an order of 2–3 items under $1, then pick the total.
 // Tiers 1–2: tap coins in the tray to put them on the counter, tap a coin on the counter to
 // take it back, then tap the tip jar to pay.
@@ -38,7 +38,12 @@ export default {
     let r;
     for (let k = 0; k < 10; k++) {
       if (tier === 1) r = { tier, kinds: [1], price: randInt([1, 3, 5][step - 1], [5, 8, 10][step - 1]) };
-      else if (tier === 2) r = { tier, kinds: step === 1 ? [1, 5] : [1, 5, 10], price: 5 * randInt(step === 1 ? 2 : 3, step === 3 ? 10 : 7) + (step === 3 ? randInt(0, 4) : 0) };
+      else if (tier === 2) {
+        // fewest coins: nickels and pennies, then dimes too (to 54¢), then quarters too (to 99¢)
+        const kinds = [[1, 5], [1, 5, 10], [1, 5, 10, 25]][step - 1];
+        const price = step === 1 ? 5 * randInt(2, 7) + randInt(0, 4) : step === 2 ? 5 * randInt(3, 10) + randInt(0, 4) : 5 * randInt(6, 19) + randInt(0, 4);
+        r = { tier, kinds, price };
+      }
       else {
         const n = step === 1 ? 2 : pick([2, 3]);
         const items = shuffle(Object.keys(MENU)).slice(0, n).map((name) => ({ name, price: pick(MENU[name]) }));

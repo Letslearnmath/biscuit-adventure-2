@@ -3,15 +3,16 @@
 // taps Hazel's wand, and the thing really changes (a cat turns into a hat).
 //   Tier 1: rhyme swap. "Which one rhymes with cat?" Pick a picture (hat).
 //   Tier 2: change one letter. "This says pig. Make it say pin!" Pick the new letter.
-//   Tier 3: magic e. "Add a magic e to cap. What does it say now?" Pick cape (pictures at
-//           steps 1 and 2, written words at step 3).
+//           Step 3: magic e with pictures (cap + e = cape).
+//   Tier 3: magic e with written words. Step 1 the picture words; steps 2-3 new words with
+//           blends and no pictures (plan + e = plane, slid + e = slide), with look-alike choices.
 // Words inside prompts are spoken by Biscuit (her word clips); Hazel says only whole lines.
 import { el, S, O, pick, shuffle, anim, tween, sparkles, wait } from '../engine/svg.js';
 import { L, Wd, Ph } from '../engine/dialogue.js';
 import { sfx } from '../engine/sfx.js';
 import { stage } from '../engine/stage.js';
-import { SPELL_RHYMES, SPELL_CHANGES, MAGIC_E } from '../data/words.js';
-import { pic } from '../data/pictures.js';
+import { SPELL_RHYMES, SPELL_CHANGES, MAGIC_E, MAGIC_E_WORDS } from '../data/words.js';
+import { pic, PICS } from '../data/pictures.js';
 import { HAZEL } from '../characters/woods.js';
 import { choices, glow, READ_FONT } from './kit.js';
 
@@ -47,14 +48,17 @@ export default {
         const fam = pick(SPELL_RHYMES), from = pick(fam), to = pick(fam.filter((w) => w !== from));
         const others = shuffle(SPELL_RHYMES.filter((f) => f !== fam).flat()).slice(0, step === 1 ? 1 : 2);
         r = { kind: 'rhyme', from, to, options: shuffle([to, ...others]), key: from + to };
+      } else if (tier === 2 && step === 3) {
+        const [short, long, other] = pick(MAGIC_E);
+        r = { kind: 'magic', from: short, to: long, options: shuffle([long, short, other]), words: false, key: short };
       } else if (tier === 2) {
         const [from, to] = pick(SPELL_CHANGES);
         const pos = [...from].findIndex((c, i) => c !== to[i]);
         const pool = (VOW.includes(to[pos]) ? VOW : CONS).filter((c) => c !== to[pos] && c !== from[pos]);
         r = { kind: 'letter', from, to, pos, options: shuffle([to[pos], ...shuffle(pool).slice(0, 2)]), key: from + to };
       } else {
-        const [short, long, other] = pick(MAGIC_E);
-        r = { kind: 'magic', from: short, to: long, options: shuffle([long, short, other]), words: step === 3, key: short };
+        const [short, long, other] = pick(step === 1 ? MAGIC_E : MAGIC_E_WORDS);
+        r = { kind: 'magic', from: short, to: long, options: shuffle([long, short, other]), words: true, key: short };
       }
       if (!recent.includes(r.key)) break;
     }
@@ -114,16 +118,17 @@ export default {
     const r = round;
     // the picture on the book, and its word in letter tiles underneath
     const picture = S(pic(r.from, BOOK.x - 100, BOOK.y - 120, 200), {}, layer);
+    const lift = PICS[r.from] ? 0 : 110;   // no picture: the word tiles move up into its place
     const tiles = el('g', {}, layer);
     const TW = 74;
     const drawWord = (w, mark = -1) => {
       tiles.textContent = '';
       const x0 = BOOK.x - (w.length * TW) / 2;
-      [...w].forEach((c, i) => S(`<rect x="${x0 + i * TW + 4}" y="${BOOK.y + 104}" width="${TW - 8}" height="86" rx="14" fill="${i === mark ? '#fff3a0' : '#fffaf0'}" stroke="${i === mark ? '#e2a52c' : O}" stroke-width="${i === mark ? 6 : 4}"/>
-        <text x="${x0 + i * TW + TW / 2}" y="${BOOK.y + 168}" text-anchor="middle" font-size="60" fill="#3a2412" style="font-family:${READ_FONT}">${c}</text>`, {}, tiles));
+      [...w].forEach((c, i) => S(`<rect x="${x0 + i * TW + 4}" y="${BOOK.y + 104 - lift}" width="${TW - 8}" height="86" rx="14" fill="${i === mark ? '#fff3a0' : '#fffaf0'}" stroke="${i === mark ? '#e2a52c' : O}" stroke-width="${i === mark ? 6 : 4}"/>
+        <text x="${x0 + i * TW + TW / 2}" y="${BOOK.y + 168 - lift}" text-anchor="middle" font-size="60" fill="#3a2412" style="font-family:${READ_FONT}">${c}</text>`, {}, tiles));
     };
     drawWord(r.from, r.kind === 'letter' ? r.pos : -1);
-    if (r.kind === 'magic') S(`<g class="pulse" style="transform-origin:${BOOK.x + (r.from.length * TW) / 2 + 40}px ${BOOK.y + 147}px"><text x="${BOOK.x + (r.from.length * TW) / 2 + 40}" y="${BOOK.y + 168}" text-anchor="middle" font-size="60" fill="#c79bff" style="font-family:${READ_FONT}">+e</text></g>`, {}, layer);
+    if (r.kind === 'magic') S(`<g class="pulse" style="transform-origin:${BOOK.x + (r.from.length * TW) / 2 + 40}px ${BOOK.y + 147 - lift}px"><text x="${BOOK.x + (r.from.length * TW) / 2 + 40}" y="${BOOK.y + 168 - lift}" text-anchor="middle" font-size="60" fill="#c79bff" style="font-family:${READ_FONT}">+e</text></g>`, {}, layer);
 
     // Hazel's wand: it glows once the child has picked the change
     const wand = S(`<g transform="rotate(-30)"><path d="M-70 0H50" stroke="${O}" stroke-width="18" stroke-linecap="round"/><path d="M-70 0H50" stroke="#3a2412" stroke-width="11" stroke-linecap="round"/>

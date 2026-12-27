@@ -232,7 +232,7 @@ const clearingArt = () => `
   <rect width="1024" height="768" fill="url(#skyDay)"/>
   ${cloud(70, 0.7, 120, 30)}
   <!-- the ring of trees around Hazel's clearing -->
-  <path d="M-10 470V230q50-80 130-40q50-70 140-30q80-50 150 10q80-40 150 0q70-50 150 0q80-60 160 10q70-20 120 30v290z" fill="#2f5b3c" ${st} stroke-width="4"/>
+  <path d="M-10 470V230q50-80 130-40q50-70 140-30q80-50 150 10q80-40 150 0q70-50 150 0q80-60 160 10q70-20 150 30v290z" fill="#2f5b3c" ${st} stroke-width="4"/>
   ${[40, 120, 560, 640, 720, 980].map((x, i) => `<path d="M${x} ${440 + (i % 2) * 10}l-44 0 44-${130 + (i % 3) * 20} 44 ${130 + (i % 3) * 20}z" fill="#24492f" ${st} stroke-width="3"/>`).join('')}
   <path d="M0 470q300-40 600-10t424-10v318H0z" fill="#8fd16f"/>
   <!-- the path down into the Woods -->
@@ -240,10 +240,10 @@ const clearingArt = () => `
   <!-- Hazel's hut: crooked walls, a roof like a witch's hat, a round door -->
   <path d="M150 600l12-250h250l8 250z" fill="#c98f5a" ${st} stroke-width="5"/>
   <path d="M170 420h40M220 470h50M330 400h40M350 520h40M180 540h30" stroke="#a8713f" stroke-width="4"/>
+  <rect x="360" y="196" width="30" height="140" fill="#8a8a80" ${st}/><rect x="354" y="190" width="42" height="14" rx="3" fill="#8a8a80" ${st}/>
   <path d="M120 360q180 22 330-6q-60-40-110-130q-30-60-20-130q-40 20-70 80q-40 90-130 186z" fill="#4b3a8c" ${st} stroke-width="5"/>
   <path d="M150 346q140 16 280-4" stroke="#ffd54a" stroke-width="10" fill="none"/>
   <path d="M320 94l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#ffd54a" ${st} stroke-width="2"/>
-  <rect x="360" y="190" width="30" height="80" fill="#8a8a80" ${st}/>
   <g class="drift-slow">${[0, 1, 2].map((i) => `<circle cx="${376 + i * 14}" cy="${170 - i * 34}" r="${12 + i * 5}" fill="#efe8f7" opacity=".8"/>`).join('')}</g>
   <rect x="180" y="400" width="54" height="50" rx="8" fill="#fff3a0" ${st}/><path d="M207 400v50M180 425h54" stroke="${O}" stroke-width="3"/>
   <path d="M240 600V510q0-56 46-56t46 56v90z" fill="#7a3a8c" ${st} stroke-width="5"/><circle cx="314" cy="534" r="6" fill="#ffd54a" ${st} stroke-width="2.500"/>
@@ -526,6 +526,8 @@ const PLACES = [
   { id: 'zooGate', name: 'Zoo Gate', art: `<path d="M-32 20v-36q32-26 64 0v36" fill="none" stroke="#62b865" stroke-width="9"/><text y="-2" font-size="18" text-anchor="middle" fill="#3a2412">ZOO</text>` },
   { id: 'dock', name: 'Lighthouse Dock', art: `<path d="M-10 20l4-44h12l4 44z" fill="#fffaf0" ${st} stroke-width="3"/><path d="M-8 0h16M-6-14h12" stroke="#e2473b" stroke-width="5"/><path d="M-36 20h72" stroke="#5fb2e8" stroke-width="8"/>` },
   { id: 'witchHut', name: 'Witch Hut', art: `<path d="M-24 20l2-22h44l2 22z" fill="#c98f5a" ${st} stroke-width="3"/><path d="M-30 0q20 4 56-2q-20-20-26-40q-10 20-30 42z" fill="#4b3a8c" ${st} stroke-width="3"/>` },
+  { id: 'balloonLanding', name: 'Sky Islands', later: true, art: `<circle cx="0" cy="-14" r="22" fill="#ff9d4a" ${st} stroke-width="3"/><path d="M0-36q-12 22 0 44q12-22 0-44z" fill="#ffd54a" ${st} stroke-width="2.500"/><path d="M-12 4l6 10M12 4l-6 10" stroke="${O}" stroke-width="2.500"/><rect x="-8" y="14" width="16" height="10" rx="2" fill="#a8713f" ${st} stroke-width="2.500"/>` },
+  { id: 'reefGate', name: 'Mermaid Palace', later: true, art: `<path d="M-24 14q-8-32 24-36q32 4 24 36q-24 8-48 0z" fill="#f49ac1" ${st} stroke-width="3"/><path d="M0-20v32M-12-16l4 28M12-16l-4 28" stroke="${O}" stroke-width="2"/><circle cx="18" cy="-22" r="5" fill="#dff3ff" ${st} stroke-width="2"/><circle cx="26" cy="-34" r="3.500" fill="#dff3ff" ${st} stroke-width="2"/>` },
   { id: 'mushroomVillage', name: 'Fairy Garden', later: true, art: `<path d="M-6 20v-16h12v16z" fill="#fff3d6" ${st} stroke-width="3"/><path d="M-30 6q2-34 30-36q28 2 30 36q-30 8-60 0z" fill="#e2473b" ${st} stroke-width="3"/><circle cx="-12" cy="-12" r="5" fill="#fff"/><circle cx="10" cy="-18" r="6" fill="#fff"/><circle cx="16" cy="-2" r="4" fill="#fff"/>` },
 ];
 async function snowSwirl() {
@@ -547,13 +549,13 @@ async function useGlobe(game) {
       const two = list.length > 5, per = two ? Math.ceil(list.length / 2) : list.length, sc = two ? 0.72 : 1;
       list.forEach((p, i) => {
         const col = i % per, row = Math.floor(i / per);
-        const x = 512 + (col - (per - 1) / 2) * (two ? 240 : 171), y = two ? 258 + row * 176 : 340;
+        const x = 512 + (col - (per - 1) / 2) * (two ? Math.min(240, 840 / per) : 171), y = two ? 258 + row * 176 : 340;
         const here = currentScene() === p.id, open = flag(`seen_${p.id}`) && !here;
         const b = S(`<path d="M-56 70h112l10 26H-66z" fill="#7a4fb0" ${st}/>
           <circle cx="0" cy="0" r="72" fill="#d6f1ff" ${st}/><g transform="scale(1.3)">${p.art}</g>
           ${[[-40, -30], [30, -44], [44, 20], [-30, 34], [0, -56]].map(([fx, fy]) => `<circle cx="${fx}" cy="${fy}" r="3.500" fill="#fff"/>`).join('')}
           <path d="M-46-40q14-24 40-32" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>
-          <text y="${two ? 136 : 134}" font-size="${(24 / sc).toFixed(1)}" text-anchor="middle" fill="#3a2412">${p.name}</text>
+          <text y="${two ? 136 : 134}" font-size="${((per > 4 ? 19 : 24) / sc).toFixed(1)}" text-anchor="middle" fill="#3a2412">${p.name}</text>
           <rect x="-80" y="-80" width="160" height="230" fill="transparent" pointer-events="all"/>`, { transform: `translate(${x},${y}) scale(${sc})`, class: open ? 'hot' : 'hot dim' }, g);
         b.addEventListener('pointerdown', (e) => {
           e.preventDefault();

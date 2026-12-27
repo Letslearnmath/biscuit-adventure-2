@@ -1,14 +1,16 @@
 // Mail Sort (phonics) — Maple Hollow post office.
 //   Tier 1: picture on the envelope -> cubby with its beginning letter.
-//   Tier 2: read a CVC name (Dog, Hen, Pig) -> cubby with that animal.
-//   Tier 3: names with digraphs and blends (Shell, Chip, Frog, Slug).
+//   Tier 2 (1st grade): names with digraphs and blends (Shell, Chip, Frog, Slug).
+//   Tier 3 (2nd grade): magic e and longer words (Cape, Kite, Penguin, Butterfly); from step 2
+//           the cubbies include look-alikes that start the same way, and a magic-e word's twin
+//           (Cap / Cape).
 // Steps 1-3 inside a tier change the distractors (step 3 adds a fourth cubby).
 import { el, S, O, pick, shuffle, tween, flash, anim, sparkles } from '../engine/svg.js';
 import { draggable, hitRect } from '../engine/drag.js';
 import { L, Wd, Ph } from '../engine/dialogue.js';
 import { sfx } from '../engine/sfx.js';
 import { stage } from '../engine/stage.js';
-import { CVC, CVC_ANIMALS, TRICKY, CONFUSABLE } from '../data/words.js';
+import { CVC, TRICKY, SILENT_E, LONG_WORDS, MAGIC_TWIN, CONFUSABLE } from '../data/words.js';
 import { pic } from '../data/pictures.js';
 
 const READ_FONT = '"Chalkboard SE","Comic Sans MS","Andika","Trebuchet MS",sans-serif';
@@ -51,13 +53,17 @@ export default {
       for (const l of shuffle(step === 1 ? others.filter((x) => !alike(x)) : others)) { if (picks.size < n - 1) picks.add(l); }
       round = { tier, word, answer: letter, choices: shuffle([letter, ...picks]) };
     } else {
-      const pool = tier === 2 ? CVC_ANIMALS : TRICKY;
+      // Tier 2: digraphs and blends (Shell, Frog). Tier 3: magic e and longer words (Cape, Kite,
+      // Penguin, Butterfly); from step 2 a magic-e word can come with its twin (cap / cape).
+      const pool = tier === 2 ? TRICKY : [...SILENT_E, ...LONG_WORDS.map((x) => ({ w: x, ph: null }))];
       const word = fresh(pool);
       const rest = pool.filter((x) => x.w !== word.w);
       const same = shuffle(rest.filter((x) => x.w[0] === word.w[0]));
       const diff = shuffle(rest.filter((x) => x.w[0] !== word.w[0]));
-      const ds = (step === 1 ? diff : [...same.slice(0, 1), ...diff, ...same.slice(1)]).slice(0, n - 1);
-      round = { tier, word, answer: word.w, choices: shuffle([word.w, ...ds.map((d) => d.w)]) };
+      let ds = (step === 1 ? diff : [...same.slice(0, 2), ...diff, ...same.slice(2)]).slice(0, n - 1).map((d) => d.w);
+      const twin = MAGIC_TWIN[word.w];
+      if (tier === 3 && step > 1 && twin) ds = [twin, ...ds].slice(0, n - 1);
+      round = { tier, word, answer: word.w, choices: shuffle([word.w, ...ds]) };
     }
     return round;
   },
@@ -71,13 +77,15 @@ export default {
   },
 
   hint(level) {
-    const { word, tier } = round, w = word.w, sounds = word.ph.map(Ph);
+    const { word, tier } = round, w = word.w, sounds = (word.ph || []).map(Ph);
     if (level >= 3) return { segs: [L('ms_last')] };
     if (tier === 1) {
       const p = Ph(word.ph[0]);
       return level === 1 ? { segs: [L('ms_listen'), p, p, Wd(w, '.')] }
         : { segs: [Wd(w, '', true), L('ms_startswith'), p, L('ms_find_glow')] };
     }
+    if (!word.ph) return level === 1 ? { segs: [L('ms_parts')] } : { segs: [Wd(w, '!'), L('ms_find'), Wd(w, '.')] };
+    if (word.tags && word.tags.includes('silent-e') && level === 1) return { segs: [L('sc_e_hint'), ...sounds] };
     return level === 1 ? { segs: [L('ms_soundout'), ...sounds] }
       : { segs: [...sounds, Wd(w, '!'), L('ms_find'), Wd(w, '.')] };
   },
@@ -106,7 +114,7 @@ export default {
     // the envelope
     const face = tier === 1
       ? pic(word.w, 55, 20, 110)
-      : `<text x="${EW / 2}" y="92" text-anchor="middle" font-size="${word.w.length > 4 ? 62 : 72}" fill="#3a2412" style="font-family:${READ_FONT}">${cap(word.w)}</text>
+      : `<text x="${EW / 2}" y="92" text-anchor="middle" font-size="${word.w.length > 8 ? 34 : word.w.length > 7 ? 38 : word.w.length > 5 ? 50 : word.w.length > 4 ? 62 : 72}" fill="#3a2412" style="font-family:${READ_FONT}">${cap(word.w)}</text>
          <path d="M40 116h140" stroke="#d9c7a8" stroke-width="5" stroke-linecap="round"/>`;
     const env = el('g', {}, layer);
     const envArt = S(`<rect width="${EW}" height="${EH}" rx="12" fill="#fffaf0" stroke="${O}" stroke-width="5"/>
@@ -121,7 +129,7 @@ export default {
 
     draggable(env, {
       enabled: () => !locked,
-      onTap() { sfx('pop'); api.say(tier === 1 ? [Wd(word.w)] : word.ph.map(Ph)); },
+      onTap() { sfx('pop'); api.say(tier === 1 || !word.ph ? [Wd(word.w)] : word.ph.map(Ph)); },
       onStart() { sfx('pop'); },
       onMove(dx, dy) { ex = HOME.x + dx; ey = HOME.y + dy; put(ex, ey, 1.05); },
       onDrop(pt) {
@@ -155,3 +163,6 @@ export default {
     };
   },
 };
+
+/** For tests: the current round. */
+export const peek = () => round;

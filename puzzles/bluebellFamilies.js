@@ -2,7 +2,9 @@
 //   Tier 1: ring every bell that rhymes with a word (pictures; the word is spoken).
 //   Tier 2: word families -at, -ig, -op. The sign shows one family word with its ending
 //           coloured; ring the bells whose words are in the same family.
-//   Tier 3: longer families -ake, -ight, -ing, the same way.
+//           Steps 2-3: blend families -ack, -ill, -ump (black, spill, stump) with look-alike lures.
+//   Tier 3: longer families -ake, -ight, -ing, the same way. Steps 2-3: vowel-team families
+//           -ain, -eet, -oat (train, street, float) with look-alike lures (ran, fat, bat).
 // Each right bell is one step ('more'); the round ends when every family bell has rung.
 // Every word in a prompt or hint is spoken by Biscuit, so the word clips are only needed in
 // her voice; Fennimore says only whole lines.
@@ -51,11 +53,12 @@ export default {
         const n = step === 1 ? 4 : 5;
         r = { tier, target, fam: null, rights, words: shuffle([...rights, ...others.slice(0, n - rights.length)]) };
       } else {
-        const fams = BELL_FAMILIES[tier], fam = pick(Object.keys(fams));
+        const set = step > 1 ? `${tier}b` : tier;
+        const fams = BELL_FAMILIES[set], fam = pick(Object.keys(fams));
         const g = shuffle(fams[fam].slice()), target = g[0];
         const nr = step === 1 ? 2 : 3;
         const rights = g.slice(1, 1 + nr);
-        const pool = shuffle([...Object.entries(fams).filter(([f]) => f !== fam).flatMap(([, ws]) => ws), ...BELL_EXTRAS[tier]]);
+        const pool = shuffle([...Object.entries(fams).filter(([f]) => f !== fam).flatMap(([, ws]) => ws), ...BELL_EXTRAS[set]]);
         const n = step === 1 ? 4 : 5;
         r = { tier, target, fam, rights, words: shuffle([...rights, ...pool.slice(0, n - rights.length)]) };
       }

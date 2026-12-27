@@ -7,13 +7,15 @@
 //  (Woods)    Home
 //
 // Everything here is data for the engine: art, actors, exits, hotspots, quest logic.
+import { openMirror } from './wardrobe.js';
 import { S, el, anim, tween, wait, pick, rand, sparkles } from '../engine/svg.js';
 import { sfx } from '../engine/sfx.js';
 import { stage } from '../engine/stage.js';
 import { flag, setFlag } from '../engine/quests.js';
-import { addItem, hasItem } from '../engine/inventory.js';
+import { addItem, hasItem, removeItem } from '../engine/inventory.js';
 import { pay } from '../engine/wallet.js';
 import { showCard } from '../engine/ui.js';
+import { balloonRide } from './sky.js';
 import { PIP } from '../characters/pip.js';
 import { ROSIE } from '../characters/rosie.js';
 import { BEA } from '../characters/bea.js';
@@ -148,6 +150,14 @@ function zibbyHint() {
   if (!gs.plots.some(Boolean) && seedCount(game.state)) return 'zibby_hint_plant';
   if (!gs.plots.some(Boolean) && (game.state.wallet.coins || 0) >= 8) return 'zibby_hint_seeds';
   if (!flag('seen_rootTunnel')) return 'zibby_hint_fairydoor';
+  if (flag('magsTraded') && !flag('visited_sky')) return 'zibby_hint_sky';
+  if (['noseCone', 'fuelTank', 'rocketFins', 'rocketEngine', 'porthole'].some((p) => hasItem(p))) return 'zibby_hint_rocket';
+  // the Mermaid Palace
+  if (hasItem('pearlCrown')) return 'zibby_hint_crown_back';
+  const gear = ['scubaMask', 'flippers', 'airTank'].every((g) => game.state.wardrobe.owned.includes(g));
+  if (gear && !flag('visited_mermaid')) return 'zibby_hint_dive';
+  if (flag('askedConch') && !flag('gateOpen')) return 'zibby_hint_conch';
+  if (flag('metPearla') && !flag('crownBack')) return 'zibby_hint_crown';
   if (!hasItem('noseCone') && !game.state.chest.includes('noseCone')) return 'zibby_hint_flowers';
   return 'zibby_hint_play';
 }
@@ -187,7 +197,7 @@ const home = {
     { id: 'yarn', rect: [64, 596, 90, 84], surprise: yarnSurprise },
     { id: 'rug', rect: [680, 580, 70, 50], surprise: rugSurprise },
     coinSpot('homeCoins', [756, 570, 80, 60], 800, 600),
-    { id: 'mirror', rect: [58, 214, 162, 340], walkX: 230, say: 'biscuit_mirror' },
+    { id: 'mirror', rect: [58, 214, 162, 340], walkX: 230, do: () => openMirror() },
     { id: 'journal', rect: [256, 390, 120, 50], walkX: 320, say: 'biscuit_journal' },
     { id: 'chest', rect: [430, 460, 180, 100], walkX: 520, do: (game) => game.say(game.state.chest.length ? 'biscuit_chest_full' : 'biscuit_chest_empty') },
     { id: 'tank', rect: [654, 324, 192, 140], walkX: 750, do: (game) => (tankState(game.state).fish.length || tankState(game.state).decor.length ? watchTank() : game.say('biscuit_tank')) },
@@ -233,7 +243,6 @@ const gardenArt = () => `
   <!-- 12 flower plots -->
   <rect x="438" y="586" width="296" height="64" rx="12" fill="#a8713f" ${st}/>
   ${PLOTS.map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="17" ry="8" fill="#7a4f2c" stroke="#5a3a22" stroke-width="2"/>`).join('')}
-  <path d="M446 586v-22M726 586v-22" stroke="${O}" stroke-width="5" stroke-linecap="round"/>
   <g id="plants"></g>
 
   <!-- Moe's dirt mounds -->
@@ -418,7 +427,7 @@ const squareArt = () => `
       ${[0, 1].map((i) => `<g class="puff" style="transform-origin:${506 + i * 18}px 390px;animation-delay:-${i * 2}s"><circle cx="${506 + i * 18}" cy="390" r="10" fill="#fff" opacity=".85"/></g>`).join('')}</g>
     <g id="cashbox"><rect x="664" y="426" width="46" height="28" rx="5" fill="#f6c94a" ${st}/><rect x="672" y="414" width="30" height="14" rx="3" fill="#fffaf0" ${st} stroke-width="3"/><circle cx="687" cy="440" r="4" fill="${O}"/></g>
     <g id="spatula"><path d="M442 336v18" stroke="${O}" stroke-width="4"/><rect x="437" y="352" width="10" height="46" rx="4" fill="#8a5a34" ${st} stroke-width="3"/><rect x="428" y="396" width="28" height="38" rx="6" fill="#b9c2cc" ${st} stroke-width="3"/><path d="M436 404v22M442 404v22M448 404v22" stroke="${O}" stroke-width="2"/></g>
-    <rect x="740" y="330" width="90" height="56" rx="8" fill="#fffaf0" ${st} stroke-width="3"/><text x="785" y="356" text-anchor="middle" font-size="20" fill="${O}">Rosie's</text><text x="785" y="378" text-anchor="middle" font-size="16" fill="#c8553d">Food Truck</text>
+    <rect x="732" y="328" width="108" height="60" rx="8" fill="#fffaf0" ${st} stroke-width="3"/><text x="786" y="355" text-anchor="middle" font-size="19" fill="${O}">Rosie's</text><text x="786" y="377" text-anchor="middle" font-size="14" fill="#c8553d">Food Truck</text>
     <circle cx="520" cy="560" r="34" fill="#3a3340" ${st} stroke-width="5"/><circle cx="520" cy="560" r="13" fill="#b9c2cc" ${st} stroke-width="3"/>
     <circle cx="770" cy="560" r="34" fill="#3a3340" ${st} stroke-width="5"/><circle cx="770" cy="560" r="13" fill="#b9c2cc" ${st} stroke-width="3"/>
   </g></g>
@@ -661,8 +670,8 @@ const parkArt = () => `
   <path d="M396 588q14-6 28 0M560 600q14-6 28 0" stroke="#d6f1ff" stroke-width="4" stroke-linecap="round" fill="none"/>
   ${DUCKS.map(([x, y], i) => `<g transform="translate(${x},${y})">${duck(i)}</g>`).join('')}
   <!-- swing set -->
-  <path d="M240 600l30-170M380 600l-30-170M260 430h100" fill="none" stroke="#e2473b" stroke-width="10" stroke-linecap="round"/>
-  <g id="swing"><path d="M290 432v120M330 432v120" stroke="${O}" stroke-width="3"/><rect x="280" y="550" width="60" height="12" rx="4" fill="#ffd54a" ${st} stroke-width="3"/></g>
+  <path d="M206 600l30-170M334 600l-30-170M226 430h88" fill="none" stroke="#e2473b" stroke-width="10" stroke-linecap="round"/>
+  <g id="swing"><path d="M250 432v120M290 432v120" stroke="${O}" stroke-width="3"/><rect x="240" y="550" width="60" height="12" rx="4" fill="#ffd54a" ${st} stroke-width="3"/></g>
   <!-- the squirrel's tree -->
   <rect x="868" y="310" width="34" height="290" rx="8" fill="#8a5a34" ${st} stroke-width="5"/>
   <g class="sway" style="transform-origin:885px 320px;animation-duration:5.5s">
@@ -757,7 +766,7 @@ const park = {
     { dir: 'in', to: 'witchHut', rect: [646, 410, 108, 104], walkX: 700, blocked: () => (flag('woodsSolved') ? null : 'biscuit_mossy_gate') },
   ],
   hotspots: [
-    { id: 'swing', rect: [270, 430, 80, 140], surprise: swingSurprise },
+    { id: 'swing', rect: [226, 430, 88, 140], surprise: swingSurprise },
     { id: 'squirrel', rect: [858, 340, 64, 60], surprise: squirrelSurprise },
     { id: 'pond', rect: [360, 564, 280, 56], surprise: ducksFollow },
     coinSpot('parkCoins', [40, 540, 170, 80], 176, 590),
@@ -808,10 +817,21 @@ async function talkToOllie(game) {
     await game.say(['ollie_hi_01', 'ollie_hi_02']);
     setFlag('talkedOllie');
     if (hasItem('shinyButton')) await game.say('biscuit_ollie_trade');
-    return;
+    if (!hasItem('compass')) return;
   }
-  if (hasItem('compass')) { await game.say('ollie_compass'); return; }
+  if (flag('ollieFlies')) { await game.say('ollie_balloon_ready'); return; }
+  if (hasItem('compass')) { await giveCompass(game); return; }
   await game.say('ollie_wait');
+}
+/** Ollie gets his compass back, and the balloon can fly to the Sky Islands. */
+async function giveCompass(game) {
+  const o = game.actors.ollie;
+  removeItem('compass');
+  setFlag('ollieFlies');
+  sfx('tada');
+  if (o) { o.react('dance'); sparkles(stage.fx, o.x, o.y - 120, 12, 90); }
+  await game.say('ollie_compass');
+  await game.say('ollie_compass_fly');
 }
 async function kiteSurprise(game, root) {
   sfx('whoosh');
@@ -830,20 +850,22 @@ async function dandelionSurprise(game, root) {
 
 const hilltop = {
   area: 'hollow', ground: GROUND - 20, scale: SCALE,
-  entries: { square: [160, 1] },
+  entries: { square: [160, 1], balloonLanding: [480, 1] },
   art: hilltopArt,
   actors: [{ def: OLLIE, x: 760, y: 590, scale: 0.62, slot: '#slot-ollie', dir: -1 }],
   exits: [
     { dir: 'down', to: 'square', rect: [40, 600, 170, 80], walkX: 140 },
     { dir: 'right', to: 'meadowLane' },
+    { dir: 'up', to: 'balloonLanding', rect: [540, 100, 170, 460], walkX: 500, when: () => flag('ollieFlies'), go: (g) => balloonRide(g, 'balloonLanding', 'up') },
   ],
   hotspots: [
     { id: 'kite', rect: [826, 256, 70, 90], surprise: kiteSurprise },
     { id: 'dandelions', rect: [284, 500, 116, 80], surprise: dandelionSurprise },
     { id: 'town', rect: [20, 380, 330, 90], walkX: 260, say: 'biscuit_view' },
-    { id: 'ollie', rect: [540, 100, 280, 470], walkX: 520, do: talkToOllie },
+    { id: 'balloon', rect: [540, 100, 170, 460], walkX: 500, when: () => !flag('ollieFlies'), do: talkToOllie, accepts: { compass: giveCompass } },
+    { id: 'ollie', rect: [710, 390, 110, 210], walkX: 660, do: talkToOllie, accepts: { compass: giveCompass } },
   ],
-  next() { return flag('talkedOllie') ? null : 'ollie'; },
+  next() { return !flag('talkedOllie') || (hasItem('compass') && !flag('ollieFlies')) ? 'ollie' : null; },
 };
 
 export default { home, garden, square, market, park, hilltop };

@@ -57,7 +57,6 @@ export default {
   clem_all_gear: ['clementine', "That's the whole set! You're ready to dive."],
   biscuit_wear_gear: ['biscuit', 'I will keep my scuba gear in my wardrobe.'],
   biscuit_need_gear: ['biscuit', 'It is deep down there. I need a scuba mask, flippers and an air tank.'],
-  biscuit_dive_soon: ['biscuit', 'I have all my scuba gear! But the sea is too bumpy to dive today.'],
   biscuit_fishing: ['biscuit', "That's Captain Clementine's fishing spot."],
   biscuit_jump_fish: ['biscuit', 'Whoa! Did you see that fish jump?'],
 

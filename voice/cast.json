@@ -137,58 +137,72 @@
     },
     "gigi": {
       "voiceId": "0YIGe8luMEht3A55XX70",
-      "description": "Gentle, sweet young female giraffe, soft and a little dreamy, slightly shivery when cold. American accent.",
-      "generatedVoiceId": "0YIGe8luMEht3A55XX70"
+      "description": "Gentle, sweet young female giraffe, soft and a little dreamy, slightly shivery when cold. American accent."
     },
     "leo": {
       "voiceId": "ybAIae6mcrkp8m6RzqK2",
-      "description": "Warm, proud male lion, deep but friendly and a little vain, never scary. American accent.",
-      "generatedVoiceId": "ybAIae6mcrkp8m6RzqK2"
+      "description": "Warm, proud male lion, deep but friendly and a little vain, never scary. American accent."
     },
     "tobias": {
       "voiceId": "VpQcIAMNHMpsEXaA1OBq",
-      "description": "Very old, slow, kind male tortoise, soft and creaky, wise grandfather voice. American accent.",
-      "generatedVoiceId": "VpQcIAMNHMpsEXaA1OBq"
+      "description": "Very old, slow, kind male tortoise, soft and creaky, wise grandfather voice. American accent."
     },
     "wendell": {
       "voiceId": "qhHTsAaYyrixosAkRC9t",
-      "description": "Small, high, soft cartoon penguin voice, timid and hesitant, then bursting with happy excitement. Light American accent.",
-      "generatedVoiceId": "qhHTsAaYyrixosAkRC9t"
+      "description": "Tiny, timid little boy penguin chick, high and soft, nervous but brave by the end."
     },
     "sunny": {
       "voiceId": "G8CmvBZ04tlGGpnjdyiX",
-      "description": "Bubbly, showy female sea lion performer, bright and bouncy, loves an audience. American accent.",
-      "generatedVoiceId": "G8CmvBZ04tlGGpnjdyiX"
+      "description": "Bubbly, showy female sea lion performer, bright and bouncy, loves an audience. American accent."
     },
     "momo": {
       "voiceId": "nyw1dENaD5ckg7fH8ZzH",
-      "description": "Playful, giggly young male monkey, fast and rhythmic, full of energy. American accent.",
-      "generatedVoiceId": "nyw1dENaD5ckg7fH8ZzH"
+      "description": "Playful, giggly young male monkey, fast and rhythmic, full of energy. American accent."
     },
     "mags": {
       "voiceId": "eM01Fix3846NmH6hOOa6",
-      "description": "Chatty, sparkly female magpie, quick and a little dramatic, delighted by shiny things. British accent.",
-      "generatedVoiceId": "eM01Fix3846NmH6hOOa6"
+      "description": "Chatty, sparkly female magpie, quick and a little dramatic, delighted by shiny things. British accent."
     },
     "ellie": {
       "voiceId": "FUwUeXbAqGT5YRLqO5hy",
-      "description": "Warm, gentle young female elephant, slow and sweet, a little sad then joyful. American accent.",
-      "generatedVoiceId": "FUwUeXbAqGT5YRLqO5hy"
+      "description": "Warm, gentle young female elephant, slow and sweet, a little sad then joyful. American accent."
     },
     "fifi": {
       "voiceId": "ZnlmGMdNVzG0fZVMarpy",
-      "description": "Graceful, dainty female flamingo, light and musical, a touch of French flair.",
-      "generatedVoiceId": "ZnlmGMdNVzG0fZVMarpy"
+      "description": "Graceful, dainty female flamingo, light and musical, a touch of French flair."
     },
     "walter": {
       "voiceId": "hNJNVlgY6UFy5I4eDvq6",
-      "description": "Deep, slow, gentle old male walrus who runs an aquarium shop; warm and a little grand, says 'splendid'. American accent.",
-      "generatedVoiceId": "hNJNVlgY6UFy5I4eDvq6"
+      "description": "Deep, slow, gentle old male walrus who runs an aquarium shop; warm and a little grand, says 'splendid'. American accent."
     },
     "sandy": {
       "voiceId": "cgWfiMMkmLLD1SwXikVS",
-      "description": "Quick, bubbly, cheerful young female hermit crab; high and bright, a little breathless with excitement. American accent.",
-      "generatedVoiceId": "cgWfiMMkmLLD1SwXikVS"
+      "description": "Quick, bubbly, cheerful young female hermit crab; high and bright, a little breathless with excitement. American accent."
+    },
+    "thistle": {
+      "voiceId": "4BQmajpqIG9JOY9rcFZ9",
+      "description": "Queen of the garden fairies: warm, bright and cheerful young female voice with a gentle, slightly grand storybook tone; kind and welcoming. American accent.",
+      "generatedVoiceId": "4BQmajpqIG9JOY9rcFZ9"
+    },
+    "nimbus": {
+      "voiceId": "ruUAIw4zs40ujsVDld7w",
+      "description": "Adult female voice actor doing a cartoon cloud lamb: high, soft and fluffy, very sweet, a bit breathy and giggly; says 'Baa!'. American accent.",
+      "generatedVoiceId": "ruUAIw4zs40ujsVDld7w"
+    },
+    "sirBubbles": {
+      "voiceId": "NSJdJyVohUwbxOuw7XFh",
+      "description": "Pompous but sweet little pufferfish palace guard, puffed-up formal male voice, a bit self-important, comic and warm, never scary.",
+      "generatedVoiceId": "NSJdJyVohUwbxOuw7XFh"
+    },
+    "shelby": {
+      "voiceId": "no3774HCWYOetlFl8Fpq",
+      "description": "Glamorous hermit crab boutique owner, bubbly fashionable female voice, says darling a lot, cheerful and upbeat.",
+      "generatedVoiceId": "no3774HCWYOetlFl8Fpq"
+    },
+    "inky": {
+      "voiceId": "LlmXK1WE5PnOo3Z92L2O",
+      "description": "Playful purple octopus painter, bright giggly artistic female voice, quick and enthusiastic.",
+      "generatedVoiceId": "LlmXK1WE5PnOo3Z92L2O"
     }
   }
 }

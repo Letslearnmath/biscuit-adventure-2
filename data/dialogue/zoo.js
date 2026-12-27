@@ -85,7 +85,7 @@ export default {
   item_compass: ['biscuit', "Ollie's compass. It always points north."],
   item_conchshell: ['biscuit', 'A conch shell from Sunny. I can hear the sea!'],
   item_fueltank: ['biscuit', 'The rocket fuel tank, for the trip to the Moon!'],
-  ollie_compass: ['ollie', 'My compass! You found it! Keep it safe, and soon we will fly to the Sky Islands!'],
+  ollie_compass: ['ollie', 'My compass! You found it! Thank you, Biscuit!'],
   zibby_hint_zoo: ['biscuit', 'Zibby hears animals past the Park! The Zoo is open!'],
   zibby_hint_animals: ['biscuit', 'Zibby thinks the zoo animals still need our help.'],
   zibby_hint_mags: ['biscuit', 'Zibby wants to show Mags the Shiny Button!'],
