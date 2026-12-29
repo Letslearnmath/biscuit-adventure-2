@@ -2,6 +2,41 @@
 import { BISCUIT } from '../characters/biscuit.js';
 import { ZIBBY } from '../characters/zibby.js';
 import { O, stars, moon } from './parts.js';
+import { listProfiles, currentProfile, switchProfile } from '../engine/save.js';
+import { game } from '../engine/game.js';
+import { sfx } from '../engine/sfx.js';
+
+/** The four player badges (grown-ups add players in the settings menu). */
+export const PROFILE_ART = {
+  star: `<path d="M0-22l6.500 13.200 14.500 2.100-10.500 10.200 2.500 14.500L0 11.200-13 18l2.500-14.500L-21-6.700l14.500-2.100z" fill="#ffd54a" stroke="${O}" stroke-width="3.500" stroke-linejoin="round"/>`,
+  moon: `<path d="M6-20a21 21 0 1 0 12 36a17 17 0 1 1-12-36z" fill="#e9defc" stroke="${O}" stroke-width="3.500" stroke-linejoin="round"/>`,
+  heart: `<path d="M0 18C-24 2-20-18-8-18c4 0 7 3 8 6c1-3 4-6 8-6c12 0 16 20-8 36z" fill="#ff7aa8" stroke="${O}" stroke-width="3.500" stroke-linejoin="round"/>`,
+  sun: `<circle r="11" fill="#ffb347" stroke="${O}" stroke-width="3.500"/>${Array.from({ length: 8 }, (_, i) => { const a = (i * Math.PI) / 4; return `<path d="M${(Math.cos(a) * 15).toFixed(1)} ${(Math.sin(a) * 15).toFixed(1)}L${(Math.cos(a) * 22).toFixed(1)} ${(Math.sin(a) * 22).toFixed(1)}" stroke="${O}" stroke-width="4" stroke-linecap="round"/>`; }).join('')}`,
+};
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+/** With two or more players, a column of badges: tap yours to play as you. */
+function drawProfiles(root) {
+  const g = root.querySelector('#profiles');
+  const list = listProfiles();
+  if (!g || list.length < 2) return;
+  const cur = currentProfile(), y0 = 470 - (list.length - 1) * 54;
+  g.innerHTML = list.map((p, i) => {
+    const y = y0 + i * 108, on = p.n === cur;
+    return `<g class="hot" data-prof="${p.n}"><circle cx="944" cy="${y}" r="36" fill="${on ? '#fff3b0' : '#4a3a7a'}" stroke="${on ? '#ffd54a' : O}" stroke-width="${on ? 7 : 4}"/>
+      <g transform="translate(944,${y})">${PROFILE_ART[p.icon] || PROFILE_ART.star}</g>
+      <text x="944" y="${y + 56}" text-anchor="middle" font-size="19" fill="#fff3d6" stroke="${O}" stroke-width="4" paint-order="stroke">${esc(p.name.slice(0, 12))}</text>
+      <rect x="896" y="${y - 40}" width="96" height="104" fill="transparent" pointer-events="all"/></g>`;
+  }).join('');
+  g.querySelectorAll('[data-prof]').forEach((b) => b.addEventListener('click', (e) => {
+    const n = +b.dataset.prof;
+    if (n === cur) return;                       // your own badge: the tap plays as usual
+    e.stopPropagation();
+    sfx('pop');
+    switchProfile(n);
+    game.leaving = true;
+    location.reload();
+  }));
+}
 
 export const title = {
   ui: 'title',
@@ -19,5 +54,7 @@ export const title = {
       <path d="M674 452v96l80-48z" fill="#fffaf0" stroke="${O}" stroke-width="7" stroke-linejoin="round"/>
     </g>
     <text x="700" y="650" text-anchor="middle" font-size="54" fill="#fff3d6" stroke="${O}" stroke-width="8" stroke-linejoin="round" paint-order="stroke">Tap to Play!</text>
-    <text x="1010" y="754" text-anchor="end" font-size="15" fill="#fff3d6" opacity=".75">Grown-ups: hold the gear (top right) for 3 seconds for settings</text>`,
+    <text x="1010" y="754" text-anchor="end" font-size="15" fill="#fff3d6" opacity=".75">Grown-ups: hold the gear (top right) for 3 seconds for settings</text>
+    <g id="profiles"></g>`,
+  update: drawProfiles,
 };

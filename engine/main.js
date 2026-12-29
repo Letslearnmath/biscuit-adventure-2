@@ -3,7 +3,7 @@ import { game } from './game.js';
 import { initStage, stage } from './stage.js';
 import { loadState, saveState, finishedGame1 } from './save.js';
 import { onFlagChange, flag, setFlag } from './quests.js';
-import { say, registerLines } from './dialogue.js';
+import { say, registerLines, onSpeaker } from './dialogue.js';
 import { onTalk, unlockSpeech, isSpeaking } from './speech.js';
 import { startPreload } from './preload.js';
 import { sfx, unlockAudio } from './sfx.js';
@@ -38,7 +38,10 @@ import woodsScenes from '../scenes/woods.js';
 import fairyScenes from '../scenes/fairy.js';
 import skyScenes from '../scenes/sky.js';
 import mermaidScenes from '../scenes/mermaid.js';
+import moonScenes from '../scenes/moon.js';
 import mermaidLines from '../data/dialogue/mermaid.js';
+import moonLines from '../data/dialogue/moon.js';
+import extrasLines from '../data/dialogue/extras.js';
 import mailSort from '../puzzles/mailSort.js';
 import recipeCards from '../puzzles/recipeCards.js';
 import makeChange from '../puzzles/makeChange.js';
@@ -65,6 +68,10 @@ import sunkenLibrary from '../puzzles/sunkenLibrary.js';
 import pearlPatterns from '../puzzles/pearlPatterns.js';
 import cloudMap from '../puzzles/cloudMap.js';
 import shapeBuilder from '../puzzles/shapeBuilder.js';
+import craterCount from '../puzzles/craterCount.js';
+import alienWordDecoder from '../puzzles/alienWordDecoder.js';
+import starConnect from '../puzzles/starConnect.js';
+import moonClock from '../puzzles/moonClock.js';
 
 registerLines(commonLines);
 registerLines(puzzleLines);
@@ -78,12 +85,20 @@ registerLines(harderLines);
 registerLines(skyLines);
 registerLines(wardrobeLines);
 registerLines(mermaidLines);
-registerScenes({ title, intro, ...hollowScenes, ...meadowScenes, ...zooScenes, ...coastScenes, ...woodsScenes, ...fairyScenes, ...skyScenes, ...mermaidScenes });
+registerLines(moonLines);
+registerLines(extrasLines);
+// the Explorer Journal lists each friend on the page of the area where Biscuit met them
+onSpeaker((who) => {
+  if (who === 'biscuit' || !game.state || !game.currentArea) return;
+  const met = game.state.met || (game.state.met = {});
+  if (!met[who]) met[who] = game.currentArea;
+});
+registerScenes({ title, intro, ...hollowScenes, ...meadowScenes, ...zooScenes, ...coastScenes, ...woodsScenes, ...fairyScenes, ...skyScenes, ...mermaidScenes, ...moonScenes });
 registerPuzzles([mailSort, recipeCards, makeChange, beeCount, signalLight,
   lemonadeStand, popcornCart, ringToss, duckPond, carouselSentences, rollerCoasterHops,
   feedingTime, penguinParade, animalSoundMatch, tidePoolCount, wordFishing, potionBrewing, spellCasting,
   ladybugDoubles, bluebellFamilies, sandbagBalance, cloudMap, shapeBuilder,
-  seahorseRace, sunkenLibrary, pearlPatterns]);
+  seahorseRace, sunkenLibrary, pearlPatterns, craterCount, alienWordDecoder, starConnect, moonClock]);
 
 // ---- game context ----
 game.state = loadState();

@@ -16,6 +16,7 @@ import { S, el, anim, tween, wait, rand, sparkles } from '../engine/svg.js';
 import { sfx } from '../engine/sfx.js';
 import { stage } from '../engine/stage.js';
 import { game } from '../engine/game.js';
+import { gotoScene } from '../engine/scenes.js';
 import { flag, setFlag } from '../engine/quests.js';
 import { addItem, hasItem, removeItem } from '../engine/inventory.js';
 import { pay } from '../engine/wallet.js';
@@ -150,7 +151,7 @@ async function openGate(root, animate) {
 
 const reefGate = {
   ...BASE,
-  entries: { default: [225, 1], dock: [225, 1], throneRoom: [880, -1] },
+  entries: { default: [225, 1], dock: [225, 1], throneRoom: [830, -1] },
   art: gateArt,
   actors: [{ def: SIR_BUBBLES, x: 640, y: 560, scale: 0.72, slot: '#slot-bubbles', dir: -1 }],
   update(root) {
@@ -160,7 +161,17 @@ const reefGate = {
   },
   exits: [
     { dir: 'up', to: 'dock', rect: [180, 40, 90, 560], walkX: 225 },
-    { dir: 'right', to: 'throneRoom', blocked: () => (flag('gateOpen') ? null : 'bubbles_halt') },
+    // the coral gate itself is the way in: Biscuit swims up to it and through it
+    { dir: 'right', to: 'throneRoom', rect: [700, 280, 260, 360], walkX: 830, blocked: () => (flag('gateOpen') ? null : 'bubbles_halt'),
+      async go(game) {
+        const b = game.biscuit;
+        if (b) {
+          b.face(1);
+          sfx('whoosh');
+          await tween(450, (t) => { b.node.style.opacity = 1 - t; if (b.rolly) b.rolly.style.opacity = 1 - t; });
+        }
+        await gotoScene('throneRoom', 'reefGate', 'right');
+      } },
   ],
   hotspots: [
     { id: 'bubblesPuff', rect: [596, 430, 90, 60], surprise: puffUp },

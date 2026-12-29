@@ -5,10 +5,10 @@ adventure for tablets, for children ages 5–8 (K–2 phonics, reading and math)
 CSS and JavaScript modules, no build step, no dependencies, works offline once installed.
 It starts from a copy of game 1's engine.
 
-**Current build: Phase 2h: Maple Hollow, Meadow Hills (the country fair), the Zoo, the
-Lighthouse and Ocean with Biscuit's fish tank, the Whispering Woods and Witch Hut, the
-Fairy Garden with Biscuit's flower garden, the Sky Islands with the rocket launch pad, the
-Mermaid Palace, and Biscuit's wardrobe.**
+**Current build: Phase 2j (12/28 extras), the whole world: Maple Hollow, Meadow Hills (the country fair), the
+Zoo, the Lighthouse and Ocean with Biscuit's fish tank, the Whispering Woods and Witch Hut, the
+Fairy Garden with Biscuit's flower garden, the Sky Islands with the rocket, the Mermaid Palace,
+the Moon, and Biscuit's wardrobe.**
 Zibby's crash-landing opening, six Maple Hollow screens, three fair screens, five Zoo screens,
 five seaside screens, the looping Woods, Hazel's two Witch Hut screens and three tiny-size
 Fairy Garden screens:
@@ -65,6 +65,49 @@ What works now:
   sirBubbles, shelby and inky are in cast.json (pearla was already there). The snow globe adds
   the Mermaid Palace once Biscuit has been there.
 
+- **The Moon (Phase 2i, 12/27).** With all five parts on the rocket, tap the sky above it.
+  The first time, Professor Quill gives Biscuit the bubble helmet (worn by itself on the Moon,
+  over whatever else she has on) and Zibby pops out of Rolly to come along; Biscuit counts
+  down and the rocket flies off the top of the screen. On the Moon Biscuit hops in big, slow,
+  floaty arcs (Moon Boots give a smaller bouncy hop everywhere), and puzzles pay crystals
+  (3 / 4 / 5, +1 for a perfect visit). Three screens: Landing Crater (the rocket home, Papa
+  Zib and Crater Count: tens and ones to 20, to 100, then hundreds, digit values and expanded
+  form), Blip Village (the welcome party with Zibby's family and Mayor Glorp the first time;
+  the Alien Word Decoder name-tag board: made-up CVC names, then digraphs and blends, then
+  silent e, vowel teams and two-syllable names; Zorp's Cosmic Closet with 8 space outfits and
+  the Glow-o-Matic for Glow 20 / Twinkle 25 finishes on anything dyeable) and Crystal Caves
+  (Mama Zib, Star Connect: tap stars in counting order by ones, then 2s, 5s and 10s, then by
+  10s and 100s from any number, with stars that don't belong; Moon Clock: to the hour, half
+  hour, then 5 minutes, and "which clock shows this time?"). Click surprises: Vendo the
+  vending machine tells jokes, the Earth waves back (and the lighthouse blinks), a crater
+  echoes, the Blips stack into a tower, the cave crystals chime. Hidden crystals on all three
+  screens. The snow globe adds the Moon once Biscuit has been there. New speakers mamaZib,
+  papaZib, mayorGlorp, zorp and vendo are in cast.json. New word clips: the alien names, "oh"
+  and "o'clock" (word_oclock.mp3).
+
+- **The extras (Phase 2j, 12/28).**
+  - *Toy Chest* (tap the chest at home): a 24-slot chest. Drag things down into Rolly to take
+    them along, or up from Rolly into the chest to leave them home.
+  - *Explorer Journal* (the desk at home): a tab per area (a "?" until visited), each page with
+    friends met (grey shapes until met), things found, click surprises found out of the total,
+    and every puzzle's 0-3 mastery stars. Then outfit photos from the mirror and a page with all
+    three money totals. Tap Zibby in the corner for something to try next.
+  - *Featured star and sparkle*: each play session one puzzle per area wears a gold star and pays
+    double once. When a child has played 3+ more math rounds than reading (or the other way
+    round), the other kind of puzzle shows a sparkle worth +3.
+  - *Inky paints Rolly*: Rolly is the first thing on the Dye Shop shelf, same prices as clothes.
+  - *Shell fish*: once Biscuit has been under the sea, Walter's shop has a shell tab: Seahorse 15
+    (rests on the seaweed), Glow Jellyfish 20 (glows with the light off), Baby Octopus 25 (hides
+    in the treasure chest), Rainbow Fish 30 (shimmer trail), Tiny Narwhal 40 (swims loops).
+  - *Zibby's little rocket*: after the Moon party, Zibby flies her mended pod home to the
+    garden. Tap it to fly to the Landing Crater, and tap it there to fly home.
+  - *Players*: grown-ups' menu > Players adds up to 4 players, each with their own save. With 2+
+    players the title screen shows a badge for each; tap yours.
+  - *Progress report* and *Backup code* (grown-ups' menu): mastery stars per puzzle; a text code
+    of this player's save to copy or download, and paste back to restore (also moves a player
+    to another tablet).
+  - New app icons (Biscuit in her space helmet).
+
 - **Harder 1st and 2nd grade levels (12/21).** Level 2 is 1st grade and level 3 is 2nd grade,
   and the three steps inside each level now climb much further:
   - Math: Bee Count does tens and ones (full boxes of ten), skip counting and equal groups;
@@ -89,8 +132,8 @@ What works now:
   shapes, 3D shapes and halves / thirds / fourths). The Sky Workshop has Professor Quill, who
   sells the Rocket Engine (150 coins), and the launch pad: drag each rocket part from Rolly
   onto it and it snaps into place (Nose Cone, Fuel Tank, Rocket Fins, Engine; the Porthole
-  Window comes from the Mermaid Palace later). With all five on, the way up says the Moon is
-  coming soon. Hidden coins on the Balloon Landing and the Cloud Bridges. The snow globe adds
+  Window comes from the Mermaid Palace). With all five on, tap the sky above the rocket to fly
+  to the Moon. Hidden coins on the Balloon Landing and the Cloud Bridges. The snow globe adds
   the Sky Islands once Biscuit has been there.
 
 - **Walking screen to screen.** Tap an edge to walk off it; the next screen slides in from
@@ -330,6 +373,9 @@ is worked out from the exit that leads back.
 - Mermaid Palace: give Sir Bubbles the conch shell, play the three puzzles at each level, find
   the crown in the Sunken Ship, give it to Queen Pearla and take the Porthole Window to the
   launch pad. Buy something at the Boutique and dye it at Inky's.
+- Moon: launch from the Sky Workshop (grown-ups' menu: "Sky Workshop, rocket ready"), watch
+  the party in Blip Village, play the four Moon puzzles at each level, buy something at Zorp's
+  and give it a Glow, find the three crystal piles, and fly the rocket back home.
 - Wardrobe: buy something in the Zoo Gift Shop, then dress Biscuit at the mirror at home, save
   an outfit, and check that everything moves with her as she walks and in the puzzles.
 - Install to the home screen, turn on airplane mode, and play again.

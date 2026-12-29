@@ -21,6 +21,8 @@ import { saveState } from '../engine/save.js';
 import { ITEMS } from '../data/items.js';
 import { OLLIE } from '../characters/ollie.js';
 import { NIMBUS, QUILL } from '../characters/sky.js';
+import { ZIBBY } from '../characters/zibby.js';
+import { L, Nm } from '../engine/dialogue.js';
 import { openShop } from './shop.js';
 import { O, st, coinPile, balloonEnvelope, sign } from './parts.js';
 
@@ -257,6 +259,42 @@ const PART_ART = {
   rocketEngine: `<path d="M-36-110h72l12 50h-96z" fill="#5a6478" ${st} stroke-width="5"/><path d="M-36-92h72M-40-76h80" stroke="#9aa1ad" stroke-width="4"/>`,
   rocketFins: `<path d="M-46-160l-40 70 40 10zM46-160l40 70-40 10z" fill="#e2473b" ${st} stroke-width="5"/>`,
 };
+/** The rocket's flame, drawn under the engine (shown during take-off and landing). */
+export const FLAME = `<g class="flicker"><path d="M-30-62q30 120 60 0z" fill="#ff9d3a" stroke="${O}" stroke-width="4" stroke-linejoin="round"/><path d="M-16-62q16 70 32 0z" fill="#ffe27a"/></g>`;
+/** The finished rocket, bottom of the engine at y -60 (as on the launch pad). */
+export const rocketArt = () => `<g class="rocket-flame" style="display:none">${FLAME}</g>
+  <path d="M-46-300q46-90 92 0v240h-92z" fill="#fffaf0" ${st} stroke-width="5"/>${ROCKET_PARTS.map((p) => PART_ART[p]).join('')}`;
+
+/**
+ * Fly a rocket group (`node`, translated to x,y) up off the top of the screen, then go to `to`.
+ * The flame shows, the ground shakes, and Biscuit (and Rolly) ride inside.
+ */
+export async function rocketUp(game, node, x, y, to) {
+  const b = game.biscuit;
+  if (b) { b.node.style.display = 'none'; if (b.rolly) b.rolly.style.display = 'none'; }
+  const f = node.querySelector('#rocketFlame, .rocket-flame');
+  if (f) f.style.display = '';
+  sfx('rattle');
+  await tween(700, (t) => node.setAttribute('transform', `translate(${x + Math.sin(t * 60) * 3},${y})`), (t) => t);
+  sfx('whoosh');
+  await tween(1500, (t) => node.setAttribute('transform', `translate(${x},${y - 1100 * t * t})`), (t) => t);
+  await gotoScene(to, game.state.scene, 'up');
+}
+/** Bring a rocket group down from the sky onto (x,y); Biscuit hops out when it lands. */
+export async function rocketDown(game, node, x, y) {
+  const b = game.biscuit;
+  if (b) { b.node.style.display = 'none'; if (b.rolly) b.rolly.style.display = 'none'; }
+  const f = node.querySelector('#rocketFlame, .rocket-flame');
+  if (f) f.style.display = '';
+  sfx('whoosh');
+  await tween(1500, (t) => node.setAttribute('transform', `translate(${x},${y - 900 * (1 - t) * (1 - t)})`), (t) => 1 - (1 - t) * (1 - t));
+  if (f) f.style.display = 'none';
+  sfx('thud');
+  sparkles(stage.fx, x, y - 70, 10, 120);
+  await wait(250);
+  if (b) { b.node.style.display = ''; if (b.rolly) b.rolly.style.display = ''; b.react('bounce'); }
+}
+
 const workshopArt = () => `
   <rect width="1024" height="768" fill="url(#skyDay)"/>
   ${puff(520, 120, 0.55)}${puff(900, 170, 0.5)}
@@ -283,7 +321,8 @@ const workshopArt = () => `
     <path d="M${PAD.x - 130} ${PAD.y + 20}h260l-20-30h-220z" fill="#9aa1ad" ${st} stroke-width="5"/>
     <path d="M${PAD.x - 120} ${PAD.y - 10}v-360M${PAD.x + 120} ${PAD.y - 10}v-360" stroke="${O}" stroke-width="10"/><path d="M${PAD.x - 120} ${PAD.y - 10}v-360M${PAD.x + 120} ${PAD.y - 10}v-360" stroke="#e8b25a" stroke-width="5"/>
     <path d="M${PAD.x - 120} ${PAD.y - 30}${[0, 1, 2, 3, 4, 5].map((k) => `l${k % 2 ? -240 : 240} -56`).join('')}" fill="none" stroke="#e8b25a" stroke-width="4" stroke-linejoin="round" opacity=".7"/>
-    <g transform="translate(${PAD.x},${PAD.y + 50})">
+    <g id="rocket" transform="translate(${PAD.x},${PAD.y + 50})">
+      <g id="rocketFlame" style="display:none">${FLAME}</g>
       <!-- the empty slots: a dashed rocket outline -->
       <path d="M-46-300q46-90 92 0v240h-92z" fill="#fff" fill-opacity=".45" stroke="${O}" stroke-width="4" stroke-dasharray="12 10"/>
       ${ROCKET_PARTS.map((p) => `<g id="part-${p}" class="rpart">${PART_ART[p]}</g>`).join('')}
@@ -340,20 +379,43 @@ async function engineShop(game) {
   showParts(game.root);
 }
 async function launchUp(game) {
-  if (partsOn() < 5) { if (game.actors.quill) game.actors.quill.react('tilt'); await game.say('quill_not_ready'); return; }
-  await game.say('quill_moon_soon');
+  const q = game.actors.quill;
+  if (partsOn() < 5) { if (q) q.react('tilt'); await game.say('quill_not_ready'); return; }
+  const b = game.biscuit;
+  if (!flag('moonLaunched')) {
+    // the first trip: Quill's space helmet, and Zibby pops out of Rolly to come along
+    if (q) q.react('wave');
+    await game.say(['quill_launch_01', 'quill_launch_02']);
+    const w = game.state.wardrobe;
+    if (!w.owned.includes('bubbleHelmet')) w.owned.push('bubbleHelmet');
+    setFlag('moonLaunched');
+    saveState(game.state);
+    sfx('tada');
+    sparkles(stage.fx, b ? b.x : 512, GROUND - 160, 14, 110);
+    if (b) b.react('dance');
+    await game.say(['biscuit_helmet', 'quill_helmet_how']);
+    const z = game.makeActor(ZIBBY, game.root.querySelector('#slot-biscuit'), b ? b.x - 70 : 600, GROUND - 10, 0.55);
+    sfx('blip'); setTimeout(() => sfx('blip'), 160);
+    await tween(500, (t) => z.setPos((b ? b.x - 70 : 600) + 30 * t, GROUND - 10 - Math.sin(t * Math.PI) * 90, 0.55), (t) => t);
+    z.react('dance');
+    await game.say(['zibby_moon_come', 'biscuit_moon_go']);
+    z.node.style.display = 'none';
+  } else await game.say('quill_launch_again');
+  if (q) q.react('wave');
+  await game.say({ who: 'biscuit', segs: [L('biscuit_countdown'), Nm(5, '!'), Nm(4, '!'), Nm(3, '!'), Nm(2, '!'), Nm(1, '!'), L('biscuit_blastoff')] });
+  await rocketUp(game, game.root.querySelector('#rocket'), PAD.x, PAD.y + 50, 'landingCrater');
 }
 async function gearsSpin(game) { sfx('rattle'); quip(game, 'biscuit_gears', 0.6); }
 
 const skyWorkshop = {
   area: 'sky', ground: GROUND, scale: SCALE,
-  entries: { default: [150, 1], cloudBridges: [80, 1] },
+  entries: { default: [150, 1], cloudBridges: [80, 1], landingCrater: [PAD.x, 1] },
   art: workshopArt,
   actors: [{ def: QUILL, x: 618, y: GROUND, scale: 0.62, slot: '#slot-quill', dir: -1 }],
   update(root) { showParts(root); },
   exits: [
     { dir: 'left', to: 'cloudBridges' },
-    { dir: 'up', to: 'moon', rect: [PAD.x - 60, 120, 120, 120], walkX: PAD.x - 150, go: launchUp },
+    { dir: 'up', to: 'landingCrater', rect: [PAD.x - 60, 120, 120, 120], walkX: PAD.x, go: launchUp },
   ],
   hotspots: [
     { id: 'gears', rect: [70, 400, 120, 100], surprise: gearsSpin },
@@ -367,7 +429,8 @@ const skyWorkshop = {
     if (ROCKET_PARTS.some((p) => hasItem(p))) return 'pad';
     return null;
   },
-  async onEnter(game) {
+  async onEnter(game, from) {
+    if (from === 'landingCrater') { await rocketDown(game, game.root.querySelector('#rocket'), PAD.x, PAD.y + 50); await game.say('biscuit_back_sky'); return; }
     if (!flag('seenWorkshop')) { setFlag('seenWorkshop'); await wait(200); await game.say('biscuit_workshop_arrive'); }
   },
 };

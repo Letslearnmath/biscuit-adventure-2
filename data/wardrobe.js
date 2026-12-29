@@ -11,7 +11,11 @@
 // dark trim. A dye (Inky's Dye Shop) only changes the paint, so every dyeable item is just
 // drawn with p instead of fixed colours. Undyed items use their `base` colour.
 //   shop: 'shelby' (shells, Mermaid Palace), 'hattie' (coins, Zoo Gift Shop), 'clem' (the scuba
-//   set from Dockside Sea Supply), or null (starting hat, game-1 bonus).
+//   set from Dockside Sea Supply), 'zorp' (crystals, Zorp's Cosmic Closet on the Moon), or null
+//   (starting hat, game-1 bonus, the bubble helmet from Professor Quill on launch day).
+// Special motion classes (css/style.css): w-flutter, w-sway, w-flap, w-wobble (antennae),
+// zib-antenna; .twinkle and .flow make star glasses sparkle and the planet's ring spin. Moon Boots
+// change Biscuit's walk (engine/scenes.js) and the Jetpack makes her hover (engine/wardrobe.js).
 const O = '#5a3a22';
 const st = (w = 4) => `stroke="${O}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
 const star5 = (cx, cy, R, r) => {
@@ -225,6 +229,101 @@ export const WEAR = {
     art: { feet: (p) => pair((x) => `<path d="M${x - 17}-6q0-14 14-16h8q14 2 14 16z" fill="${p.f}" ${st(3.5)}/>
         <rect x="${x - 19}" y="-7" width="38" height="8" rx="4" fill="#fffaf0" ${st(3)}/><path d="M${x - 5}-18l6 4M${x - 2}-14l6 4" stroke="#fffaf0" stroke-width="2.500" stroke-linecap="round"/>`) },
   },
+
+  // ---------------- Zorp's Cosmic Closet (crystals) and the launch-day helmet ----------------
+  antennaHeadband: {
+    name: 'Antenna Headband', slot: 'head', shop: 'zorp', price: 15, dye: true, base: '#9b6bd1', box: [0, -180, 110],
+    art: { head: (p) => `
+      <path d="M-50-142q-2-44 50-46q52 2 50 46" fill="none" stroke="${O}" stroke-width="13" stroke-linecap="round"/>
+      <path d="M-50-142q-2-44 50-46q52 2 50 46" fill="none" stroke="${p.f}" stroke-width="7" stroke-linecap="round"/>
+      ${[-1, 1].map((k) => `<g class="w-wobble" style="transform-origin:${k * 18}px -184px;animation-delay:-${k > 0 ? 0.4 : 0}s">
+        <path d="M${k * 18}-184q${k * 4}-22 ${k * 16}-34" fill="none" stroke="${O}" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="${k * 36}" cy="-222" r="9" fill="${p.m}" ${st(3)}/><circle cx="${k * 33}" cy="-225" r="3" fill="#fff" opacity=".7"/></g>`).join('')}` },
+  },
+  planetHat: {
+    name: 'Ringed Planet Hat', slot: 'head', shop: 'zorp', price: 30, dye: true, base: '#f28c28', box: [0, -184, 130],
+    art: { head: (p) => `
+      <path d="M-58-176a58 14 0 0 1 116 0" fill="none" stroke="${O}" stroke-width="12"/><path d="M-58-176a58 14 0 0 1 116 0" fill="none" stroke="#ffe27a" stroke-width="6"/>
+      <circle cx="0" cy="-182" r="36" fill="${p.f}" ${st()}/>
+      <path d="M-30-196q30 10 60 0M-34-176q34 10 68 0" fill="none" stroke="${p.d}" stroke-width="4" opacity=".45"/>
+      <ellipse cx="-12" cy="-198" rx="10" ry="6" fill="#fff" opacity=".35"/>
+      <path d="M-58-176a58 14 0 0 0 116 0" fill="none" stroke="${O}" stroke-width="12"/><path d="M-58-176a58 14 0 0 0 116 0" fill="none" stroke="#ffe27a" stroke-width="6"/>
+      <path d="M-58-176a58 14 0 0 0 116 0" fill="none" stroke="#fffaf0" stroke-width="3" stroke-dasharray="6 18" class="flow" style="animation-duration:1.4s"/>
+      <path d="M-40-146q40 12 80 0" fill="none" stroke="${p.d}" stroke-width="6"/>` },
+  },
+  bubbleHelmet: {
+    name: 'Bubble Space Helmet', slot: 'head', shop: null, dye: false, box: [0, -120, 190],
+    art: { head: () => `
+      <circle cx="0" cy="-116" r="86" fill="#dff3ff" fill-opacity=".18" stroke="${O}" stroke-width="6"/>
+      <circle cx="0" cy="-116" r="86" fill="none" stroke="#bfe6ff" stroke-width="2.500"/>
+      <path d="M-58-166q20-30 54-34" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".8"/>
+      <circle cx="58" cy="-82" r="6" fill="#fff" opacity=".7"/>
+      <path d="M-54-60q54 22 108 0l3 13q-57 25-114 0z" fill="#cfd4dc" ${st()}/><path d="M-44-50q44 15 88 0" fill="none" stroke="#9aa1ad" stroke-width="3"/>` },
+    upright: true,
+  },
+  starGlasses: {
+    name: 'Star Glasses', slot: 'face', shop: 'zorp', price: 15, dye: true, base: '#ffd54a', box: [0, -118, 108],
+    art: { face: (p) => `
+      <path d="M-8-118h16" stroke="${O}" stroke-width="8"/><path d="M-8-118h16" stroke="${p.f}" stroke-width="4"/>
+      ${[-23, 23].map((x) => `<path d="${star5(x, -118, 25, 13)}" fill="#bfe6ff" fill-opacity=".45" stroke="${O}" stroke-width="10"/>
+        <path d="${star5(x, -118, 25, 13)}" fill="none" stroke="${p.f}" stroke-width="5"/>
+        <path d="M${x + 4}-128l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff" class="twinkle" style="animation-duration:1.${x > 0 ? 3 : 7}s"/>`).join('')}
+      <path d="M-46-120h-8M46-120h8" stroke="${p.d}" stroke-width="5" stroke-linecap="round"/>` },
+  },
+  spaceSuit: {
+    name: 'Silver Space Suit', slot: 'body', shop: 'zorp', price: 40, dye: true, base: '#e3e7ee', box: [0, -44, 92],
+    art: {
+      body: (p) => `
+        <path d="${SHIRT}" fill="${p.f}" ${st()}/>
+        <path d="M-34-26q34 10 68 0" fill="none" stroke="${p.d}" stroke-width="7"/>
+        <rect x="-16" y="-58" width="32" height="22" rx="5" fill="#3a3f6b" ${st(3)}/>
+        <circle cx="-8" cy="-47" r="4" fill="#e2473b"/><circle cx="2" cy="-47" r="4" fill="#ffd54a"/><circle cx="10" cy="-51" r="2.500" fill="#62b865"/><circle cx="10" cy="-43" r="2.500" fill="#4a90d9"/>
+        <path d="M-22-66q-2 24 2 40M22-66q2 24-2 40" fill="none" stroke="${p.m}" stroke-width="3" opacity=".7"/>`,
+      neck: (p) => `<path d="M-30-72q30 14 60 0" fill="none" stroke="${O}" stroke-width="12" stroke-linecap="round"/><path d="M-30-72q30 14 60 0" fill="none" stroke="${p.m}" stroke-width="6" stroke-linecap="round"/>`,
+    },
+  },
+  zibbyCostume: {
+    name: 'Zibby Costume', slot: 'body', shop: 'zorp', price: 50, dye: false, box: [0, -110, 200],
+    art: {
+      body: () => `
+        <path d="M-36-16q-9-60 36-64q45 4 36 64q-36 12-72 0z" fill="#c9b3f5" ${st()}/>
+        <ellipse cx="0" cy="-38" rx="20" ry="24" fill="#e3d8fb"/>
+        <ellipse cx="-14" cy="-60" rx="8" ry="5" fill="#fff" opacity=".45"/>`,
+      head: () => `<g class="zib-antenna" style="transform-origin:0px -150px">
+        <path d="M-44-142q-4-46 44-48q48 2 44 48" fill="none" stroke="${O}" stroke-width="11" stroke-linecap="round"/><path d="M-44-142q-4-46 44-48q48 2 44 48" fill="none" stroke="#a48ae6" stroke-width="5" stroke-linecap="round"/>
+        <path d="M0-190q-6-22 8-36" fill="none" stroke="${O}" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="9" cy="-232" r="10" fill="#ffe27a" ${st(3.5)}/></g>`,
+    },
+  },
+  cometCape: {
+    name: 'Comet Cape', slot: 'back', shop: 'zorp', price: 35, dye: true, base: '#3a3f86', box: [0, -40, 140],
+    art: {
+      back: (p) => `<g class="w-sway" style="transform-origin:0px -72px"><path d="M-30-74q-34 40-52 72q52 14 104 0q-18-32-52-72z" fill="${p.f}" ${st()}/>
+        ${[[-40, -16, 6], [-12, -30, 5], [22, -18, 6], [8, -52, 4], [-22, -50, 3.500], [44, -10, 4]].map(([x, y, r], i) => `<path d="${star5(x, y, r, r * 0.45)}" fill="#ffe27a" class="twinkle" style="animation-duration:${1 + (i % 3) * 0.4}s"/>`).join('')}
+        ${[[-62, 6], [-30, 14], [10, 16], [50, 8]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${3 + (i % 2)}" fill="#fff3a0" class="twinkle" style="animation-duration:${0.8 + i * 0.3}s"/>`).join('')}</g>`,
+      neck: (p) => `<path d="M-30-70q30 10 60 0" fill="none" stroke="${p.m}" stroke-width="6"/><path d="${star5(0, -64, 9, 4)}" fill="#ffe27a" ${st(2.5)}/>`,
+    },
+  },
+  jetpack: {
+    name: 'Jetpack', slot: 'back', shop: 'zorp', price: 45, dye: true, base: '#e2473b', box: [0, -60, 150],
+    art: {
+      back: (p) => `${[-1, 1].map((k) => `
+        <g class="puff" style="transform-origin:${k * 30}px 2px;animation-duration:1.6s;animation-delay:-${k > 0 ? 0.8 : 0}s"><circle cx="${k * 30}" cy="6" r="9" fill="#fff" opacity=".8"/></g>
+        <path d="M${k * 30 - 8}-24l8 22 8-22z" fill="#ffb347" ${st(3)}/>
+        <rect x="${k * 30 - 17}" y="-108" width="34" height="86" rx="16" fill="${p.f}" ${st()}/>
+        <path d="M${k * 30 - 17}-84h34" stroke="${p.d}" stroke-width="5"/>
+        <rect x="${k * 30 - 9}" y="-30" width="18" height="10" rx="3" fill="#9aa1ad" ${st(3)}/>`).join('')}
+        <rect x="-14" y="-96" width="28" height="56" rx="6" fill="#cfd4dc" ${st(3.5)}/>`,
+      body: () => `${[-1, 1].map((s) => `<path d="M${s * 22}-70q${s * 6} 26 ${s * 2} 46" fill="none" stroke="${O}" stroke-width="9" stroke-linecap="round"/><path d="M${s * 22}-70q${s * 6} 26 ${s * 2} 46" fill="none" stroke="#3a3f4b" stroke-width="4" stroke-linecap="round"/>`).join('')}`,
+    },
+  },
+  moonBoots: {
+    name: 'Moon Boots', slot: 'feet', shop: 'zorp', price: 25, dye: true, base: '#cfd4dc', box: [0, -14, 90],
+    art: { feet: (p) => pair((x) => `<path d="M${x - 15}-30h30v18q4 2 4 8v6h-38v-6q0-6 4-8z" fill="${p.f}" ${st(3.5)}/>
+        <path d="M${x - 15}-20h30" stroke="${p.m}" stroke-width="4"/>
+        <rect x="${x - 21}" y="-4" width="42" height="10" rx="5" fill="#7fc8ff" ${st(3)}/>
+        <path d="M${x - 12}-34h24" stroke="${O}" stroke-width="7" stroke-linecap="round"/><path d="M${x - 12}-34h24" stroke="#ffe27a" stroke-width="3" stroke-linecap="round"/>`) },
+  },
 };
 
 /** Inky's ink pots: solid colours (8 shells), then patterns (15) and rainbow (25). */
@@ -233,4 +332,6 @@ export const INKS = {
   purple: '#9b6bd1', pink: '#f49ac1', brown: '#8a5a34', black: '#3a3240', white: '#fffaf0',
 };
 export const DYE_PRICE = { solid: 8, stripes: 15, dots: 15, rainbow: 25 };
+/** Zorp's finishes (crystals): a soft Glow or a Twinkle sparkle on top of any dyeable item's colour. */
+export const FINISH_PRICE = { glow: 20, twinkle: 25 };
 export const RAINBOW = ['#e2473b', '#f28c28', '#ffd54a', '#62b865', '#4a90d9', '#9b6bd1'];

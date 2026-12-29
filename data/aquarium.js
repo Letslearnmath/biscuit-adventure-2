@@ -1,6 +1,6 @@
 // Biscuit's aquarium: everything Walter sells at Coral Cove Aquarium (the design doc's
 // catalog). The tank holds 12 fish and 6 decorations; fish can be bought more than once,
-// each decoration once. Special fish (shells, from the Mermaid Palace) come later.
+// each decoration once. Special fish (cur: 'shells') pay with Mermaid Palace shells.
 // fish art: centred on (0,0), facing right, about 70 wide.  decor art: bottom centre at (0,0).
 // line: Walter says the name and price in the shop.  traits drive watch mode (scenes/aquarium.js).
 const O = '#5a3a22';
@@ -55,6 +55,23 @@ export const AQUA = {
     art: `<path d="M-30 0l-14-12v24z" fill="#e8c95a" ${s3}/><circle r="26" fill="#f2dc7a" ${s3}/>
       ${Array.from({ length: 10 }, (_, i) => { const a = (i / 10) * Math.PI * 2; return `<path d="M${(Math.cos(a) * 25).toFixed(1)} ${(Math.sin(a) * 25).toFixed(1)}l${(Math.cos(a) * 8).toFixed(1)} ${(Math.sin(a) * 8).toFixed(1)}" stroke="${O}" stroke-width="2.500" stroke-linecap="round"/>`; }).join('')}
       <path d="M-14 6q14 14 32 0" fill="#fffaf0" opacity=".7"/>${eye(10, -6)}<circle cx="22" cy="6" r="3" fill="none" stroke="${O}" stroke-width="2"/>` },
+  // ---- special fish: shells, from the Mermaid Palace (cur: 'shells') ----
+  seahorse: { name: 'Seahorse', kind: 'fish', cur: 'shells', price: 15, line: 'walter_seahorse', traits: ['curls'], size: 0.9,
+    art: `<path d="M-2 26q-14 4-12 16q2 10 12 6q6-4 2-9" fill="none" stroke="${O}" stroke-width="9" stroke-linecap="round"/><path d="M-2 26q-14 4-12 16q2 10 12 6q6-4 2-9" fill="none" stroke="#ffb347" stroke-width="5" stroke-linecap="round"/>
+      <path d="M-4 28q-10-14-6-30q2-14 12-22q-10-6-4-14q8-6 18 2q6 6 18 6q2 8-6 10q-8 0-10 4q6 14 0 28q-6 14-22 16z" fill="#ffb347" ${s3}/>
+      <path d="M-12 6l-10-4M-12 16l-10 2M-10-6l-10-8" stroke="#f08a2c" stroke-width="4" stroke-linecap="round"/><path d="M2 0q6 8 2 18" fill="none" stroke="#f08a2c" stroke-width="3"/>${eye(12, -24)}` },
+  glowJelly: { name: 'Glow Jellyfish', kind: 'fish', cur: 'shells', price: 20, line: 'walter_glowjelly', traits: ['glows', 'drifts'],
+    art: `<path d="M-16 4q-4 14 2 26M-6 6q2 16-4 30M6 6q-4 16 2 30M16 4q4 14-2 26" fill="none" stroke="#c9a7ff" stroke-width="4" stroke-linecap="round"/>
+      <path d="M-28 6q0-34 28-34q28 0 28 34q-14 6-28 0q-14 6-28 0z" fill="#e2c9ff" fill-opacity=".9" ${s3}/><path d="M-16-12q6-8 14-8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>${eye(-8, -4)}${eye(8, -4)}` },
+  babyOcto: { name: 'Baby Octopus', kind: 'fish', cur: 'shells', price: 25, line: 'walter_babyocto', traits: ['octo'], size: 0.85,
+    art: `${[-20, -10, 0, 10, 20].map((x, i) => `<path d="M${x} 8q${i % 2 ? 6 : -6} 14 ${i % 2 ? -2 : 2} 26" fill="none" stroke="${O}" stroke-width="10" stroke-linecap="round"/><path d="M${x} 8q${i % 2 ? 6 : -6} 14 ${i % 2 ? -2 : 2} 26" fill="none" stroke="#ff8fb0" stroke-width="6" stroke-linecap="round"/>`).join('')}
+      <ellipse cx="0" cy="-6" rx="26" ry="24" fill="#ff8fb0" ${s3}/><circle cx="-14" cy="4" r="4" fill="#ff6f96" opacity=".6"/><circle cx="14" cy="4" r="4" fill="#ff6f96" opacity=".6"/>${eye(-9, -8)}${eye(9, -8)}<path d="M-4 4q4 3 8 0" fill="none" stroke="${O}" stroke-width="2" stroke-linecap="round"/>` },
+  rainbowFish: { name: 'Rainbow Fish', kind: 'fish', cur: 'shells', price: 30, line: 'walter_rainbowfish', traits: ['shimmer'],
+    art: fishBody('#8fd6ff', '#c9a7ff', '<path d="M-20-12q4 12 0 24" fill="none" stroke="#ff8fb0" stroke-width="6"/><path d="M-8-16q4 16 0 32" fill="none" stroke="#ffd54a" stroke-width="6"/><path d="M4-16q4 16 0 32" fill="none" stroke="#8fe39a" stroke-width="6"/><circle cx="-14" cy="-4" r="2.5" fill="#fff"/><circle cx="2" cy="6" r="2.5" fill="#fff"/>') },
+  narwhal: { name: 'Tiny Narwhal', kind: 'fish', cur: 'shells', price: 40, line: 'walter_narwhal', traits: ['loops'],
+    art: `<path d="M-34 0l-14-12q4 12 0 24z" fill="#8fa7d8" ${s3}/><ellipse cx="0" cy="2" rx="34" ry="20" fill="#a9c0ec" ${s3}/><path d="M-26 10q26 14 54 0" fill="#e8f0ff" opacity=".8"/>
+      <path d="M28-6l30-14l-26 22z" fill="#fff6d0" ${s3}/><path d="M36-8l6 4M44-12l5 5" stroke="${O}" stroke-width="1.500"/><path d="M-6 16l-6 12q10-2 12-10" fill="#8fa7d8" ${s3}/>
+      ${eye(14, -4)}<path d="M24 8q-4 3-8 1" fill="none" stroke="${O}" stroke-width="2" stroke-linecap="round"/>` },
 };
 
 export const AQUA_IDS = Object.keys(AQUA);

@@ -159,10 +159,14 @@ async function coralCove(game) {
   const first = !flag('seenCoralCove');
   setFlag('seenCoralCove');
   const t = tankState(game.state);
+  const shelf = (ids) => ids.map((id) => ({ id, art: `<g transform="translate(50,56) scale(${AQUA[id].kind === 'fish' ? 1.05 : 0.62}) translate(0,${AQUA[id].kind === 'fish' ? 0 : 60})">${AQUA[id].art}</g>`, price: AQUA[id].price, line: AQUA[id].line }));
+  const tabs = [{ cur: 'coins', items: shelf(AQUA_IDS.filter((id) => !AQUA[id].cur)) }];
+  // special fish cost shells, so they appear once Biscuit has been under the sea
+  if (flag('gateOpen') || (game.state.wallet.shells || 0) > 0) tabs.push({ cur: 'shells', items: shelf(AQUA_IDS.filter((id) => AQUA[id].cur === 'shells')), hello: flag('seenShellFish') ? null : 'walter_shell_fish', need: 'walter_need_shells' });
   await openShop({
     title: 'CORAL COVE', color: '#ffd0b8', keeper: WALTER,
-    hello: first ? 'walter_shop' : 'walter_shop_short',
-    items: AQUA_IDS.map((id) => ({ id, art: `<g transform="translate(50,56) scale(${AQUA[id].kind === 'fish' ? 1.05 : 0.62}) translate(0,${AQUA[id].kind === 'fish' ? 0 : 60})">${AQUA[id].art}</g>`, price: AQUA[id].price, line: AQUA[id].line })),
+    hello: first ? 'walter_shop' : tabs.length > 1 && !flag('seenShellFish') ? 'walter_shell_tab' : 'walter_shop_short',
+    tabs,
     status(id) {
       if (AQUA[id].kind === 'decor') {
         if (t.decor.includes(id)) return 'walter_have_it';
@@ -172,6 +176,7 @@ async function coralCove(game) {
       return t.fish.length >= TANK_SIZE.fish ? 'walter_tank_full' : null;
     },
     async buy(id) {
+      if (AQUA[id].cur) setFlag('seenShellFish');
       (AQUA[id].kind === 'fish' ? t.fish : t.decor).push(id);
       setFlag('boughtFish');
       saveState(game.state);

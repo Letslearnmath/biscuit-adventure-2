@@ -27,8 +27,11 @@ const coin = (x, y, s = 1, cur = 'coins') => `<g transform="translate(${x},${y})
  * }
  */
 export async function openShop(opts) {
-  const { items, lines } = opts;
-  const cur = game.currency || 'coins';
+  const { lines } = opts;
+  // tabs: [{ cur, items }] gives the shop more than one shelf, one per kind of money
+  // (Walter's coin fish and shell fish). Without tabs: one shelf in the area's money.
+  const tabs = opts.tabs || [{ cur: game.currency || 'coins', items: opts.items }];
+  let tab = tabs[0], items = tab.items, cur = tab.cur;
   const v = S(`<rect width="1024" height="768" fill="rgba(29,21,48,.55)"/>
     <rect x="70" y="96" width="884" height="610" rx="36" fill="#fff3d6" stroke="${O}" stroke-width="7"/>
     ${sign(512, 128, 300, opts.title, opts.color || '#ffd54a', 28)}`, {}, stage.fx);
@@ -44,31 +47,58 @@ export async function openShop(opts) {
     game.talkers[opts.keeper.id] = keeper;
   }
   // ---- the shelves ----
+  const grid = el('g', {}, v);
+  let sel = -1, busy = false, nodes = [], marks = [], cx, cy, cell;
+  const ring = el('rect', { width: 0, height: 0, rx: 24, fill: '#fffaf0', stroke: '#ffd54a', 'stroke-width': 8, 'pointer-events': 'none' }, v);
+  const layout = () => {
+  grid.textContent = '';
+  v.insertBefore(ring, grid);
   const n = items.length;
   const cols = n <= 3 ? n : n <= 8 ? 4 : 4, rows = Math.ceil(n / cols);
-  const cell = n <= 3 ? 190 : 122;
+  cell = n <= 3 ? 190 : 122;
   const gx0 = opts.keeper ? 330 : 140, gw = 920 - gx0;
   const gy0 = n <= 3 ? 250 : 180;
-  const cx = (i) => gx0 + (gw - cols * cell - (cols - 1) * 16) / 2 + (i % cols) * (cell + 16) + cell / 2;
-  const cy = (i) => gy0 + Math.floor(i / cols) * (cell + 16) + cell / 2 - 10;
+  cx = (i) => gx0 + (gw - cols * cell - (cols - 1) * 16) / 2 + (i % cols) * (cell + 16) + cell / 2;
+  cy = (i) => gy0 + Math.floor(i / cols) * (cell + 16) + cell / 2 - 10;
   const shelfY = (r) => gy0 + r * (cell + 16) + cell - 6;
-  for (let r = 0; r < rows; r++) S(`<rect x="${gx0 + 10}" y="${shelfY(r)}" width="${gw - 20}" height="14" rx="6" fill="#c98f5a" stroke="${O}" stroke-width="3"/>`, {}, v);
-  let sel = -1, busy = false;
-  const ring = el('rect', { width: cell, height: cell, rx: 24, fill: '#fffaf0', stroke: '#ffd54a', 'stroke-width': 8, 'pointer-events': 'none' }, v);
+  for (let r = 0; r < rows; r++) S(`<rect x="${gx0 + 10}" y="${shelfY(r)}" width="${gw - 20}" height="14" rx="6" fill="#c98f5a" stroke="${O}" stroke-width="3"/>`, {}, grid);
+  sel = -1;
+  ring.setAttribute('width', cell); ring.setAttribute('height', cell);
   ring.style.display = 'none';
-  const marks = [];
-  const nodes = items.map((it, i) => {
+  marks = [];
+  nodes = items.map((it, i) => {
     const x = cx(i), y = cy(i), s = (cell - 50) / 100;
     const g = S(`<g transform="translate(${x - 50 * s},${y - 60 * s}) scale(${s})">${it.art}</g>
       <g transform="translate(${x},${y + cell / 2 - 26})"><rect x="-44" y="-17" width="88" height="34" rx="12" fill="#ffd54a" stroke="${O}" stroke-width="3"/>${coin(-22, 0, 0.7, cur)}
         <text x="16" y="10" text-anchor="middle" font-size="26" fill="#3a2412">${it.price}</text></g>
-      <rect x="${x - cell / 2}" y="${y - cell / 2}" width="${cell}" height="${cell}" fill="transparent" pointer-events="all"/>`, { class: 'hot' }, v);
-    marks.push(S(`<g transform="translate(${x + cell / 2 - 22},${y - cell / 2 + 22})"><circle r="18" fill="#62b865" stroke="${O}" stroke-width="3"/><path d="M-8 0l5 6 10-12" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>`, { 'pointer-events': 'none' }, v));
+      <rect x="${x - cell / 2}" y="${y - cell / 2}" width="${cell}" height="${cell}" fill="transparent" pointer-events="all"/>`, { class: 'hot' }, grid);
+    marks.push(S(`<g transform="translate(${x + cell / 2 - 22},${y - cell / 2 + 22})"><circle r="18" fill="#62b865" stroke="${O}" stroke-width="3"/><path d="M-8 0l5 6 10-12" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>`, { 'pointer-events': 'none' }, grid));
     g.addEventListener('pointerdown', (e) => { e.preventDefault(); select(i); });
     return g;
   });
-  const refreshMarks = () => items.forEach((it, i) => { marks[i].style.display = opts.status(it.id) === lines.have ? '' : 'none'; });
   refreshMarks();
+  };
+  const refreshMarks = () => items.forEach((it, i) => { marks[i].style.display = opts.status(it.id) === lines.have ? '' : 'none'; });
+  layout();
+  // ---- tabs: a money picture per shelf, top right ----
+  if (tabs.length > 1) {
+    const tabBtns = tabs.map((tb, k) => {
+      const x = 740 + k * 92;
+      const b = S(`<rect x="${x - 40}" y="104" width="80" height="58" rx="18" stroke="${O}" stroke-width="4"/>${coin(x, 133, 1.15, tb.cur)}
+        <rect x="${x - 44}" y="98" width="88" height="70" fill="transparent" pointer-events="all"/>`, { class: 'hot' }, v);
+      b.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        if (busy || items === tb.items) return;
+        sfx('pop'); stopSpeech();
+        tab = tb; items = tb.items; cur = tb.cur;
+        paint(); layout(); showBar();
+        if (tb.hello) game.say(tb.hello);
+      });
+      return b;
+    });
+    const paint = () => tabBtns.forEach((b, k) => b.firstElementChild.setAttribute('fill', tabs[k].items === items ? '#ffd54a' : '#e8d8b8'));
+    paint();
+  }
   // ---- the bottom bar: Buy button or "need more" coins ----
   const bar = el('g', {}, v);
   const showBar = () => {
@@ -99,7 +129,7 @@ export async function openShop(opts) {
     const it = items[i], why = opts.status(it.id);
     if (why) { await game.say(why); return; }
     await game.say(it.line);
-    if ((game.state.wallet[cur] || 0) < it.price && sel === i) await game.say(lines.need);
+    if ((game.state.wallet[cur] || 0) < it.price && sel === i) await game.say(tab.need || lines.need);
   }
   async function buy() {
     if (busy || sel < 0) return;

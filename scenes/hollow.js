@@ -12,10 +12,13 @@ import { S, el, anim, tween, wait, pick, rand, sparkles } from '../engine/svg.js
 import { sfx } from '../engine/sfx.js';
 import { stage } from '../engine/stage.js';
 import { flag, setFlag } from '../engine/quests.js';
-import { addItem, hasItem, removeItem } from '../engine/inventory.js';
+import { addItem, hasItem, removeItem, openToyChest } from '../engine/inventory.js';
+import { openJournal } from './journal.js';
 import { pay } from '../engine/wallet.js';
+import { saveState } from '../engine/save.js';
 import { showCard } from '../engine/ui.js';
-import { balloonRide } from './sky.js';
+import { balloonRide, rocketUp, rocketDown } from './sky.js';
+import { POD_FIXED } from './moon.js';
 import { PIP } from '../characters/pip.js';
 import { ROSIE } from '../characters/rosie.js';
 import { BEA } from '../characters/bea.js';
@@ -128,7 +131,7 @@ const homeArt = () => `
 
   <g id="slot-biscuit"></g>`;
 
-function zibbyHint() {
+export function zibbyHint() {
   if (!flag('postcard1Read') && flag('seen_garden')) return 'zibby_hint_mailbox';
   if (!flag('mailSortDone')) return 'zibby_hint_mail';
   if (!flag('recipeDone')) return 'zibby_hint_food';
@@ -152,6 +155,8 @@ function zibbyHint() {
   if (!flag('seen_rootTunnel')) return 'zibby_hint_fairydoor';
   if (flag('magsTraded') && !flag('visited_sky')) return 'zibby_hint_sky';
   if (['noseCone', 'fuelTank', 'rocketFins', 'rocketEngine', 'porthole'].some((p) => hasItem(p))) return 'zibby_hint_rocket';
+  // the Moon
+  if (['noseCone', 'fuelTank', 'rocketFins', 'rocketEngine', 'porthole'].every((p) => flag(`rocket_${p}`)) && !flag('visited_moon')) return 'zibby_hint_launch';
   // the Mermaid Palace
   if (hasItem('pearlCrown')) return 'zibby_hint_crown_back';
   const gear = ['scubaMask', 'flippers', 'airTank'].every((g) => game.state.wardrobe.owned.includes(g));
@@ -159,7 +164,7 @@ function zibbyHint() {
   if (flag('askedConch') && !flag('gateOpen')) return 'zibby_hint_conch';
   if (flag('metPearla') && !flag('crownBack')) return 'zibby_hint_crown';
   if (!hasItem('noseCone') && !game.state.chest.includes('noseCone')) return 'zibby_hint_flowers';
-  return 'zibby_hint_play';
+  return flag('visited_moon') && Math.random() < 0.5 ? 'zibby_hint_moon' : 'zibby_hint_play';
 }
 async function tapZibby(game) {
   const z = game.actors.zibby;
@@ -198,8 +203,14 @@ const home = {
     { id: 'rug', rect: [680, 580, 70, 50], surprise: rugSurprise },
     coinSpot('homeCoins', [756, 570, 80, 60], 800, 600),
     { id: 'mirror', rect: [58, 214, 162, 340], walkX: 230, do: () => openMirror() },
-    { id: 'journal', rect: [256, 390, 120, 50], walkX: 320, say: 'biscuit_journal' },
-    { id: 'chest', rect: [430, 460, 180, 100], walkX: 520, do: (game) => game.say(game.state.chest.length ? 'biscuit_chest_full' : 'biscuit_chest_empty') },
+    { id: 'journal', rect: [256, 390, 120, 50], walkX: 320, async do() { await openJournal(); } },
+    { id: 'chest', rect: [430, 460, 180, 100], walkX: 520,
+      async do(game) {
+        sfx('click');
+        const open = openToyChest();
+        if (!flag('chestHi')) { setFlag('chestHi'); game.say('biscuit_chest_hi'); }
+        await open;
+      } },
     { id: 'tank', rect: [654, 324, 192, 140], walkX: 750, do: (game) => (tankState(game.state).fish.length || tankState(game.state).decor.length ? watchTank() : game.say('biscuit_tank')) },
     { id: 'zibby', rect: [460, 240, 120, 100], walkX: 560, do: tapZibby },
   ],
@@ -238,7 +249,9 @@ const gardenArt = () => `
 
   <!-- the crashed pod, and the dent it made -->
   <ellipse cx="650" cy="548" rx="64" ry="9" fill="#6aa457"/>
-  <g transform="translate(650,548) scale(.56) rotate(-8)">${POD_ART}</g>
+  <g id="podCrashed"><g transform="translate(650,548) scale(.56) rotate(-8)">${POD_ART}</g></g>
+  <!-- ... until Papa Zib mends it after the Moon party: then it flies Biscuit to the Moon -->
+  <g id="podFixed" transform="translate(650,548)" style="display:none">${POD_FIXED}</g>
 
   <!-- 12 flower plots -->
   <rect x="438" y="586" width="296" height="64" rx="12" fill="#a8713f" ${st}/>
@@ -309,9 +322,11 @@ async function moeSurprise(game, root) {
 const garden = {
   area: 'hollow', ground: GROUND + 4, scale: SCALE,
   art: gardenArt,
-  get entries() { return { default: [143, 1], rootTunnel: [800, -1] }; },
+  get entries() { return { default: [143, 1], rootTunnel: [800, -1], landingCrater: [580, 1] }; },
   update(root) {
     root.querySelector('#mailflag').style.display = flag('postcard1Read') ? 'none' : '';
+    root.querySelector('#podCrashed').style.display = flag('podFixed') ? 'none' : '';
+    root.querySelector('#podFixed').style.display = flag('podFixed') ? '' : 'none';
     gardenLife(root, PLOTS);
   },
   exits: [
@@ -323,7 +338,12 @@ const garden = {
     { id: 'moe', rect: [282, 580, 76, 46], surprise: moeSurprise },
     { id: 'moe2', rect: [752, 580, 76, 46], surprise: moeSurprise },
     { id: 'mailbox', rect: [322, 480, 110, 130], walkX: 300, do: tapMailbox },
-    { id: 'pod', rect: [596, 470, 110, 76], walkX: 600, say: 'biscuit_pod' },
+    { id: 'pod', rect: [596, 470, 110, 76], walkX: 580,
+      async do(game) {
+        if (!flag('podFixed')) { await game.say('biscuit_pod'); return; }
+        await game.say('biscuit_pod_ride');
+        await rocketUp(game, game.root.querySelector('#podFixed'), 650, 548, 'landingCrater');
+      } },
     { id: 'plots', rect: [436, 560, 300, 94], walkX: 520, async do(game) { await watchGarden(); refreshScene(); } },
     { id: 'knothole', rect: [848, 570, 56, 56], walkX: 800,
       async do(game) { if (hasItem('shrinkingPotion') || game.state.chest.includes('shrinkingPotion')) await shrinkIn(game); else await game.say('biscuit_knothole'); },
@@ -331,6 +351,26 @@ const garden = {
   ],
   next() { return flag('postcard1Read') ? null : 'mailbox'; },
   async onEnter(game, from) {
+    if (from === 'landingCrater') {
+      await rocketDown(game, game.root.querySelector('#podFixed'), 650, 548);
+      return;
+    }
+    // after the Moon party, Papa Zib mends Zibby's pod and Zibby flies it home to the garden
+    if (flag('moonParty') && !flag('podFixed')) {
+      setFlag('podFixed');
+      saveState(game.state);
+      const pod = game.root.querySelector('#podFixed');
+      game.root.querySelector('#podCrashed').style.display = 'none';
+      pod.style.display = '';
+      await rocketDown(game, pod, 650, 548);
+      const z = game.makeActor(ZIBBY, game.root.querySelector('#slot-biscuit'), 700, GROUND - 30, 0.5);
+      sfx('blip'); setTimeout(() => sfx('blip'), 160);
+      z.react('dance');
+      await game.say('zibby_pod_fixed');
+      sfx('whoosh');
+      await tween(900, (t) => z.setPos(700 - 600 * t, GROUND - 30 - Math.sin(t * Math.PI) * 120, 0.5));
+      z.destroy();
+    }
     if (from === 'rootTunnel') {
       sparkles(stage.fx, game.biscuit.x, game.biscuit.y - 60, 10, 60);
       game.biscuit.react('bounce');

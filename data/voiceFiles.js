@@ -15,7 +15,9 @@ import harder from './dialogue/harder.js';
 import sky from './dialogue/sky.js';
 import wardrobe from './dialogue/wardrobe.js';
 import mermaid from './dialogue/mermaid.js';
-import { WORDS, RHYMES, PHONEMES, SPOKEN_WORDS, CONTRACTIONS } from './words.js';
+import moon from './dialogue/moon.js';
+import extras from './dialogue/extras.js';
+import { WORDS, RHYMES, PHONEMES, SPOKEN_WORDS, CONTRACTIONS, ALIEN_NAMES } from './words.js';
 import { FOODS } from './foods.js';
 
 export function voiceFiles() {
@@ -23,8 +25,8 @@ export function voiceFiles() {
   const add = (file, who, kind, text, notes = '', area = 'shared') => rows.push({ file, who, kind, text, notes, area });
 
   // 1. Whole lines and carrier phrases
-  const areas = { common, puzzles, hollow, meadowHills, zoo, coast, woods, fairy, harder, sky, wardrobe, mermaid };
-  const sceneArea = { puzzles: 'shared', meadowHills: 'meadow', harder: 'shared', wardrobe: 'shared' };   // the area name the screens use (scenes/*.js)
+  const areas = { common, puzzles, hollow, meadowHills, zoo, coast, woods, fairy, harder, sky, wardrobe, mermaid, moon, extras };
+  const sceneArea = { puzzles: 'shared', meadowHills: 'meadow', harder: 'shared', wardrobe: 'shared', extras: 'shared' };   // the area name the screens use (scenes/*.js)
   for (const [area, lines] of Object.entries(areas)) {
     for (const [id, [who, text, note]] of Object.entries(lines)) {
       const fragment = !/[.!?]$/.test(text) || /^[a-z]/.test(text);
@@ -47,6 +49,9 @@ export function voiceFiles() {
 
   // Contractions: the file name leaves out the apostrophe (word_dont.mp3 says "don't")
   CONTRACTIONS.forEach(([, , c]) => add(`word_${c.replace("'", '')}.mp3`, 'biscuit', 'word', c, 'Duck Pond, 2nd grade'));
+  add('word_oclock.mp3', 'biscuit', 'word', "o'clock", "Moon Clock: said after an hour, as in seven o'clock");
+  // Alien Word Decoder: made-up names, read exactly as spelled (sound them out)
+  ALIEN_NAMES.filter((w) => !words.has(w)).sort().forEach((w) => add(`word_${w}.mp3`, 'biscuit', 'word', w, `made-up alien name, sounded out as spelled: ${w.split('').join('-')}`));
 
   // 3. Numbers: 0-120, then every ten up to 1000 (the harder number lines)
   for (let n = 0; n <= 120; n++) add(`num_${n}.mp3`, 'biscuit', 'number', String(n));

@@ -17,9 +17,13 @@ export const phId = (p) => (/^[AEIOU]$/.test(p) ? `ph_long_${p.toLowerCase()}` :
 export const Ph = (p) => ({ id: phId(p), text: PHONEMES[p] || p, show: p.toLowerCase(), synth: SYNTH_PHONEMES.has(p) ? p : undefined });
 
 /** say('line_id') · say(['id1','id2']) · say({who, segs}). Resolves false if interrupted. */
+/** Called with each speaker's id as their whole line plays (the Journal's "friends met"). */
+let speakerHook = null;
+export const onSpeaker = (fn) => { speakerHook = fn; };
 export async function say(what, opts) {
   if (typeof what === 'string') {
     const line = LINES[what];
+    if (line && speakerHook) speakerHook(line[0]);
     return speak(line ? line[0] : 'biscuit', [L(what)], opts);
   }
   if (Array.isArray(what)) {

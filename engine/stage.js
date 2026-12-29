@@ -13,8 +13,10 @@ export const stage = {
   },
 };
 
+let fitW = 0, shrinkT = null;
 function fit() {
   const w = Math.min(window.innerWidth, (window.innerHeight * W) / H);
+  fitW = w;
   stage.root.style.width = `${w}px`;
   stage.root.style.height = `${(w * H) / W}px`;
   stage.root.style.fontSize = `${(w / W) * 16}px`; // HTML overlays scale with the stage via em
@@ -22,7 +24,14 @@ function fit() {
 
 export function initStage() {
   fit();
-  window.addEventListener('resize', fit);
+  // A short-lived shrink (Chrome's bars sliding in for a moment in full screen, or the switch
+  // into full screen itself) is ignored unless it lasts, so the stage doesn't flash smaller.
+  window.addEventListener('resize', () => {
+    clearTimeout(shrinkT);
+    const w = Math.min(window.innerWidth, (window.innerHeight * W) / H);
+    if (w >= fitW) fit(); else shrinkT = setTimeout(fit, 700);
+  });
+  document.addEventListener('fullscreenchange', () => setTimeout(fit, 120));
   window.addEventListener('orientationchange', () => setTimeout(fit, 250));
   // Tablet hardening: no zoom, no menus, no selection, no rubber-banding.
   const stop = (e) => e.preventDefault();

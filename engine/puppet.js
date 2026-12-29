@@ -57,7 +57,11 @@ export function createPuppet(def, parent) {
       const my = ++walkId, x0 = x, dist = Math.abs(tx - x0);
       if (dist < 6) return Promise.resolve();
       p.face(tx - x0);
-      const ms = (dist / speed) * 1000, hops = Math.max(1, Math.round(dist / 70));
+      // a gait (Moon gravity, Moon Boots) changes the hop length, height and speed
+      const g = (p.gait && p.gait()) || {};
+      if (g.speed) speed = Math.min(speed, g.speed);
+      const hopH = g.height || 16;
+      const ms = (dist / speed) * 1000, hops = Math.max(1, Math.round(dist / (g.hop || 70)));
       let lastHop = -1;
       return new Promise((res) => {
         const t0 = performance.now();
@@ -67,7 +71,7 @@ export function createPuppet(def, parent) {
           x = x0 + (tx - x0) * t;
           const ph = t * hops, hop = Math.floor(ph);
           if (hop !== lastHop && t < 1) { lastHop = hop; sfx('step'); }
-          place(-Math.abs(Math.sin(ph * Math.PI)) * 16 * s);
+          place(-Math.abs(Math.sin(ph * Math.PI)) * hopH * s);
           if (p.follow) p.follow(x, dir);
           if (t < 1) requestAnimationFrame(tick); else { place(); res(); }
         };

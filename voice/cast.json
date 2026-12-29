@@ -203,6 +203,35 @@
       "voiceId": "LlmXK1WE5PnOo3Z92L2O",
       "description": "Playful purple octopus painter, bright giggly artistic female voice, quick and enthusiastic.",
       "generatedVoiceId": "LlmXK1WE5PnOo3Z92L2O"
+    },
+    "mamaZib": {
+      "voiceId": "spc7uRCYs6wGRKLFsFEB",
+      "description": "Adult female voice actor doing a cartoon moon alien mom: warm, soft and bubbly, gentle and loving, a little sing-song. American accent.",
+      "sample": "Oh, Zibby! You are home! Come and see me in the Crystal Caves, dear. The short hand tells the hour.",
+      "generatedVoiceId": "spc7uRCYs6wGRKLFsFEB"
+    },
+    "papaZib": {
+      "voiceId": "TpFPKcK27Vuq2ZJG3mze",
+      "description": "Adult male voice actor doing a cartoon moon alien dad: cheerful, warm and a bit goofy, enthusiastic about counting rocks. American accent.",
+      "sample": "Thank you, thank you! Ten rocks make a stick. Ten sticks make a plate! Will you help me count?",
+      "generatedVoiceId": "TpFPKcK27Vuq2ZJG3mze"
+    },
+    "mayorGlorp": {
+      "voiceId": "kZ0fYWVNH8YNgxeH4zeh",
+      "description": "Adult male voice actor doing a cartoon alien mayor: deep, round and pompous but very friendly, speaks like he is making a grand speech. American accent.",
+      "sample": "Ahem! Welcome, welcome, Biscuit of Earth! You are a friend of the Moon forever!",
+      "generatedVoiceId": "kZ0fYWVNH8YNgxeH4zeh"
+    },
+    "zorp": {
+      "voiceId": "eq0ea1GKy7XkYt1FJYka",
+      "description": "Adult voice actor doing a cartoon one-eyed alien tailor: quick, bright and excited, a little nasal, loves fashion. American accent.",
+      "sample": "Greetings, Earthling! I am Zorp. Welcome to my Cosmic Closet! Out of this world!",
+      "generatedVoiceId": "eq0ea1GKy7XkYt1FJYka"
+    },
+    "vendo": {
+      "voiceId": "weA4Q36twV5kwSaTEL0Q",
+      "description": "Adult voice actor doing a cheerful cartoon robot vending machine: bright, bouncy, slightly mechanical, tells corny jokes with perfect timing. American accent.",
+      "sample": "Beep boop! Why did the cow go to space? To see the moooon!"
     }
   }
 }

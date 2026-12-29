@@ -11,6 +11,10 @@
 // pay. Every pot has its colour word written on it, and Biscuit reads it out (word_<colour>).
 // Stripes and polka dots use two colours: tap the pattern pot, then two colour pots.
 // "Wash it out" puts the item back to its own colour for free.
+//
+// Zorp's Cosmic Closet (the Moon, crystals): space clothes in the shared shop window, and the
+// Glow-o-Matic, where any dyeable thing gets a soft Glow or a Twinkle sparkle on top of its colour
+// (stored in state.wardrobe.finish; "plain" takes it off for free).
 import { S, el, O, anim, sparkles, flash, wait } from '../engine/svg.js';
 import { sfx } from '../engine/sfx.js';
 import { stage } from '../engine/stage.js';
@@ -22,11 +26,17 @@ import { saveState } from '../engine/save.js';
 import { flag, setFlag } from '../engine/quests.js';
 import { Wd, L } from '../engine/dialogue.js';
 import { BISCUIT } from '../characters/biscuit.js';
-import { WEAR, SLOTS, INKS, DYE_PRICE, RAINBOW } from '../data/wardrobe.js';
-import { wardrobe, applyOutfit, itemIcon, wear, takeOff, dressBiscuit, ownsWear } from '../engine/wardrobe.js';
+import { rollyArt } from '../characters/biscuit.js';
+import { repaintRolly } from '../engine/inventory.js';
+import { WEAR, SLOTS, INKS, DYE_PRICE, RAINBOW, FINISH_PRICE } from '../data/wardrobe.js';
+import { wardrobe, applyOutfit, itemIcon, wear, takeOff, dressBiscuit, ownsWear, rollyPaint } from '../engine/wardrobe.js';
 import { openShop } from './shop.js';
 import { sign } from './parts.js';
 import { READ_FONT } from '../puzzles/kit.js';
+
+/** Talk inside a shop or the mirror. These open from a tap that already holds game.busy, where
+ *  game.run would silently drop the line, so speak straight away in that case. */
+const chat = (fn) => (game.busy ? Promise.resolve().then(fn).catch((e) => console.error(e)) : game.run(fn));
 
 const st = (w = 4) => `stroke="${O}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
 const panel = (title, color) => S(`<rect width="1024" height="768" fill="rgba(29,21,48,.55)"/>
@@ -139,7 +149,7 @@ export async function openMirror() {
         <rect x="${x - 50}" y="${y - 50}" width="100" height="100" fill="transparent" pointer-events="all"/>`, { class: 'hot' }, grid);
       tap(g, () => choose(id));
     });
-    if (speak) { sfx('pop'); game.run(() => game.say(items.length ? `wd_${s}` : 'wd_none_yet')); }
+    if (speak) { sfx('pop'); chat(() => game.say(items.length ? `wd_${s}` : 'wd_none_yet')); }
   }
   async function choose(id) {
     sfx('pop');
@@ -166,7 +176,7 @@ export async function openMirror() {
   pickSlot('head');
   drawFrames();
   const left = closeButton(v);
-  if (!flag('mirrorHi')) { setFlag('mirrorHi'); game.run(() => game.say('wd_hi')); }
+  if (!flag('mirrorHi')) { setFlag('mirrorHi'); chat(() => game.say('wd_hi')); }
   await left;
   me.destroy();
   restore();
@@ -234,14 +244,20 @@ export async function dyeShop(keeper) {
   let inky = null;
   if (keeper) { inky = createPuppet(keeper, v).setPos(150, 700, 0.5); game.talkers[keeper.id] = inky; }
   let item = null, pot = null, cols = [], preview = null;
-  const dyeable = () => w.owned.filter((id) => WEAR[id] && WEAR[id].dye);
+  // Inky also paints Rolly (the first thing on the shelf), at the same prices
+  const dyeable = () => ['rolly', ...w.owned.filter((id) => WEAR[id] && WEAR[id].dye)];
+  const rollyPrev = el('g', { transform: 'translate(282,652) scale(1.15)', 'pointer-events': 'none' }, v);
   const show = () => {
     const worn = { ...w.worn };
-    if (item) worn[WEAR[item].slot] = item;
+    const isRolly = item === 'rolly';
+    if (item && !isRolly) worn[WEAR[item].slot] = item;
     const dyes = { ...w.dyes };
-    if (item && preview !== undefined) { if (preview) dyes[item] = preview; else delete dyes[item]; }
+    if (item && !isRolly && preview !== undefined) { if (preview) dyes[item] = preview; else delete dyes[item]; }
     applyOutfit(me.node, worn, dyes);
+    rollyPrev.style.display = isRolly ? '' : 'none';
+    if (isRolly) rollyPrev.innerHTML = rollyArt(rollyPaint(preview !== undefined ? preview : game.state.rolly));
   };
+  const icon = (id) => (id === 'rolly' ? `<g transform="translate(44,76) scale(.86)">${rollyArt(rollyPaint(game.state.rolly))}</g>` : itemIcon(id, w.dyes[id]));
   // the things that can be dyed
   const shelf = el('g', {}, v);
   function drawShelf() {
@@ -249,7 +265,7 @@ export async function dyeShop(keeper) {
     dyeable().forEach((id, i) => {
       const x = 384 + (i % 7) * 84, y = 210 + Math.floor(i / 7) * 84, on = id === item;
       const g = S(`<rect x="${x - 38}" y="${y - 38}" width="76" height="76" rx="14" fill="${on ? '#fffaf0' : '#fff8e8'}" stroke="${on ? '#ffd54a' : O}" stroke-width="${on ? 7 : 3}"/>
-        <g transform="translate(${x - 35},${y - 35}) scale(.7)">${itemIcon(id, w.dyes[id])}</g>
+        <g transform="translate(${x - 35},${y - 35}) scale(.7)">${icon(id)}</g>
         <rect x="${x - 38}" y="${y - 38}" width="76" height="76" fill="transparent" pointer-events="all"/>`, { class: 'hot' }, shelf);
       tap(g, () => pickItem(id));
     });
@@ -288,10 +304,10 @@ export async function dyeShop(keeper) {
     drawShelf(); drawPots(); drawBar(); show();
     me.react('bounce');
     stopSpeech();
-    game.run(() => game.say([`wear_${id}`, 'inky_pick_color']));
+    chat(() => game.say([`wear_${id}`, 'inky_pick_color']));
   }
   function pickPot(k) {
-    if (!item) { sfx('boing'); stopSpeech(); game.run(() => game.say('inky_pick_item')); return; }
+    if (!item) { sfx('boing'); stopSpeech(); chat(() => game.say('inky_pick_item')); return; }
     sfx('pop');
     stopSpeech();
     const lines = [];
@@ -316,9 +332,9 @@ export async function dyeShop(keeper) {
     }
     drawPots(); drawBar(); show();
     me.react('bounce');
-    game.run(async () => {
+    chat(async () => {
       // colour words are read by Biscuit; Inky's own sentences are whole lines in her voice
-      for (const seg of lines) await game.say(seg.id.startsWith('word_') ? { segs: [seg], who: 'biscuit' } : seg.id);
+      for (const seg of lines) if (!(await game.say(seg.id.startsWith('word_') ? { segs: [seg], who: 'biscuit' } : seg.id))) return;
       if (ready() && (game.state.wallet.shells || 0) < price()) await game.say('inky_need_more');
     });
   }
@@ -329,7 +345,8 @@ export async function dyeShop(keeper) {
     stopSpeech();
     const cost = price();
     if (cost === 0 || spend(cost, 'shells')) {
-      if (preview) w.dyes[item] = preview; else delete w.dyes[item];
+      if (item === 'rolly') { game.state.rolly = preview || null; repaintRolly(); }
+      else if (preview) w.dyes[item] = preview; else delete w.dyes[item];
       saveState(game.state);
       sfx('ding');
       sparkles(stage.fx, 200, 420, 14, 110);
@@ -345,7 +362,7 @@ export async function dyeShop(keeper) {
   drawShelf(); drawPots(); show();
   const left = closeButton(v);
   if (inky) inky.react('wave');
-  game.run(() => game.say(flag('seenInky') ? 'inky_how' : ['inky_hi', 'inky_how']));
+  chat(() => game.say(flag('seenInky') ? 'inky_how' : ['inky_hi', 'inky_how']));
   setFlag('seenInky');
   await left;
   me.destroy();
@@ -356,3 +373,131 @@ export async function dyeShop(keeper) {
 
 /** For tests. */
 export const _dyePots = POTS;
+
+// =====================================================================
+//  Zorp's Cosmic Closet (crystals)
+// =====================================================================
+export async function cosmicCloset(keeper) {
+  const items = Object.keys(WEAR).filter((id) => WEAR[id].shop === 'zorp');
+  await openShop({
+    title: 'COSMIC CLOSET', color: '#4fd0c4', keeper,
+    hello: flag('seenCloset') ? 'zorp_shop_how' : ['zorp_shop_hi', 'zorp_shop_how'],
+    items: items.map((id) => wearShopItem(id, 'zorp')),
+    status: (id) => (ownsWear(id) ? 'zorp_have_it' : null),
+    buy: (id) => boughtWear(id),
+    lines: { sold: 'zorp_sold', need: 'zorp_need_more', have: 'zorp_have_it' },
+  });
+  setFlag('seenCloset');
+}
+
+const FINISHES = ['glow', 'twinkle', 'plain'];
+const finishArt = (k, x, y, sel) => {
+  const inner = k === 'glow'
+    ? `<circle cx="${x}" cy="${y - 8}" r="22" fill="#fff6a8" opacity=".55"/><circle cx="${x}" cy="${y - 8}" r="13" fill="#ffe27a" ${st(3)}/>`
+    : k === 'twinkle'
+      ? [[0, -10, 12], [-16, 4, 7], [16, 2, 8]].map(([dx, dy, r]) => `<path d="M${x + dx} ${y + dy - r}l${r * 0.3} ${r * 0.7} ${r * 0.7} ${r * 0.3}-${r * 0.7} ${r * 0.3}-${r * 0.3} ${r * 0.7}-${r * 0.3}-${r * 0.7}-${r * 0.7}-${r * 0.3} ${r * 0.7}-${r * 0.3}z" fill="#fff3a0" ${st(2)}/>`).join('')
+      : `<circle cx="${x}" cy="${y - 8}" r="15" fill="#e8eef5" ${st(3)}/>`;
+  return `<rect x="${x - 60}" y="${y - 52}" width="120" height="116" rx="18" fill="${sel ? '#fffaf0' : '#eef7ff'}" stroke="${sel ? '#ffd54a' : O}" stroke-width="${sel ? 7 : 3}"/>
+    ${inner}<text x="${x}" y="${y + 46}" text-anchor="middle" font-size="24" fill="#3a2412" style="font-family:${READ_FONT}">${k}</text>`;
+};
+/** Zorp's Glow-o-Matic: a Glow or a Twinkle on any dyeable thing Biscuit owns. */
+export async function glowShop(keeper) {
+  const w = wardrobe();
+  const v = panel('GLOW-O-MATIC', '#4fd0c4');
+  const saved = { ...game.talkers };
+  if (keeper && keeper.voice) setVoice(keeper.id, keeper.voice);
+  S(`<ellipse cx="200" cy="560" rx="100" ry="22" fill="#7f8ab8" ${st(4)}/><ellipse cx="200" cy="552" rx="100" ry="22" fill="#a9b3e0" ${st(4)}/>`, { 'pointer-events': 'none' }, v);
+  const me = createPuppet(BISCUIT, v).setPos(200, 552, 1.3);
+  game.talkers.biscuit = me;
+  let zorp = null;
+  if (keeper) { zorp = createPuppet(keeper, v).setPos(150, 700, 0.5); game.talkers[keeper.id] = zorp; }
+  let item = null, pick = null;
+  const dyeable = () => w.owned.filter((id) => WEAR[id] && WEAR[id].dye);
+  const show = () => {
+    const worn = { ...w.worn };
+    if (item) worn[WEAR[item].slot] = item;
+    const fin = { ...w.finish };
+    if (item && pick) { if (pick === 'plain') delete fin[item]; else fin[item] = pick; }
+    applyOutfit(me.node, worn, w.dyes, false, fin);
+  };
+  const shelf = el('g', {}, v);
+  function drawShelf() {
+    shelf.textContent = '';
+    dyeable().forEach((id, i) => {
+      const x = 384 + (i % 7) * 84, y = 210 + Math.floor(i / 7) * 84, on = id === item;
+      const g = S(`<rect x="${x - 38}" y="${y - 38}" width="76" height="76" rx="14" fill="${on ? '#fffaf0' : '#fff8e8'}" stroke="${on ? '#ffd54a' : O}" stroke-width="${on ? 7 : 3}"/>
+        <g transform="translate(${x - 35},${y - 35}) scale(.7)">${itemIcon(id, w.dyes[id], w.finish[id])}</g>
+        <rect x="${x - 38}" y="${y - 38}" width="76" height="76" fill="transparent" pointer-events="all"/>`, { class: 'hot' }, shelf);
+      tap(g, () => pickItem(id));
+    });
+    if (!dyeable().length) S(`<text x="640" y="260" text-anchor="middle" font-size="26" fill="#3a2412">Buy something first!</text>`, {}, shelf);
+  }
+  const pots = el('g', {}, v);
+  function drawPots() {
+    pots.textContent = '';
+    FINISHES.forEach((k, i) => {
+      const x = 470 + i * 150, y = 480;
+      const g = S(finishArt(k, x, y, k === pick) + `<rect x="${x - 60}" y="${y - 52}" width="120" height="116" fill="transparent" pointer-events="all"/>`, { class: 'hot' }, pots);
+      tap(g, () => pickFinish(k));
+    });
+  }
+  const bar = el('g', {}, v);
+  const price = () => (!pick || pick === 'plain' ? 0 : FINISH_PRICE[pick]);
+  function drawBar() {
+    bar.textContent = '';
+    if (!item || !pick) return;
+    const cost = price(), have = game.state.wallet.crystals || 0;
+    if (have >= cost) {
+      const g = S(`<g class="pulse" style="transform-origin:770px 656px"><rect x="680" y="622" width="180" height="68" rx="34" fill="#62b865" stroke="${O}" stroke-width="5"/>
+        ${cost ? `${money(730, 656, 1, 'crystals')}<text x="800" y="670" text-anchor="middle" font-size="38" fill="#fffaf0" stroke="${O}" stroke-width="1.500">${cost}</text>` : `<path d="M744 656l18 18 34-36" fill="none" stroke="#fffaf0" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`}</g>
+        <rect x="672" y="612" width="196" height="88" fill="transparent" pointer-events="all"/>`, { class: 'hot' }, bar);
+      tap(g, buy);
+    } else {
+      const n = Math.min(cost - have, 12);
+      S(Array.from({ length: n }, (_, k) => money(560 + k * 28, 656, 0.75, 'crystals')).join(''), { 'pointer-events': 'none' }, bar);
+    }
+  }
+  function pickItem(id) {
+    sfx('pop'); item = id; pick = null;
+    drawShelf(); drawPots(); drawBar(); show(); me.react('bounce');
+    stopSpeech();
+    chat(() => game.say([`wear_${id}`, 'zorp_pick_finish']));
+  }
+  function pickFinish(k) {
+    stopSpeech();
+    if (!item) { sfx('boing'); chat(() => game.say('zorp_pick_item')); return; }
+    sfx('pop'); pick = k;
+    drawPots(); drawBar(); show(); me.react('bounce');
+    chat(async () => {
+      await game.say(`zorp_${k}`);
+      if ((game.state.wallet.crystals || 0) < price()) await game.say('zorp_need_more');
+    });
+  }
+  let busy = false;
+  async function buy() {
+    if (busy || !item || !pick) return;
+    busy = true; stopSpeech();
+    const cost = price();
+    if (cost === 0 || spend(cost, 'crystals')) {
+      if (pick === 'plain') delete w.finish[item]; else w.finish[item] = pick;
+      saveState(game.state);
+      sfx('ding'); sparkles(stage.fx, 200, 420, 14, 110);
+      if (zorp) zorp.react('bounce');
+      me.react('dance'); dressBiscuit();
+      const was = pick; pick = null;
+      drawShelf(); drawPots(); drawBar();
+      await game.say(was === 'plain' ? 'zorp_plain_done' : 'zorp_finish_done');
+    } else flash(bar, 'shake', 400);
+    busy = false;
+  }
+  drawShelf(); drawPots(); show();
+  const left = closeButton(v);
+  if (zorp) zorp.react('wave');
+  chat(() => game.say(flag('seenGlow') ? 'zorp_glow_how' : ['zorp_glow_hi', 'zorp_glow_how']));
+  setFlag('seenGlow');
+  await left;
+  me.destroy();
+  if (zorp) zorp.destroy();
+  game.talkers = saved;
+  v.remove();
+}

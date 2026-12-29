@@ -8,6 +8,8 @@ import { game } from './game.js';
 import { el, S, clamp, O } from './svg.js';
 import { hitRect } from './drag.js';
 import { idle } from './idle.js';
+import { badgeFor } from './bonus.js';
+import { saveState } from './save.js';
 
 let layer = null, def = null, live = [], glowEl = null;
 
@@ -32,6 +34,11 @@ export function refreshHotspots() {
       S(`<g class="${h.exit ? 'arrow exit-arrow' : 'arrow'}"><path d="M-36-17h36v-23l42 40-42 40v-23h-36z" fill="#ffd54a" stroke="${O}" stroke-width="5" stroke-linejoin="round"/></g>`,
         { transform: `translate(${ax},${ay}) rotate(${{ right: 0, left: 180, up: -90, down: 90 }[arrow] || 0}) scale(${h.exit ? 0.8 : 1})` }, layer);
     }
+    // the featured-puzzle star (pays double) or the balance-bonus sparkle (+3) on a puzzle's spot
+    const badge = badgeFor(def.sceneId, h.id);
+    if (badge === 'star') S(`<g class="pulse" style="transform-origin:${x + w - 18}px ${y + 18}px"><circle cx="${x + w - 18}" cy="${y + 18}" r="30" fill="#fff6a8" opacity=".55"/>
+      <path d="M${x + w - 18} ${y - 6}l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#ffd54a" stroke="${O}" stroke-width="3.500" stroke-linejoin="round"/></g>`, { 'pointer-events': 'none', class: 'badge' }, layer);
+    else if (badge === 'sparkle') S([[w - 20, 10, 12], [w - 44, 34, 8], [w - 8, 44, 7]].map(([dx, dy, r], i) => `<path class="twinkle" style="animation-delay:-${i * 0.4}s" d="M${x + dx} ${y + dy - r}l${r * 0.3} ${r * 0.7} ${r * 0.7} ${r * 0.3}-${r * 0.7} ${r * 0.3}-${r * 0.3} ${r * 0.7}-${r * 0.3}-${r * 0.7}-${r * 0.7}-${r * 0.3} ${r * 0.7}-${r * 0.3}z" fill="#fff3a0" stroke="${O}" stroke-width="2"/>`).join(''), { 'pointer-events': 'none', class: 'badge' }, layer);
     const r = el('rect', { x, y, width: w, height: hh, fill: 'transparent', 'pointer-events': 'all', class: 'hot' }, layer);
     r.addEventListener('pointerdown', (e) => { e.preventDefault(); tap(h); });
   }
@@ -41,6 +48,9 @@ async function tap(h) {
   if (h.surprise) {
     if (h.running) return;
     h.running = true;
+    // the Journal counts the click surprises found on each screen
+    const k = `${def.sceneId}:${h.id}`, found = game.state.surprises || (game.state.surprises = {});
+    if (def.sceneId && !found[k]) { found[k] = true; saveState(game.state); }
     try { await h.surprise(game, game.root); } catch (e) { console.error(e); } finally { h.running = false; }
     return;
   }

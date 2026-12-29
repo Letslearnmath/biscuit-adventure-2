@@ -29,13 +29,14 @@ import { sfx } from './sfx.js';
 import { idle } from './idle.js';
 import { saveState } from './save.js';
 import { uiMode } from './ui.js';
-import { setSceneVisible, armIdle } from './scenes.js';
+import { setSceneVisible, armIdle, refreshScene } from './scenes.js';
 import { pay, PAYOUT } from './wallet.js';
+import { isFeatured, useFeatured, balanceSkill, BALANCE_BONUS, setPuzzleSkill } from './bonus.js';
 import { BISCUIT } from '../characters/biscuit.js';
 import { applyOutfit, wardrobe } from './wardrobe.js';
 
 const registry = {};
-export function registerPuzzles(list) { list.forEach((p) => { registry[p.id] = p; }); }
+export function registerPuzzles(list) { list.forEach((p) => { registry[p.id] = p; setPuzzleSkill(p.id, p.skill === 'math' ? 'math' : 'reading'); }); }
 
 const CHEERS = ['biscuit_cheer_01', 'biscuit_cheer_02', 'biscuit_cheer_03', 'biscuit_cheer_04'];
 const OOPS = ['biscuit_oops_01', 'biscuit_oops_02', 'biscuit_oops_03'];
@@ -71,7 +72,7 @@ export async function runPuzzle(id) {
     stars.push(el('path', { d: STAR, transform: `translate(984,${118 + i * 50})`, fill: 'rgba(255,255,255,.55)', stroke: O, 'stroke-width': 3 }, layer));
   }
   const helper = createPuppet(BISCUIT, layer).setPos(84, 756, 0.62);
-  applyOutfit(helper.node, wardrobe().worn, wardrobe().dyes, !!game.underwater);
+  applyOutfit(helper.node, wardrobe().worn, wardrobe().dyes, game.underwater ? 'sea' : game.space ? 'space' : false);
   helper.node.addEventListener('pointerdown', () => { sfx('boing'); helper.react('bounce'); });
   game.talkers.biscuit = helper;
   const exit = S(`<circle r="38" fill="#fffaf0" stroke="${O}" stroke-width="5"/><path d="M16 0h-30M-2-14l-14 14 14 14" fill="none" stroke="${O}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`,
@@ -172,11 +173,17 @@ export async function runPuzzle(id) {
 /** End-of-visit rewards: currency, perfect bonus, garden growth, mastery star, stats. */
 async function reward(id, skill, tier, perfect) {
   const st = game.state, cur = game.currency || 'coins', rule = PAYOUT[cur];
+  // bonuses are worked out before this visit counts toward the math / reading balance
+  const star = isFeatured(id), balance = balanceSkill() === skill;
   st.stats.rounds++;
   st.stats[`${skill}Rounds`] = (st.stats[`${skill}Rounds`] || 0) + 1;
   st.garden.ticks++;
   if (perfect) st.stats.perfect[`${id}:${tier}`] = true;
   saveState(st);
   const b = game.biscuit;
-  await pay(rule.tier[tier - 1] + (perfect ? rule.perfect : 0), b ? { x: b.x, y: b.y - 120 } : undefined, cur);
+  const base = rule.tier[tier - 1];
+  await pay(base * (star ? 2 : 1) + (perfect ? rule.perfect : 0) + (balance ? BALANCE_BONUS : 0), b ? { x: b.x, y: b.y - 120 } : undefined, cur);
+  if (star) { useFeatured(id); await say('biscuit_star_puzzle'); }
+  if (balance) await say('biscuit_balance_bonus');
+  refreshScene();
 }

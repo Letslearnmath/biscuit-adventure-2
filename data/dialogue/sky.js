@@ -39,7 +39,6 @@ export default {
   quill_parts_4: ['quill', 'Four parts on! Only one more part!'],
   quill_rocket_done: ['quill', 'All five parts! The rocket is ready! Hoo hoo!'],
   quill_not_ready: ['quill', 'Not yet! The rocket needs all five parts before it can fly.'],
-  quill_moon_soon: ['quill', 'Zibby\'s rocket is ready. The trip to the Moon is coming soon!'],
   quill_shop: ['quill', 'Hoo! Every rocket needs a good engine.'],
   quill_engine: ['quill', 'A rocket engine. It costs 150 coins.'],
   quill_sold: ['quill', 'Here you go! Put it on the launch pad.'],

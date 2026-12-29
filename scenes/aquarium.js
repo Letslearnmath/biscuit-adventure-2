@@ -3,7 +3,7 @@
 //   Fish wander, guppies school together, the clownfish hides in the seaweed, fish swim
 //   through the coral arch. Tapping the glass brings fish over to look; tapping a fish makes it
 //   wiggle (the pufferfish puffs up). The feed button sprinkles flakes they race to; the light
-//   switch dims the room so anything that glows shines (the diver's lamp now, glow fish later).
+//   switch dims the room so anything that glows shines (the diver's lamp and the glow jellyfish).
 import { S, el, O, rand, pick, tween, wait, anim, sparkles } from '../engine/svg.js';
 import { sfx } from '../engine/sfx.js';
 import { stage } from '../engine/stage.js';
@@ -55,13 +55,13 @@ export async function watchTank() {
       const hit = S(`<rect x="${x - 70}" y="${y - 110}" width="140" height="110" fill="transparent" pointer-events="all"/>`, { class: 'hot' }, back);
       const open = async () => {
         if (!v.isConnected || lid.dataset.open) return;
-        lid.dataset.open = '1';
+        lid.dataset.open = '1'; spots.treasureChest.isOpen = true;
         sfx('creak');
         await anim(lid, [{ transform: 'rotate(0)' }, { transform: 'rotate(-35deg)' }], { duration: 400, origin: '0% 100%', fill: 'forwards' });
         for (let k = 0; k < 8; k++) { bubble(x + rand(-20, 20), y - 70, rand(6, 12)); await wait(90); }
         await wait(500);
         await anim(lid, [{ transform: 'rotate(-35deg)' }, { transform: 'rotate(0)' }], { duration: 400, origin: '0% 100%', fill: 'forwards' });
-        delete lid.dataset.open;
+        delete lid.dataset.open; spots.treasureChest.isOpen = false;
       };
       hit.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); open(); });
       spots[id].open = open;
@@ -83,6 +83,8 @@ export async function watchTank() {
     const g = el('g', { class: 'hot' }, swim);
     const body = S(`${d.art}<circle r="40" fill="transparent" pointer-events="all"/>`, {}, g);
     const f = { id, d, g, body, x: rand(WATER.x0 + 60, WATER.x1 - 60), y: rand(WATER.y0 + 40, WATER.y1 - 60), vx: 0, vy: 0, dir: 1, tx: 0, ty: 0, wait: 0, look: 0, puff: 1, speed: rand(55, 90), phase: rand(0, 6) };
+    if (d.traits.includes('glows')) f.glow = S(`<circle r="56" fill="#c9a7ff" opacity=".35"/><circle r="30" fill="#efe2ff" opacity=".3"/>`, {}, glows);
+    if (d.traits.includes('drifts') || d.traits.includes('curls')) f.speed *= 0.55;
     pickTarget(f);
     g.addEventListener('pointerdown', (e) => {
       e.preventDefault(); e.stopPropagation();
@@ -92,7 +94,14 @@ export async function watchTank() {
   });
   const leaderOf = (f) => (f.id === 'guppy' ? fish.find((o) => o.id === 'guppy') : null);
   function pickTarget(f) {
-    const r = Math.random();
+    const r = Math.random(), tr = f.d.traits;
+    f.hideAt = null;
+    // the seahorse curls its tail round the seaweed and rests there
+    if (tr.includes('curls') && spots.seaweed && r < 0.6) { f.tx = spots.seaweed.x + rand(-10, 10); f.ty = spots.seaweed.y - rand(0, 50); f.wait = rand(4, 7); return; }
+    // the baby octopus squeezes into the treasure chest and peeks out when it opens
+    if (tr.includes('octo') && spots.treasureChest && r < 0.5) { f.tx = spots.treasureChest.x; f.ty = WATER.y1; f.wait = rand(4, 8); f.hideAt = true; return; }
+    // the narwhal swims big loops round the tank
+    if (tr.includes('loops') && r < 0.55) { f.loop = { cx: rand(WATER.x0 + 150, WATER.x1 - 150), cy: rand(WATER.y0 + 90, WATER.y1 - 120), a: 0, sp: rand(2, 2.8) }; f.wait = 0; return; }
     if (f.d.traits.includes('hides') && spots.seaweed && r < 0.45) { f.tx = spots.seaweed.x + rand(-20, 20); f.ty = spots.seaweed.y - rand(10, 70); f.wait = rand(2, 4); return; }
     if (spots.coralArch && r < 0.2) { const a = spots.coralArch; f.via = [a.x + (f.x < a.x ? 200 : -200), a.y + 20]; f.tx = a.x; f.ty = a.y + 20; f.wait = 0; return; }
     f.tx = rand(WATER.x0 + 40, WATER.x1 - 40); f.ty = rand(WATER.y0 + 20, WATER.y1 - 40); f.wait = rand(0, 1.5);
@@ -161,6 +170,10 @@ export async function watchTank() {
         }
       } else if (f.look > 0) {
         f.look -= dt;
+      } else if (f.loop) {
+        const L = f.loop; L.a += dt * L.sp;
+        tx = L.cx + Math.cos(L.a) * 140; ty = L.cy + Math.sin(L.a) * 80;
+        if (L.a > Math.PI * 4) { f.loop = null; pickTarget(f); }
       } else {
         const lead = leaderOf(f);
         if (lead && lead !== f) { const k = fish.filter((o) => o.id === 'guppy').indexOf(f); tx = lead.x - lead.dir * (30 + k * 22); ty = lead.y + (k % 2 ? 24 : -24); }
@@ -187,6 +200,18 @@ export async function watchTank() {
       let rot = Math.max(-20, Math.min(20, (f.vy / (Math.abs(f.vx) + 20)) * 20)) * f.dir;
       if (f.spin > 0) { f.spin -= dt; rot += 360 * (1 - Math.max(0, f.spin)); }
       const wob = Math.sin(now / 300 + f.phase) * 3;
+      if (f.glow) f.glow.setAttribute('transform', `translate(${f.x.toFixed(1)},${(f.y + wob).toFixed(1)})`);
+      // tucked in the chest: hidden until the lid opens
+      const inChest = f.hideAt && dist < 12 && !(spots.treasureChest && spots.treasureChest.isOpen);
+      f.g.style.opacity = inChest ? 0 : 1;
+      if (f.d.traits.includes('shimmer') && Math.hypot(f.vx, f.vy) > 15) {
+        f.trail = (f.trail || 0) - dt;
+        if (f.trail <= 0) {
+          f.trail = 0.09;
+          const c = el('circle', { cx: f.x - f.dir * 40, cy: f.y + wob + rand(-8, 8), r: rand(3, 6), fill: pick(['#ff8fb0', '#ffd54a', '#8fe39a', '#8fd6ff', '#c9a7ff']), 'pointer-events': 'none' }, bubbles);
+          tween(900, (k) => { c.style.opacity = 1 - k; c.setAttribute('r', 5 * (1 - k) + 1); }).then(() => c.remove());
+        }
+      }
       f.g.setAttribute('transform', `translate(${f.x.toFixed(1)},${(f.y + wob).toFixed(1)})`);
       f.body.setAttribute('transform', `rotate(${rot.toFixed(1)}) scale(${(f.dir * f.puff * 1.25 * (f.d.size || 1)).toFixed(3)},${(f.puff * 1.25 * (f.d.size || 1)).toFixed(3)})`);
     }

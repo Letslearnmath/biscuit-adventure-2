@@ -192,3 +192,20 @@ SPOKEN_WORDS.push(...LONG_WORDS, ...Object.values(VOWEL_TEAMS).flat(), ...MAGIC_
 // ---- game 2: the Sky Islands (Cloud Map and Shape Builder say these on their own) ----
 SPOKEN_WORDS.push('kite', 'star', 'bird', 'sun', 'circle', 'square', 'triangle', 'rectangle', 'hexagon', 'rhombus', 'trapezoid',
   'cube', 'sphere', 'cone', 'cylinder', 'pyramid', 'halves', 'thirds', 'fourths');
+
+// ---- game 2: the Moon ----
+/** Alien Word Decoder: made-up alien names by tier-step. Each set is [name, look-alike, look-alike];
+ *  only the first (the name Biscuit reads out) needs a word clip. Some look-alikes are real words. */
+export const ALIEN_SETS = {
+  '1-1': [['zib', 'mib', 'tib'], ['vop', 'top', 'gop'], ['mup', 'nup', 'pup'], ['kez', 'fez', 'jez'], ['jit', 'lit', 'bit'], ['wub', 'rub', 'gub'], ['yod', 'pod', 'zod'], ['fep', 'lep', 'nep'], ['ruz', 'buz', 'muz'], ['gan', 'tan', 'van']],
+  '1-2': [['zib', 'zab', 'zub'], ['vop', 'vip', 'vep'], ['mup', 'mop', 'map'], ['kez', 'kiz', 'kaz'], ['jit', 'jot', 'jat'], ['wub', 'web', 'wab'], ['fep', 'fip', 'fop'], ['lom', 'lim', 'lum'], ['tav', 'tiv', 'tuv'], ['nug', 'nag', 'nig']],
+  '1-3': [['zib', 'zip', 'zin'], ['vop', 'vog', 'vot'], ['mup', 'mub', 'mud'], ['kez', 'ked', 'kem'], ['jit', 'jip', 'jig'], ['wub', 'wun', 'wug'], ['fep', 'fen', 'fet'], ['lom', 'lop', 'log'], ['tav', 'tam', 'tad'], ['nug', 'nub', 'nup']],
+  '2-1': [['shib', 'sib', 'chib'], ['chun', 'cun', 'shun'], ['thog', 'tog', 'shog'], ['shem', 'sem', 'them'], ['chab', 'cab', 'thab'], ['thip', 'tip', 'chip'], ['shov', 'sov', 'chov'], ['chud', 'cud', 'shud']],
+  '2-2': [['plok', 'pok', 'flok'], ['frap', 'fap', 'trap'], ['glim', 'gim', 'slim'], ['snup', 'sup', 'stup'], ['trel', 'tel', 'drel'], ['blom', 'bom', 'clom'], ['crup', 'cup', 'grup'], ['spob', 'sob', 'stob'], ['drin', 'din', 'brin'], ['stam', 'sam', 'scam']],
+  '2-3': [['bomp', 'bom', 'bosh'], ['zish', 'zis', 'zich'], ['gath', 'gat', 'gash'], ['tulk', 'tuk', 'tult'], ['vesk', 'ves', 'vest'], ['mich', 'mik', 'mish'], ['nund', 'nun', 'nust'], ['rolp', 'rop', 'rolt']],
+  '3-1': [['vope', 'vop', 'vape'], ['zime', 'zim', 'zame'], ['tuke', 'tuk', 'take'], ['mabe', 'mab', 'mibe'], ['fote', 'fot', 'fite'], ['kade', 'kad', 'kode'], ['lune', 'lun', 'line'], ['dibe', 'dib', 'dobe']],
+  '3-2': [['zibbot', 'zabbot', 'zibbet'], ['mibzag', 'mobzag', 'mibzig'], ['tobnip', 'tabnip', 'tobnap'], ['gumlet', 'gimlet', 'gumlot'], ['vixpon', 'vaxpon', 'vixpin'], ['dulbin', 'dalbin', 'dulbon'], ['ploggit', 'pluggit', 'ploggat'], ['rintop', 'rantop', 'rintap']],
+  '3-3': [['zeep', 'zep', 'zoap'], ['voat', 'vot', 'veet'], ['maip', 'map', 'moap'], ['teeb', 'teb', 'taib'], ['loab', 'lob', 'laib'], ['faip', 'fap', 'foap'], ['zope', 'zop', 'zeep'], ['kipe', 'kip', 'kape']],
+};
+export const ALIEN_NAMES = [...new Set(Object.values(ALIEN_SETS).flatMap((list) => list.map((set) => set[0])))];
+SPOKEN_WORDS.push('oh');   // Moon Clock: "four oh five" (o'clock is added in voiceFiles.js: word_oclock.mp3)

@@ -9,7 +9,7 @@ const st = `stroke="${O}" stroke-width="4" stroke-linejoin="round" stroke-lineca
 export const BISCUIT = {
   id: 'biscuit',
   markup: `
-<g class="p-breathe">
+<g class="w-lift"><g class="p-breathe">
   <g class="p-tail" style="transform-origin:-22px -28px">
     <path d="M-22-28q-48-2-46-58" fill="none" stroke="${O}" stroke-width="23" stroke-linecap="round"/>
     <path d="M-22-28q-48-2-46-58" fill="none" stroke="${G}" stroke-width="15" stroke-linecap="round"/>
@@ -45,13 +45,15 @@ export const BISCUIT = {
     <g class="p-ear" style="transform-origin:-36px -138px"><path d="M-52-136l2-38 30 22z" fill="${G}" ${st}/><path d="M-45-142l1.500-19 15 11z" fill="#f9b7b0"/></g>
     <g class="p-ear" style="transform-origin:36px -138px"><path d="M52-136l-2-38-30 22z" fill="${G}" ${st}/><path d="M45-142l-1.500-19-15 11z" fill="#f9b7b0"/></g>
   </g>
-</g>`,
+</g></g>`,
 };
 
 // Drawn with its wheels on y=0, handle reaching toward +x (toward Biscuit).
-export const ROLLY = `
+/** Rolly the wagon, painted with `p` ({ f, m, defs } from rollyPaint; default red). */
+export const rollyArt = (p = { f: '#e2473b', m: '#f4786a', defs: '' }) => `${p.defs}
   <path d="M40-30q26-6 34-26" fill="none" stroke="${O}" stroke-width="6" stroke-linecap="round"/>
-  <rect x="-44" y="-44" width="88" height="30" rx="7" fill="#e2473b" ${st}/>
-  <rect x="-44" y="-44" width="88" height="9" rx="4.500" fill="#f4786a" ${st}/>
+  <rect x="-44" y="-44" width="88" height="30" rx="7" fill="${p.f}" ${st}/>
+  <rect x="-44" y="-44" width="88" height="9" rx="4.500" fill="${p.m}" ${st}/>
   <circle cx="-26" cy="-11" r="11" fill="#fff3d6" ${st}/><circle cx="-26" cy="-11" r="3.500" fill="#f6c94a"/>
   <circle cx="26" cy="-11" r="11" fill="#fff3d6" ${st}/><circle cx="26" cy="-11" r="3.500" fill="#f6c94a"/>`;
+export const ROLLY = rollyArt();

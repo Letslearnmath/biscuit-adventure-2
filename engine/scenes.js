@@ -2,6 +2,7 @@
 //   { art(game) -> SVG markup, ui:'scene'|'title', ground, scale,
 //     area:'hollow', currency?:'coins'      // which area this screen belongs to
 //     underwater?:true                      // Biscuit wears her scuba mask and air tank here
+//     space?:true                           // the Moon: bubble helmet on, slow floaty hops
 //     exits:[ ... ]                         // the screen graph, see below
 //     entries?:{ <fromSceneId>:[x,dir] }    // optional override of where Biscuit appears
 //     actors:[{ def, x, y, scale, slot, when?(game) }], hotspots:[...],
@@ -36,8 +37,8 @@ import { stopSpeech, setVoice } from './speech.js';
 import { sfx } from './sfx.js';
 import { wiggleWagon } from './inventory.js';
 import { showWallet } from './wallet.js';
-import { BISCUIT, ROLLY } from '../characters/biscuit.js';
-import { applyOutfit, wardrobe } from './wardrobe.js';
+import { BISCUIT, rollyArt } from '../characters/biscuit.js';
+import { applyOutfit, wardrobe, rollyPaint } from './wardrobe.js';
 
 const defs = {};
 let cur = null, puppets = [];
@@ -45,6 +46,7 @@ const EDGE = { left: [0, 250, 104, 430], right: [920, 250, 104, 430] };
 const SLIDE = { left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1] };   // where the NEW screen comes from
 
 export function registerScenes(map) { Object.assign(defs, map); }
+export const allScenes = () => defs;
 export const currentScene = () => (cur ? cur.id : null);
 export const sceneDef = (id) => defs[id];
 
@@ -102,9 +104,11 @@ function build(id, def, from, parent) {
     const [x, dir] = entryFor(def, from);
     const slot = root.querySelector('#slot-biscuit') || el('g', {}, root);
     const s = def.scale || 0.8;
-    const rolly = S(ROLLY, { class: 'rolly' }, slot);
+    const rolly = S(rollyArt(rollyPaint(game.state.rolly)), { class: 'rolly' }, slot);
     const b = createPuppet(BISCUIT, slot).setPos(x, def.ground, s).face(dir);
-    applyOutfit(b.node, wardrobe().worn, wardrobe().dyes, !!def.underwater);
+    applyOutfit(b.node, wardrobe().worn, wardrobe().dyes, def.underwater ? 'sea' : def.space ? 'space' : false);
+    // the Moon's low gravity (big slow hops) and Moon Boots (bouncy hops anywhere)
+    b.gait = () => (def.space ? { hop: 170, height: 70, speed: 300 } : wardrobe().worn.feet === 'moonBoots' ? { hop: 90, height: 34 } : null);
     let rx = x - dir * 86 * s, nudge = 0, hopY = 0;
     const placeRolly = (d) => rolly.setAttribute('transform', `translate(${(rx + nudge).toFixed(1)},${(def.ground + hopY).toFixed(1)}) scale(${s * d},${s})`);
     placeRolly(dir);
@@ -145,12 +149,14 @@ export async function gotoScene(id, from = cur ? cur.id : null, how = null) {
   puppets = n.list;
 
   if (def.update) def.update(n.root, game);
-  mountHotspots({ ...def, hotspots: [...exitHotspots(def), ...(def.hotspots || [])] }, n.root);
+  mountHotspots({ ...def, sceneId: id, hotspots: [...exitHotspots(def), ...(def.hotspots || [])] }, n.root);
   if (def.area) {
     game.currentArea = def.area;
     game.currency = def.currency || 'coins';
     game.underwater = !!def.underwater;
+    game.space = !!def.space;
     game.flags[`visited_${def.area}`] = true;
+    if (def.area !== 'hollow') game.state.lastArea = def.area;   // the Journal opens on this page
   }
   game.flags[`seen_${id}`] = true;
   uiMode(def.ui || 'scene');

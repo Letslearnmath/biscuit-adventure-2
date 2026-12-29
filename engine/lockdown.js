@@ -14,17 +14,30 @@ const on = () => !game.state || !game.state.settings || game.state.settings.full
 export const isHomeScreenApp = () => navigator.standalone === true
   || ['fullscreen', 'standalone'].some((m) => window.matchMedia && matchMedia(`(display-mode: ${m})`).matches);
 const fsElement = () => document.fullscreenElement || document.webkitFullscreenElement;
-export const canFullscreen = () => !!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen);
+/** iPad and iPhone, in any browser (they all use Safari's engine). iPads report themselves as a Mac. */
+export const isAppleTouch = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+// On iPad, browser full screen pops up "It looks like you're typing in full screen" (Safari's
+// anti-phishing warning) whenever a key is pressed, and a child can't make sense of it. So on
+// Apple tablets the game doesn't use it: the Home Screen app is the real full screen there.
+export const canFullscreen = () => !isAppleTouch() && !!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen);
 
+// One request at a time: asking again while Chrome is still switching (a tap fires both
+// pointerup and click) made the screen shrink, show a black border, then grow back.
+let entering = false, lastExit = 0;
 export async function enterFullscreen() {
-  if (fsElement() || isHomeScreenApp() || !canFullscreen()) return;
+  if (entering || fsElement() || isHomeScreenApp() || !canFullscreen()) return;
+  entering = true;
   const el = document.documentElement;
   try {
     if (el.requestFullscreen) await el.requestFullscreen({ navigationUI: 'hide' });
     else el.webkitRequestFullscreen();
-  } catch (e) { return; }
-  try { if (screen.orientation && screen.orientation.lock) await screen.orientation.lock('landscape'); } catch (e) { /* not allowed here */ }
+  } catch (e) { entering = false; return; }
+  setTimeout(() => { entering = false; }, 800);
+  // lock rotation once per full-screen session (asking again re-runs Chrome's transition)
+  try { if (screen.orientation && screen.orientation.lock && !locked) { locked = true; await screen.orientation.lock('landscape'); } } catch (e) { /* not allowed here */ }
 }
+let locked = false;
+document.addEventListener('fullscreenchange', () => { if (!fsElement()) { locked = false; lastExit = Date.now(); } });
 
 export function exitFullscreen() {
   if (!fsElement()) return;
@@ -37,10 +50,12 @@ export function initLockdown() {
   const tap = (e) => {
     if (!on() || !stage.parent.hidden) return;
     if (e.target && e.target.closest && e.target.closest('#parent')) return;
+    // don't jump straight back in during the same tap that a grown-up used to leave
+    if (Date.now() - lastExit < 300) return;
     enterFullscreen();
   };
-  document.addEventListener('pointerup', tap, true);
-  document.addEventListener('click', tap, true);
+  if (window.PointerEvent) document.addEventListener('pointerup', tap, true);
+  else document.addEventListener('click', tap, true);
   // a spare history entry: an edge swipe "back" lands on it and we step forward again
   const trap = () => { try { history.pushState({ bom: 1 }, ''); } catch (e) { /* ignore */ } };
   document.addEventListener('pointerup', () => { if (!armed && on()) { armed = true; trap(); } }, true);
